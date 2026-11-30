@@ -1,5 +1,5 @@
 /* ============ Урок 12 · задания урока · старый вид (как ДЗ 8, урок 10, ДЗ 11) ============ */
-const HW_ID='u12', LS_KEY='zh-u12';
+const HW_ID='u12', LS_KEY='zh-u12b';
 const API=/workers\.dev$/.test(location.hostname)?'/api/dz/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/dz/';
 const AUDIO=(/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname)&&!/workers\.dev$/.test(location.hostname))?new URL('../../audio/',location.href).href:'https://chtutorworld-ops.github.io/gruppa-deti-sait/audio/';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -41,9 +41,9 @@ const VOICE=AUDIO+'voice/';
 const playVoice=(id,el)=>tryURL(VOICE+id+'.wav',el);
 
 /* ---------- каркас экрана задания ---------- */
-const EMO={1:'🎡',2:'🪜',3:'🎧',4:'🎵'};
-const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8',3:'#5B6BD8,#8E5BE8',4:'#8E5BE8,#5B6BD8'};
-function topHTML(){return `<div class="otop n"><span class="zh">是不吗</span><div><h1>Задания урока 12</h1><small>Карточки · лесенка 是 不 吗 · диктант · расставь тоны</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
+const EMO={1:'🔑',2:'🎡',3:'🪜',4:'🎵',5:'🃏'};
+const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8',3:'#5B6BD8,#8E5BE8',4:'#8E5BE8,#5B6BD8',5:'#5B6BD8,#8E5BE8',6:'#8E5BE8,#5B6BD8'};
+function topHTML(){return `<div class="otop n"><span class="zh">是不吗</span><div><h1>Задания урока 12</h1><small>Ключи · поймай иероглиф · лесенка 是 不 吗 · расставь тоны · мемори</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
 function pbarHTML(){const d=Object.keys(S.done).filter(k=>S.done[k]).length,pc=Math.round(d*100/NT);
  return `<div class="opbar n prog"><div class="pbt"><span>Выполнено <b>${d} из ${NT}</b></span><em>${pc}%</em></div><div class="pbl"><i style="width:${pc}%"></i></div></div>`;}
 function topOn(){const m=$('#me');if(m)m.onclick=()=>{clearTimers();stopGame();S.name='';keep();start();};}

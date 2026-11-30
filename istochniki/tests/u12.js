@@ -61,62 +61,73 @@ async function main(){const b=await chromium.launch({args:['--use-fake-ui-for-me
   const done=async n=>{await p.waitForFunction(n=>{const h=document.querySelector('.fin-box h2');return h&&h.textContent.includes('Задание '+n+' сделано');},n,{timeout:30000});await shot(n+'-fin');};
   const next=async n=>{await tapS('#nx');await sleep(500);};  try{
    await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(500);await shot('0-list');
-   // ---- 1. игра «Поймай иероглиф» (из ДЗ 11)
-   await tapS('.tile[data-n="1"]');await p.waitForSelector('.lvdemo');await shot('1-rule');await tapS('#mn');
-   for(let r=0;r<12;r++){await p.waitForSelector('.lvq b');await sleep(300);if(r===0){await fits('1 игра');await shot('1-game');}
+   // ---- 1. повторяем ключи
+   await tapS('.tile[data-n="1"]');
+   await p.waitForSelector('.kgrid');await shot('1-start');await fits('1 начало');
+   const kn=await p.$$eval('.kgrid .kyc',e=>e.length);if(kn!==10)log.bad.push('1: на экране знакомства '+kn+' ключей, а не 10');
+   await tapS('#mn');const K2=await p.evaluate(()=>KEYS.map(K=>[K[0],K[1],K[2].map(h=>h[0])]));const seenK=new Set();let qk=0,missK=0;
+   while(qk<60){await sleep(220);if(await p.$('.fin-box'))break;
+    const c=await p.$eval('.kb.cur .zh',e=>e.textContent).catch(()=>null);if(!c)throw new Error('1: нет текущего ключа');const K=K2.find(k=>k[0]===c);
+    const ph=+(await p.$eval('.lq small',e=>e.textContent.match(/Ступенька (\d)/)[1]));qk++;
+    if(!seenK.has('s'+ph)){seenK.add('s'+ph);await shot('1-ph'+ph);await fits('1 ступенька '+ph);}
+    const bad=!seenK.has('x'+ph)&&missK<3;const keys=await p.$$('.keys .key');let pick=null,wrong=null;
+    for(const k of keys){const t=(await k.textContent()).trim();const right=ph===1?t===K[1]:ph===2?t===K[0]:K[2].includes(t);if(right)pick=pick||k;else wrong=wrong||k;}
+    if(!pick)throw new Error('1: нет верного варианта, ступенька '+ph+' '+c);
+    const y0=await ys();await tap(bad?wrong:pick);if(bad){seenK.add('x'+ph);missK++;}
+    await en('#mn');const okNow=await p.$('#fb.ok');if(bad&&okNow)log.bad.push('1: ошибка засчитана');if(!bad&&!okNow)log.bad.push('1: верный ответ не засчитан '+c+' '+ph);
+    if(!await p.$('.khost svg'))log.bad.push('1: после ответа не показан иероглиф с ключом');
+    if(bad&&!seenK.has('h'+ph)){seenK.add('h'+ph);await shot('1-err'+ph);await fits('1 ошибка '+ph);}
+    if(await ys()<y0-5)log.jump.push('1: страница прыгнула наверх');await tapS('#mn');}
+   if(qk>=60)throw new Error('1: ключи не закончились');
+   await done(1);await next();
+   // ---- 2. игра «Поймай иероглиф» (из ДЗ 11)
+   await p.waitForSelector('.lvdemo');await shot('2-rule');await tapS('#mn');
+   for(let r=0;r<12;r++){await p.waitForSelector('.lvq b');await sleep(300);if(r===0){await fits('2 игра');await shot('2-game');}
     const q=await p.$eval('.lvq b',e=>e.textContent.trim());
     const c=q.startsWith('«')?RU2Z[q.replace(/^«|»$/g,'')]:null;const tgtPy=c?null:q;
     const want=c||await p.evaluate(py=>{const H=HZ.find(h=>toned(h[1],h[2])===py);return H&&H[0];},tgtPy);
     if(r===0){for(let t=0;t<40;t++){const ok=await p.evaluate(()=>{const W=document.querySelector('.lvw').getBoundingClientRect();return [...document.querySelectorAll('.lvw .lv-card')].some(c=>{const r=c.getBoundingClientRect();return r.left>W.left+20&&r.right<W.right-20;});});if(ok)break;await sleep(100);}
      const bb=await p.evaluate(w=>{const W=document.querySelector('.lvw').getBoundingClientRect();const c=[...document.querySelectorAll('.lvw .lv-card')].find(c=>{const r=c.getBoundingClientRect();return c.dataset.z!==w&&r.left>W.left+20&&r.right<W.right-20;});const r=c.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];},want);
-     if(mobile)await p.touchscreen.tap(bb[0],bb[1]);else await p.mouse.click(bb[0],bb[1]);await sleep(250);if(!await p.$('#fb.hint'))log.bad.push('1: промах без подсказки');await shot('1-miss');}
+     if(mobile)await p.touchscreen.tap(bb[0],bb[1]);else await p.mouse.click(bb[0],bb[1]);await sleep(250);if(!await p.$('#fb.hint'))log.bad.push('2: промах без подсказки');await shot('2-miss');}
     let hit=false;
     for(let t=0;t<220&&!hit;t++){const bb=await p.evaluate(w=>{const W=document.querySelector('.lvw').getBoundingClientRect();const c=[...document.querySelectorAll('.lvw .lv-card')].find(c=>{const r=c.getBoundingClientRect();return c.dataset.z===w&&r.left>W.left+30&&r.right<W.right-30;});if(!c)return null;const r=c.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];},want);
      if(bb){if(mobile)await p.touchscreen.tap(bb[0],bb[1]);else await p.mouse.click(bb[0],bb[1]);await sleep(150);hit=!!await p.$('.lv-card.lv-ok');}else await sleep(80);}
-    if(!hit)throw new Error('1: не поймал '+want+' ('+q+')');
+    if(!hit)throw new Error('2: не поймал '+want+' ('+q+')');
     await sleep(1300);}
-   await done(1);await next();
-   // ---- 2. лесенка 是 不 吗
-   await p.waitForSelector('.lad3');await shot('2-start');await fits('2 начало');await tapS('#mn');
+   await done(2);await next();
+   // ---- 3. лесенка 是 不 吗
+   await p.waitForSelector('.lad3');await shot('3-start');await fits('3 начало');await tapS('#mn');
    const ACC={'是':'являться','不':'не','吗':'вопросительная частица'},PYL={'是':['shi',4],'不':['bu',4],'吗':['ma',0]},RU={'是':'являться · да','不':'не','吗':'вопросительная частица'};
    let q2=0,miss2=0;const seen=new Set();
    while(q2<80){await sleep(250);
     if(await p.$('.fin-box'))break;
-    const c=await p.$eval('.ldr.cur .zh',e=>e.textContent).catch(()=>null);if(!c)throw new Error('2: нет текущего слова');
+    const c=await p.$eval('.ldr.cur .zh',e=>e.textContent).catch(()=>null);if(!c)throw new Error('3: нет текущего слова');
     const ph=+(await p.$eval('.lq small',e=>e.textContent.match(/Ступенька (\d)/)[1]));q2++;
     const bad=!seen.has('x'+ph)&&miss2<3;
-    if(!seen.has('s'+ph)){seen.add('s'+ph);await shot('2-ph'+ph);await fits('2 ступенька '+ph);}
+    if(!seen.has('s'+ph)){seen.add('s'+ph);await shot('3-ph'+ph);await fits('3 ступенька '+ph);}
     const y0=await ys();
     if([1,4,5,7].includes(ph)){const keys=await p.$$('.keys .key');let pick=null,wrong=null;
      for(const k of keys){const t=(await k.textContent()).trim();const right=[1,5].includes(ph)?t===RU[c]:t===c;if(right)pick=k;else wrong=wrong||k;}
-     if(!pick)throw new Error('2: нет верного варианта на ступеньке '+ph);
+     if(!pick)throw new Error('3: нет верного варианта на ступеньке '+ph);
      await tap(bad?wrong:pick);}
     else if(ph===2||ph===6){await p.fill('#an',bad?'кошка':ACC[c]);await tapS('#mn');}
     else if(ph===3){await typePy(bad?'sa':PYL[c][0],bad?1:PYL[c][1]);await tapS('#mn');}
     else if(ph===8){if(bad){await tapS('#dk');}else{await draw(c);}}
     if(bad){seen.add('x'+ph);miss2++;}
     await en('#mn',25000);
-    const okNow=await p.$('#fb.ok');if(bad&&okNow)log.bad.push('2: нарочная ошибка засчитана (ступенька '+ph+')');if(!bad&&!okNow)log.bad.push('2: верный ответ не засчитан (ступенька '+ph+', '+c+')');
-    if(await ys()<y0-5)log.jump.push('2: страница прыгнула наверх');
+    const okNow=await p.$('#fb.ok');if(bad&&okNow)log.bad.push('3: нарочная ошибка засчитана (ступенька '+ph+')');if(!bad&&!okNow)log.bad.push('3: верный ответ не засчитан (ступенька '+ph+', '+c+')');
+    if(await ys()<y0-5)log.jump.push('3: страница прыгнула наверх');
     await tapS('#mn');}
-   if(q2>=80)throw new Error('2: лесенка не закончилась');
-   if(!seen.has('s8'))log.bad.push('2: до ступеньки 8 не дошли');
-   await done(2);await next();
-   // ---- 3. диктант
-   await p.waitForSelector('.dpair',{timeout:8000});await shot('3-rule');await fits('3 правило');await tapS('#mn');
-   const nItems=process.env.NOVOICE?4:12;
-   for(let k=0;k<nItems;k++){await p.waitForSelector('.pyd');await sleep(450);await fits('3.'+(k+1));const id=log.lastVoice;const m=/^([a-z]+)([1-4])$/.exec(id||'');if(!m)throw new Error('3: не услышал запись учителя');
-    if(k===0){await shot('3-dict');const fin=m[1].endsWith('ing')?m[1].slice(0,-1):m[1]+'g';await typePy(fin,+m[2]);const y0=await ys();await tapS('#mn');await sleep(250);
-     const h=await p.$eval('#fb',e=>e.textContent).catch(()=>'');if(!/in или ing/.test(h))log.bad.push('3: нет подсказки in/ing: '+h);if(await ys()<y0-5)log.jump.push('3: страница прыгнула');await shot('3-hint');
-     for(let i=0;i<8;i++){const bs=await p.$('.pk.bs');await tap(bs);}}
-    await typePy(m[1],+m[2]);await tapS('#mn');await sleep(200);if(!await p.$('#fb.ok'))log.bad.push('3: верный ответ не принят '+id);await tapS('#mn');}
+   if(q2>=80)throw new Error('3: лесенка не закончилась');
+   if(!seen.has('s8'))log.bad.push('3: до ступеньки 8 не дошли');
    await done(3);await next();
    // ---- 4. расставь тоны
    await p.waitForSelector('.tdlg');await shot('4-part1');await fits('4 часть 1');
-   const T4=await p.evaluate(()=>TSYL.map(x=>x.t));let wrongs=0;
+   const T4=await p.evaluate(()=>TSYL.map(x=>x.t));const NF=await p.evaluate(()=>TSYL.map((x,i)=>x.fix?-1:i).filter(i=>i>=0));const BADI=[NF[1],NF[6],NF[25]];let wrongs=0;
+   const fx=await p.$$eval('.tsy.fix',e=>e.length);if(!fx)log.bad.push('4: имена не показаны с готовыми тонами');
    for(let part=0;part<2;part++){
     for(let g=0;g<60;g++){const cur=await p.$('.tsy.cur:not(.set)');if(!cur)break;const i=+(await cur.getAttribute('data-i'));
-     const bad=(i===1||i===7||i===30);const t=bad?(T4[i]===1?2:1):T4[i];if(bad)wrongs++;
+     const bad=BADI.includes(i);const t=bad?(T4[i]===1?2:1):T4[i];if(bad)wrongs++;
      const y0=await ys();await tapS(`.tkey[data-t="${t}"]`);await sleep(60);if(await ys()<y0-5)log.jump.push('4: страница прыгнула');}
     const mnOk=await p.$eval('#mn',e=>!e.disabled);if(!mnOk)throw new Error('4: кнопка не открылась в части '+(part+1));
     const vis=await p.evaluate(()=>{const r=document.querySelector('.tpad').getBoundingClientRect();return r.bottom<=innerHeight+2&&r.top>=0;});if(!vis)log.bad.push('4: пульт с тонами не виден на экране');
@@ -125,11 +136,21 @@ async function main(){const b=await chromium.launch({args:['--use-fake-ui-for-me
    const nb=await p.$$eval('.tsy.bad',e=>e.length);if(nb!==wrongs)log.bad.push(`4: ошибок красным ${nb}, а ошибся ${wrongs}`);
    const nw=await p.$$eval('.twr',e=>e.length);if(!nw)log.bad.push('4: нет списка слов с правильными тонами');
    await p.screenshot({path:`${OUT}/${v}-4-check-full.png`,fullPage:true});
-   await tapS('#mn');await done(4);await tapS('#nx');await sleep(500);await shot('5-itogi');
-   const t=await p.textContent('body');if(!/Все 4 заданий сделаны/.test(t))log.bad.push('итоги: не все задания отмечены');
-   await tapS('#go');await sleep(300);const dn=await p.$$eval('.tile.done',e=>e.length);if(dn!==4)log.bad.push('список: готово '+dn+' из 4');
+   await tapS('#mn');await done(4);await next();
+   // ---- 5. диктант
+   await p.waitForSelector('.dpair',{timeout:8000});await shot('5-rule');await fits('5 правило');await tapS('#mn');
+   const nItems=(await p.evaluate(()=>DICT)).filter(i=>VIDX[i]).length;
+   for(let k=0;k<nItems;k++){await p.waitForSelector('.pyd');await sleep(450);await fits('5.'+(k+1));const id=log.lastVoice;const m=/^([a-z]+)([1-4])$/.exec(id||'');if(!m)throw new Error('5: не услышал запись учителя');
+    if(k===0){await shot('5-dict');const fin=m[1].endsWith('ing')?m[1].slice(0,-1):m[1]+'g';await typePy(fin,+m[2]);const y0=await ys();await tapS('#mn');await sleep(250);
+     const h=await p.$eval('#fb',e=>e.textContent).catch(()=>'');if(!/in или ing/.test(h))log.bad.push('5: нет подсказки in/ing: '+h);if(await ys()<y0-5)log.jump.push('5: страница прыгнула');await shot('5-hint');
+     for(let i=0;i<8;i++){const bs=await p.$('.pk.bs');await tap(bs);}}
+    await typePy(m[1],+m[2]);await tapS('#mn');await sleep(200);if(!await p.$('#fb.ok'))log.bad.push('5: верный ответ не принят '+id);await tapS('#mn');}
+   await done(5);await tapS('#nx');await sleep(500);await shot('6-itogi');
+   const t=await p.textContent('body');if(!/Все 5 заданий сделаны/.test(t))log.bad.push('итоги: не все задания отмечены');
+   await tapS('#go');await sleep(300);const dn=await p.$$eval('.tile.done',e=>e.length);if(dn!==5)log.bad.push('список: готово '+dn+' из 5');
+
   }catch(e){log.bad.push('СТОП: '+e.message.split('\n')[0]);await shot('stop');}
-  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=4;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
+  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=5;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
   const au=await p.evaluate(()=>window.__au||[]).catch(()=>[]);const bada=au.filter(a=>a.err);if(bada.length)log.bad.push('ошибки <audio>: '+bada.length);
   console.log(`\n== ${v} ${w}×${h}: звуков синтезатора ${log.ok.size} (${[...log.ok].join('')}), записей учителя ${log.voice.size}, сохранений ${log.saves.length}`);
   [...log.bad,...log.err,...log.jump].forEach(x=>console.log('  ✗ '+x));if(!log.bad.length&&!log.err.length&&!log.jump.length)console.log('  ✓ чисто');
