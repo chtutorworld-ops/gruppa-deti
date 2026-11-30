@@ -37,7 +37,7 @@ for m in re.finditer(r'url\((\d+)\.woff2\)[^}]*unicode-range:([^;}]+)', rmin):
         need -= cps
 if need: print('НЕТ В ШРИФТЕ:', ''.join(sorted(need)))
 HW = open(D + 'hw/hanzi-writer-3.7.3/package/dist/hanzi-writer.min.js', encoding='utf-8').read().replace('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/', './')
-hzd = {c: json.load(open(D + 'hw/hanzi-writer-data-2.0.1/package/' + c + '.json', encoding='utf-8')) for c in '你我好叫妈爸他她们吗是不'}
+hzd = {c: json.load(open(D + 'hw/hanzi-writer-data-2.0.1/package/' + c + '.json', encoding='utf-8')) for c in '你我好叫妈爸他她们吗是不什么名字'}
 out = (src.replace('/*__FONTCSS__*/', '\n'.join(css)).replace('<script>__HW__</script>', '<script>' + HW + '</script>')
        .replace('__HZDATA__', json.dumps(hzd, ensure_ascii=False)))
 assert not re.search(r'https?://(fonts\.googleapis|cdn\.jsdelivr|unpkg)', out), 'внешняя ссылка'

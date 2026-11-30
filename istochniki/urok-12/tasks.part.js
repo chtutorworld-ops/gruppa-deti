@@ -4,6 +4,7 @@ const TASKS=[null,
  {t:'Поймай иероглиф',s:'Игра из ДЗ 11: карточки едут, лови нужную',run:()=>catchGame()},
  {t:'Лесенка: 是 不 吗',s:'8 ступенек: от пиньиня до письма по памяти',run:()=>lad()},
  {t:'Расставь тоны',s:'Диалог пиньинем без тонов — поставь тоны сам',run:()=>tones()},
+ {t:'Пропись: 什 么 名 字',s:'Смотри, обведи 2 раза и напиши по памяти',run:()=>propis()},
  {t:'Мемори (запасная игра)',s:'Найди пары: иероглиф + перевод. Наши иероглифы и новые 什么, 名字',run:()=>memo()}];
 const NT=TASKS.length-1;
 const stopRec=()=>{};
@@ -243,9 +244,33 @@ function kEnd(){const n=1,L=kS();const miss=[...new Set(L.log.filter(x=>!x[2]).m
  finish(n,{score:L.ok,of:L.n,pct:100,miss,log:L.log},`<p>Все 10 ключей прошли 3 ступеньки! Ответов: ${L.n}, верно: ${L.ok}.</p>${miss.length?`<p>На этих ключах были ошибки, посмотри на них ещё раз:</p><div class="kgrid sm">${KEYS.filter(K=>miss.includes(K[0])).map(kCard).join('')}</div>`:''}<button class="quiet" id="kagain">Пройти ключи ещё раз</button>`);
  const a=$('#kagain');if(a)a.onclick=()=>{S.k2=null;keep();keys();};}
 
-/* ================= 5. Мемори — запасная игра (из урока 11) ================= */
+/* ================= 5. Пропись: 什 么 名 字 (смотри → обведи 2 раза → по памяти) ================= */
+const PR=[['什','shén','что (в 什么)'],['么','me','в 什么'],['名','míng','имя (в 名字)'],['字','zì','знак (в 名字)']];
+const PRST=['Смотри, как пишется','Обведи по контуру','Ещё раз по контуру','Напиши по памяти'];
+function propis(){const n=5;let ci=0,st=0,errs=0;const log=[];
+ const step=()=>{if(ci>=PR.length)return finish(n,{score:log.filter(x=>x[2]).length,of:PR.length,errs,log},`<p>Все 4 знака прописаны: <span class="zh">什 么 名 字</span>.</p>${errs?`<p>Ошибок в чертах: ${errs}. Пропиши ещё раз на листочке те, где ошибался.</p>`:'<p>Без ошибок в чертах! 🏆</p>'}`);
+  const [c,py,ru]=PR[ci];
+  shell(n,{step:(ci+1)+' / 4 · '+(st+1)+' / 4',sub:'',
+   scene:`<div class="lq"><b class="zh" style="font-size:34px">${c}</b> <span class="py">${esc(py)}</span> <small>«${esc(ru)}»</small></div><div class="tk"><b>${PRST[st]}</b></div><div class="wbox" id="wb">${GRID}<div class="hw" id="hw"></div></div>`,
+   pult:`<div class="fb" id="fb"></div>${st===0?'<button class="quiet" id="rp">↻ Ещё раз</button>':''}${st===3?'<button class="quiet" id="dk">Не помню — покажи</button>':''}<button class="main" id="mn"${st===0?'':' disabled'}>Дальше</button>`});
+  const box=$('#hw'),mn=$('#mn');const go=()=>{st++;if(st>3){st=0;ci++;}step();};
+  if(!window.HanziWriter||!HZDATA[c]){mn.disabled=false;mn.onclick=go;return;}
+  const sz=box.clientWidth||260;
+  if(st===0){const hw=HanziWriter.create(box,c,hwOpts(sz,{showOutline:true}));const an=()=>{hw.hideCharacter();hw.animateCharacter();};later(an,300);$('#rp').onclick=an;mn.onclick=go;return;}
+  let mist=0,done=false;const hw=HanziWriter.create(box,c,hwOpts(sz,{showOutline:st<3}));
+  hw.quiz({showHintAfterMisses:st<3?1:2,highlightOnComplete:true,
+   onMistake:()=>{if(!box.isConnected)return;mist++;fb('Не та черта — посмотри подсказку и продолжай','hint');},
+   onCorrectStroke:()=>{if(box.isConnected&&!done)fb('Так, дальше','ok');},
+   onComplete:()=>{if(!box.isConnected||done)return;done=true;errs+=mist;const d=$('#dk');if(d)d.remove();
+    if(st===3)log.push([c,mist,mist===0]);
+    fb(mist?'Готово · были ошибки в чертах':'Отлично, без ошибок!',mist?'hint':'ok');mn.disabled=false;mn.onclick=go;}});
+  const dk=$('#dk');if(dk)dk.onclick=()=>{if(done)return;done=true;dk.remove();try{hw.cancelQuiz()}catch(e){}errs++;log.push([c,'показ',false]);
+   fb('Смотри, как он пишется, и потом напиши на листочке','hint');hw.showOutline();hw.animateCharacter({onComplete:()=>{mn.disabled=false;mn.onclick=go;}});};};
+ step();}
+
+/* ================= 6. Мемори — запасная игра (из урока 11) ================= */
 const MEM=[['你','ты'],['我','я'],['好','хорошо'],['叫','зваться'],['妈','мама'],['他','он'],['她','она'],['吗','вопрос да/нет'],['是','являться · да'],['不','не'],['什么','что? какой?'],['名字','имя']];
-function memo(){const n=5,L=MEM,NP=L.length;
+function memo(){const n=6,L=MEM,NP=L.length;
  const cards=shuffle(L.flatMap(([a,ru],i)=>[{i,k:'zh',t:a},{i,k:'ru',t:ru}]));
  shell(n,{step:'пар: 0 / '+NP,sub:'Открывай по <b>две</b> карточки и найди к иероглифу его перевод.',
   scene:`<div class="mhud"><span>⏱ <b id="mt">0:00</b></span><span>ходов: <b id="mm">0</b></span></div><div class="mem" id="mg">${cards.map((c,j)=>`<button class="mc" data-j="${j}" aria-label="Карточка ${j+1}"><span class="mcb"><i>汉</i></span><span class="mcf ${c.k}${c.t.length>8?' long':''}">${esc(c.t)}</span></button>`).join('')}</div>`,
@@ -345,7 +370,7 @@ let tKey=null;addEventListener('keydown',e=>{if(tKey)tKey(e);},true);
 /* ================= список, старт, итоги ================= */
 function start(){clearTimers();
  $('#app').innerHTML=`<div class="scr start fade">${topHTML()}<div class="pan n" style="text-align:center"><h2>Как тебя зовут?</h2>
-  <p class="lead">Задания урока 12: ключи, игра с карточками, лесенка для 是 不 吗, «Расставь тоны» и мемори. Делай по номерам.</p>
+  <p class="lead">Задания урока 12: ключи, игра с карточками, лесенка для 是 不 吗, «Расставь тоны», пропись 什 么 名 字 и мемори. Делай по номерам.</p>
   <input class="inp" id="nm" autocomplete="given-name" placeholder="Имя и буква фамилии" value="${esc(S.name||'')}">
   <button class="main" id="go">Начать →</button></div></div>`;
  const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();toast('Напиши своё имя');return;}
