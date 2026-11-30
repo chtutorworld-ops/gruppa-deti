@@ -197,7 +197,7 @@ function lEnd(){const n=2,L=lS();const miss=[...new Set(L.log.filter(x=>!x[2]).m
 
 /* ================= 3. Диктант: in / ing + повторение (ТОЛЬКО записи учителя) ================= */
 // Порядок одинаковый у всех — учитель может диктовать сама по списку из кабинета.
-const DICT=['bing1','min2','ci2','ling2','yin1','ke1','ting1','nin2','zu3','ying3','pin2','lu4'];
+const DICT=['bing1','min2','ci2','ling2','bin1','ke1','ting1','nin2','zu3','lin4','ping2','lu4'];
 const dParse=id=>{const m=/^([a-z]+)([1-4])$/.exec(id);const base=m[1],t=+m[2];return {id,base,t,py:toned(base,t),...splitS(base)};};
 async function dict(){const n=3;shell(n,{step:'',scene:'<div class="tk">Загружаю голос учителя…</div>'});
  let have=null;try{const r=await fetch(VOICE+'index.json',{cache:'no-store'});if(r.ok)have=await r.json();}catch(e){}
@@ -206,7 +206,7 @@ async function dict(){const n=3;shell(n,{step:'',scene:'<div class="tk">Загр
  if(!items.length){shell(n,{step:'',scene:'<div class="tk">Диктант откроется чуть позже: учитель ещё записывает слоги.</div>',pult:'<button class="main" id="mn">К списку заданий</button>'});$('#mn').onclick=list;return;}
  let k=0,score=0;const miss=[],ans=[];
  const rule=()=>{shell(n,{step:'правило',sub:'Новые финали <b>in</b> и <b>ing</b>. В <b>ing</b> язык уходит назад, как голова черепашки прячется в панцирь, а кончик языка никуда не заворачиваем.',
-   scene:`<div class="dpair"><div><b class="py">in</b><small>yīn · mín · lín</small></div><div><b class="py">ing</b><small>yīng · míng · líng</small></div></div><div class="tk">Учитель продиктует ${items.length} слогов. Напечатай каждый слог буквами и выбери тон.</div>`,
+   scene:`<div class="dpair"><div><b class="py">in</b><small>bīn · mín · lín</small></div><div><b class="py">ing</b><small>bīng · míng · líng</small></div></div><div class="tk">Учитель продиктует ${items.length} слогов. Напечатай каждый слог буквами и выбери тон.</div>`,
    pult:`<div class="fb" id="fb"></div><button class="main" id="mn">Начать диктант</button>`});$('#mn').onclick=one;};
  const one=()=>{if(k>=items.length)return finish(n,{score,of:items.length,miss,ans},
    `<p>С первого раза: ${score} из ${items.length}.</p>${miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${miss.map(m=>`<span class="x">${pyHTML(m)}</span>`).join('')}</div>`:''}`);

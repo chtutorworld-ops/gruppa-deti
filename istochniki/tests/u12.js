@@ -12,7 +12,7 @@ const unf=f=>f.replace('.mp3','').split('-').map(h=>String.fromCodePoint(parseIn
 const LIST=new Set(fs.readFileSync(SAIT+'/tools/audio-list.txt','utf8').split('\n').map(x=>x.trim()).filter(Boolean).map(fname));
 const VIDX=JSON.parse(fs.readFileSync(__dirname+'/voice10.json','utf8'));
 // записи in / ing (Дарья записывает к уроку 12): NOVOICE=1 — проверить, что без них диктант не ломается
-if(!process.env.NOVOICE)'bin1 bing1 bin4 bing4 pin2 ping2 min2 ming2 nin2 ning2 lin2 ling2 lin4 ling4 yin1 ying1 yin2 ying2 yin3 ying3 yin4 ying4 ting1 ding4'.split(' ').forEach(i=>VIDX[i]=1);
+if(!process.env.NOVOICE)'bin1 bing1 pin1 ping1 min2 ming2 lin2 ling2 nin2 ning2 pin2 ping2 lin3 ling3 min3 ming3 bin4 bing4 lin4 ling4 ting1 ding4'.split(' ').forEach(i=>VIDX[i]=1);
 const WAV=fs.readFileSync(__dirname+'/tone.wav');
 const RU2Z={'ты':'你','я':'我','хорошо':'好','звать':'叫','мама':'妈','папа':'爸','он':'他','она':'她','много (людей)':'们','вопросительная частица':'吗','являться · да':'是','не':'不'};
 const PY={'你':['ni',3],'我':['wo',3],'好':['hao',3],'叫':['jiao',4],'妈':['ma',1],'爸':['ba',4],'他':['ta',1],'她':['ta',1],'们':['men',0],'吗':['ma',0],'是':['shi',4],'不':['bu',4]};
