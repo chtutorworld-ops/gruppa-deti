@@ -1,0 +1,137 @@
+/* ============ ДЗ 12: новые экраны в старом виде ============ */
+/* ============ ДЗ 11: новые экраны в старом виде (переменные old.css) ============ */
+.pp{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.pyd{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border-radius:18px;background:#fff;box-shadow:inset 4px 4px 9px var(--o-sh1),inset -4px -4px 9px #fff;padding:6px 14px}
+.pyd.hint{animation:shk .35s;box-shadow:inset 0 0 0 3px #FF8FA8}
+.pyv{font:700 36px var(--sans);color:var(--o-ink);letter-spacing:.02em;min-width:8px}
+.pyv .py{font-size:36px}
+.pym{font-size:15px;font-weight:800;color:var(--o-mu)}.pym .t1,.pym .t2,.pym .t3,.pym .t4{font-weight:800}
+.pkb{display:flex;flex-direction:column;gap:6px}
+.pkb>div{display:flex;justify-content:center;gap:5px}
+.pk{flex:1;max-width:46px;height:46px;border-radius:12px;background:var(--o-bg);box-shadow:3px 3px 7px var(--o-sh1),-3px -3px 7px #fff;font:700 20px var(--sans);color:var(--o-ac2)}
+.pk:active{box-shadow:inset 3px 3px 7px var(--o-sh1),inset -3px -3px 7px #fff}
+.pk.bs{max-width:64px;flex:1.4;color:#B0284F}
+.ptl{font-size:14px;font-weight:800;color:var(--o-mu);margin:2px 4px -2px}
+.keys.ptk{display:grid;gap:8px}.keys.k5{grid-template-columns:repeat(5,1fr)}
+.key.pt{min-height:58px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px!important}
+.key.pt .tm{font-size:30px;line-height:1}.key.pt small{font-size:12px;font-weight:700;color:var(--o-mu)}
+html body .key.pt.on{background:var(--o-ac)!important;box-shadow:inset 3px 3px 8px #3E4CB0!important}
+html body .key.pt.on .tm,html body .key.pt.on small{color:#fff!important}
+.snd{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;flex:none}
+.snd svg.i{width:32px;height:32px}
+.imcur{display:inline-block;width:2px;height:32px;background:var(--o-ac);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* 2. введи пиньинь */
+.tpq{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.tsv{width:40px;height:26px;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tsv.t0{fill:currentColor;stroke:none}
+.tsv.t1{color:var(--tone-1,#1F5FD6)}.tsv.t2{color:var(--tone-2,#0B7285)}.tsv.t3{color:var(--tone-3,#A61E8A)}.tsv.t4{color:var(--tone-4,#C2185B)}.tsv.t0{color:#68688A}
+html body .key.pt small{font-size:12px!important;line-height:1.1}
+html body .key.pt.on .tsv{color:#fff}
+.wbox{position:relative;width:min(300px,74vw);aspect-ratio:1;margin:0 auto}
+.wbox svg.g,.wbox .hw{position:absolute;inset:0;width:100%;height:100%}
+.wbox.w8box{width:min(260px,64vw)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.chips .x{padding:4px 12px;border-radius:12px;background:#fff;box-shadow:2px 2px 6px var(--o-sh1);font-size:22px}
+.chips .x.zh{font-size:30px}
+/* иероглиф из черт: ключ фиолетовым */
+svg.hzs{display:block;width:100%;height:100%}
+svg.hzs path{fill:#2A2D4E;transition:opacity .35s,fill .35s}
+svg.hzs .kk{fill:#7B3FE4}
+svg.hzs .kh{opacity:0}
+svg.hzs .khole{fill:#F1ECFF;stroke:#B59AF2;stroke-width:14;stroke-dasharray:36 24}
+svg.hzs .gr{opacity:0}svg.hzs .gr.on{opacity:1}
+svg.hzs .pop{animation:kpop .5s var(--ease,ease)}
+@keyframes kpop{0%{fill:#C8A8FF}100%{fill:#7B3FE4}}
+.kc{color:#7B3FE4!important}
+/* 1. карточки */
+.kc1{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.kc1z{font-size:44px;line-height:1.25;color:var(--o-ink);letter-spacing:.08em}
+.kc1 p{font-size:18px;font-weight:600;color:var(--o-ink2,#3B3B66);max-width:420px}
+a.main{text-decoration:none}
+/* 2. ключ прорастает */
+.gk{display:flex;align-items:center;gap:20px;justify-content:center}
+.gkz{width:150px;height:150px;border-radius:26px;background:#fff;box-shadow:inset 4px 4px 9px var(--o-sh1),inset -4px -4px 9px #fff;padding:12px}
+.gk>div:last-child{display:flex;flex-direction:column;gap:2px}
+.gk small{font-size:15px;font-weight:800;color:var(--o-mu);text-transform:uppercase;letter-spacing:.06em}
+.gk b{font-size:30px;font-weight:800;color:#7B3FE4}.gk span{font-size:16px;font-weight:600;color:var(--o-mu)}
+.gw{display:flex;gap:12px;align-items:center;justify-content:center;width:100%}
+.gwz{width:min(150px,38vw);aspect-ratio:1;border-radius:22px;background:#fff;box-shadow:inset 4px 4px 9px var(--o-sh1),inset -4px -4px 9px #fff;padding:10px;flex:none}
+.gwi{opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s;flex:none}.gwi.on{opacity:1;transform:none}
+.wimg{display:block;width:min(150px,38vw);aspect-ratio:1;border-radius:22px;object-fit:cover;box-shadow:0 6px 16px rgba(60,40,140,.16);background:#F1ECFF}
+.wimg.ph{padding:18px}
+.gwt{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;max-width:520px}
+.gwt.on{opacity:1;transform:none}
+.gwh{display:flex;gap:10px;align-items:baseline;justify-content:center;flex-wrap:wrap}
+.gwh .py{font-size:26px;color:#4C3DB8}.gwh b{font-size:22px;color:var(--o-ink)}
+.gwf{font-size:17px;font-weight:700;color:var(--o-mu)}.gwf .zh{font-size:28px;color:var(--o-ink)}
+.gwt p{font-size:17px;font-weight:600;color:var(--o-ink);margin:0}
+.gq{display:flex;flex-direction:column;align-items:center;gap:4px}.gq svg.hzs{width:130px;height:130px}.gq .py{font-size:26px;color:#4C3DB8}
+.keys.k1{grid-template-columns:1fr}
+.key.gqk{min-height:52px!important;font-size:18px!important;font-weight:700}
+/* 3. подбери ключ */
+.fx{display:flex;gap:14px;align-items:center;justify-content:center}
+.fxz{width:min(150px,38vw);aspect-ratio:1;border-radius:22px;background:#fff;box-shadow:inset 4px 4px 9px var(--o-sh1),inset -4px -4px 9px #fff;padding:10px}
+.fxi{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.fxi .wimg{width:min(110px,30vw)}.fxi b{font-size:19px;color:var(--o-ink)}
+.wbox.fxw{width:min(220px,56vw)}
+.key.fk{min-height:72px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.key.fk .zh{font-size:34px;line-height:1.1}.key.fk small{font-size:12px;font-weight:700;color:var(--o-mu)}
+/* 4–5. n / ng */
+.nr h3{font-size:24px;margin:0 0 6px}.nr p{margin:6px 0}
+.nrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.nrl span{padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.22);font-weight:800}
+.np{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:460px}
+.npk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:22px;background:var(--o-bg);box-shadow:5px 5px 12px var(--o-sh1),-5px -5px 12px #fff}
+.npk svg.i{width:30px;height:30px;stroke:#4C3DB8}.npk b .py{font-size:38px}.npk small{font-size:15px;font-weight:800}
+.npk.nb1 small,.key.nb1 b{color:#2F80C4}.npk.nb2 small,.key.nb2 b{color:#8E3FD0}
+.npk.on{box-shadow:inset 0 0 0 3px #8E5BE8}.npk.ok{background:#F3EEFF}
+.key.nk{min-height:78px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.key.nk b{font-size:26px}.key.nk small{font-size:13px;color:var(--o-mu)}
+#pa{font-size:30px;min-height:40px}
+/* 7. маджонг */
+.mjr{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.mjr ol{margin:0;padding-left:22px;font-size:17px;line-height:1.4;color:var(--o-ink);display:flex;flex-direction:column;gap:6px}
+.mjr ol .zh{font-size:24px}
+.mjdemo{position:relative;width:200px;height:110px}
+.mjdemo .mt{width:52px;height:68px;cursor:default}
+.mjdl{position:absolute;left:0;right:0;bottom:0;display:flex;font-size:11px;font-weight:800;color:var(--o-mu)}
+.mjdl span{width:58px;text-align:center}.mjdl span:first-child{margin-left:6px}
+.mjw{width:100%;display:flex;flex-direction:column;gap:8px}
+.mjb{position:relative;width:100%}
+.mt{position:absolute;width:var(--tw,52px);height:var(--th,68px);border-radius:10px;background:linear-gradient(160deg,#FFFFFF,#F4F1FB);border:1px solid #D9D3EE;
+ box-shadow:3px 4px 0 #CFC6EC,4px 6px 10px rgba(60,40,140,.18);padding:4px;display:grid;place-items:center;transition:opacity .3s,transform .3s,filter .2s;touch-action:manipulation}
+.mt svg{width:100%;height:100%}
+.mt .dot{position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%}
+.mt.blk{filter:brightness(.82) saturate(.7)}
+.mt.sel{transform:translateY(-4px);border-color:#7B3FE4;box-shadow:0 0 0 3px #7B3FE4,4px 8px 14px rgba(60,40,140,.3)}
+.mt.hint{animation:mjh 1s 3}
+@keyframes mjh{50%{box-shadow:0 0 0 4px #FFB020,4px 8px 14px rgba(60,40,140,.3)}}
+.mt.gone{opacity:0;transform:scale(.6);pointer-events:none}
+.mjs{display:flex;flex-direction:column;gap:6px}
+.mjc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rc{display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:12px;background:#fff;border:2px solid var(--c);line-height:1.1}
+.rc .k{font-size:26px;color:var(--c)}.rc .rnm{font-size:11px;font-weight:700;color:var(--o-mu)}.rc .rcn{font-size:12px;font-weight:800;color:var(--o-ink);padding:0;min-width:0;text-align:center}
+.rc.pop{animation:kpop2 .5s}@keyframes kpop2{50%{transform:scale(1.1)}}
+.mjm{min-height:52px;text-align:center;font-size:15px;font-weight:600;color:var(--o-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mjm .zh{font-size:22px}.mjf .zh{font-size:28px}.mjm .ws{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.mjm .ws i{font-style:normal;color:#4C3DB8;font-weight:700}
+.mjbt{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.mjbt .quiet{min-height:40px!important;font-size:15px}
+.mjbt .quiet.glow{background:#F1ECFF!important;border-radius:12px}
+.mjst{display:flex;justify-content:center;gap:24px;font-size:16px;font-weight:700;color:var(--o-mu)}.mjst b{color:var(--o-ink)}
+@media (min-width:900px){
+ .gwz,.wimg,.fxz{width:190px}.fxi .wimg{width:140px}.gkz{width:180px;height:180px}
+ [data-t="7"] .mjw{flex-direction:row;align-items:flex-start}[data-t="7"] .mjb{flex:1}[data-t="7"] .mjs{width:240px;flex:none}
+ [data-t="7"] .mjc{grid-template-columns:1fr 1fr}
+}
+/* место под задание: на телефоне страница не длиннее экрана */
+html body .scr.task{min-height:calc(100dvh + 260px)!important}
+@media(min-width:700px){.pk{height:40px;max-width:52px}.pyd{min-height:54px}.key.pt{min-height:50px!important}}
+html body .key.pt small{font-size:12px!important;line-height:1.1}
+html body .key.pt.on .tsv{color:#fff}
+/* клетка для письма всегда видна целиком вместе с заданием (маленький телефон 360×640) */
+html body .wbox{width:min(300px,74vw,42vh)}
+
+@media(max-width:600px){.mjr ol{font-size:15.5px;gap:4px}.mjr ol .zh{font-size:20px}}
+@media(min-width:900px){[data-t="3"] .scene{flex-direction:row!important;flex-wrap:wrap;justify-content:center!important;column-gap:28px}[data-t="3"] .wbox.fxw{width:240px!important;margin:0}}
+.fxd .hw{padding:8%}
