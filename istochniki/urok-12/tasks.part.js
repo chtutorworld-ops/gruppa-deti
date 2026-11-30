@@ -251,7 +251,7 @@ function propis(){const n=5;let ci=0,st=0,errs=0;const log=[];
  const step=()=>{if(ci>=PR.length)return finish(n,{score:log.filter(x=>x[2]).length,of:PR.length,errs,log},`<p>Все 4 знака прописаны: <span class="zh">什 么 名 字</span>.</p>${errs?`<p>Ошибок в чертах: ${errs}. Пропиши ещё раз на листочке те, где ошибался.</p>`:'<p>Без ошибок в чертах! 🏆</p>'}`);
   const [c,py,ru]=PR[ci];
   shell(n,{step:(ci+1)+' / 4 · '+(st+1)+' / 4',sub:'',
-   scene:`<div class="lq"><b class="zh" style="font-size:34px">${c}</b> <span class="py">${esc(py)}</span> <small>«${esc(ru)}»</small></div><div class="tk"><b>${PRST[st]}</b></div><div class="wbox" id="wb">${GRID}<div class="hw" id="hw"></div></div>`,
+   scene:`<div class="lq">${st===3?"":`<b class="zh" style="font-size:34px">${c}</b>`} <span class="py">${esc(py)}</span> <small>«${esc(ru)}»</small></div><div class="tk"><b>${PRST[st]}</b></div><div class="wbox" id="wb">${GRID}<div class="hw" id="hw"></div></div>`,
    pult:`<div class="fb" id="fb"></div>${st===0?'<button class="quiet" id="rp">↻ Ещё раз</button>':''}${st===3?'<button class="quiet" id="dk">Не помню — покажи</button>':''}<button class="main" id="mn"${st===0?'':' disabled'}>Дальше</button>`});
   const box=$('#hw'),mn=$('#mn');const go=()=>{st++;if(st>3){st=0;ci++;}step();};
   if(!window.HanziWriter||!HZDATA[c]){mn.disabled=false;mn.onclick=go;return;}
