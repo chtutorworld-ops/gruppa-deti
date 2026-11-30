@@ -159,7 +159,7 @@ add(3,'字 — знак',`${hd('','','字 zì — знак, иероглиф','l
    <div class="nk c12hc">${hzK('字',[0,1,2],250,'#FF5C8A','#5B6BD8')}<div class="c12hp"><b class="z" style="color:#5B6BD8">宀</b><small>«крыша»</small><i>+</i><b class="z" style="color:#FF5C8A">子</b><small>«ребёнок» — знакомый ключ!</small></div></div>
    <div class="c12story nk rv"><div class="c12st">История знака</div><p>Под <b>крышей</b> дома родился <b>ребёнок</b> — ему дают имя и знак.</p><p class="rv">字 — «знак, иероглиф». <b>名字</b> míngzi — «имя»</p></div></div>`);
 add(3,'Пропись: 什 么 名 字',`${hd('','','Пропись: 什 · 么 · 名 · 字 — пиши на листочке','left')}
-  <div class="c12pw">${['什','么','名','字'].map(c=>`<div class="nk"><div class="hzw" data-hz="${c}" data-size="260"></div><button class="btn" data-replay="${c}">↻ Ещё раз</button></div>`).join('')}</div>
+  <div class="c12pw">${['什','么','名','字'].map(c=>`<div class="nk"><div class="hzw" data-hz="${c}" data-size="240"></div><button class="btn" data-replay="${c}">↻ Ещё раз</button></div>`).join('')}</div>
   <div class="c12note sm">Каждый знак — по 3 раза: смотри порядок черт и пиши</div>`);
 // главное: кто + 叫什么名字
 const WHO=[['你','nǐ','тебя','Как тебя зовут?'],['他','tā','его','Как его зовут?'],['她','tā','её','Как её зовут?'],['你妈妈','nǐ māma','твою маму','Как зовут твою маму?'],['你爸爸','nǐ bàba','твоего папу','Как зовут твоего папу?'],['你们','nǐmen','вас','Как вас зовут?']];

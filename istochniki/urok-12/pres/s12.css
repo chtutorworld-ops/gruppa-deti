@@ -227,3 +227,9 @@
 .c12chp i{font-style:normal;color:#AEB7CC;font-size:26px}
 
 .c12mix{grid-template-columns:repeat(5,1fr)}
+.c12pr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c12pr .u12s{font-size:42px}
+.c12pr .nk{gap:6px;padding:24px 6px}
+.c12pw{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;top:130px;bottom:70px}
+.c12pw .hzw{width:240px;height:240px}
+.c12pw .nk{padding:12px;align-content:start}
