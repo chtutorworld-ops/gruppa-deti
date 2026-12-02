@@ -9,7 +9,7 @@ from fontTools import subset
 D = (sys.argv[1] if len(sys.argv) > 1 else '/tmp/claude-0/fonts').rstrip('/') + '/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
-src = (rd('head.part.html') + rd('dz10.css') + rd('old.css') + rd('dz11.css') + rd('u12.css') + '\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style></head><body>\n'
+src = (rd('head.part.html') + rd('dz10.css') + rd('old.css') + rd('dz11.css') + rd('u12.css') + rd('u13.css') + '\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style></head><body>\n'
        '<div id="app"></div><div class="toast" id="toast"></div>\n<script>__HW__</script>\n<script>window.HZDATA=__HZDATA__;</script>\n<script>\n'
        + rd('core.part.js').replace('/*__DATA__*/', rd('tasks.part.js').split('/*__BOOT__*/')[0]) + rd('tasks.part.js').split('/*__BOOT__*/')[1] + '</script></body></html>\n')
 b64 = lambda b: base64.b64encode(b).decode()
@@ -37,7 +37,7 @@ for m in re.finditer(r'url\((\d+)\.woff2\)[^}]*unicode-range:([^;}]+)', rmin):
         need -= cps
 if need: print('НЕТ В ШРИФТЕ:', ''.join(sorted(need)))
 HW = open(D + 'hw/hanzi-writer-3.7.3/package/dist/hanzi-writer.min.js', encoding='utf-8').read().replace('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/', './')
-hzd = {c: json.load(open(D + 'hw/hanzi-writer-data-2.0.1/package/' + c + '.json', encoding='utf-8')) for c in '你我好叫妈爸他她们吗是不什么名字'}
+hzd = {c: json.load(open(D + 'hw/hanzi-writer-data-2.0.1/package/' + c + '.json', encoding='utf-8')) for c in '你我好叫妈爸他她们吗是不什么名字十夕子口亻宀'}
 out = (src.replace('/*__FONTCSS__*/', '\n'.join(css)).replace('<script>__HW__</script>', '<script>' + HW + '</script>')
        .replace('__HZDATA__', json.dumps(hzd, ensure_ascii=False)))
 assert not re.search(r'https?://(fonts\.googleapis|cdn\.jsdelivr|unpkg)', out), 'внешняя ссылка'

@@ -1,0 +1,44 @@
+/* урок 13: маджонг ключей (из ДЗ 12) */
+.mjr{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.mjr ol{margin:0;padding-left:22px;font-size:17px;line-height:1.4;color:var(--o-ink);display:flex;flex-direction:column;gap:6px}
+.mjr ol .zh{font-size:24px}
+.mjdemo{position:relative;width:200px;height:110px}
+.mjdemo .mt{width:52px;height:68px;cursor:default}
+.mjdl{position:absolute;left:0;right:0;bottom:0;display:flex;font-size:11px;font-weight:800;color:var(--o-mu)}
+.mjdl span{width:58px;text-align:center}.mjdl span:first-child{margin-left:6px}
+.mjw{width:100%;display:flex;flex-direction:column;gap:8px}
+.mjb{position:relative;width:100%}
+.mt{position:absolute;width:var(--tw,52px);height:var(--th,68px);border-radius:10px;background:linear-gradient(160deg,#FFFFFF,#F4F1FB);border:1px solid #D9D3EE;
+ box-shadow:3px 4px 0 #CFC6EC,4px 6px 10px rgba(60,40,140,.18);padding:4px;display:grid;place-items:center;transition:opacity .3s,transform .3s,filter .2s;touch-action:manipulation}
+.mt svg{width:100%;height:100%}
+.mt .dot{position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%}
+.mt.blk{filter:brightness(.82) saturate(.7)}
+.mt.sel{transform:translateY(-4px);border-color:#7B3FE4;box-shadow:0 0 0 3px #7B3FE4,4px 8px 14px rgba(60,40,140,.3)}
+.mt.hint{animation:mjh 1s 3}
+@keyframes mjh{50%{box-shadow:0 0 0 4px #FFB020,4px 8px 14px rgba(60,40,140,.3)}}
+.mt.gone{opacity:0;transform:scale(.6);pointer-events:none}
+.mjs{display:flex;flex-direction:column;gap:6px}
+.mjc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rc{display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:12px;background:#fff;border:2px solid var(--c);line-height:1.1}
+.rc .k{font-size:26px;color:var(--c)}.rc .rnm{font-size:11px;font-weight:700;color:var(--o-mu)}.rc .rcn{font-size:12px;font-weight:800;color:var(--o-ink);padding:0;min-width:0;text-align:center}
+.rc.pop{animation:kpop2 .5s}@keyframes kpop2{50%{transform:scale(1.1)}}
+.mjm{min-height:52px;text-align:center;font-size:15px;font-weight:600;color:var(--o-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mjm .zh{font-size:22px}.mjf .zh{font-size:28px}.mjm .ws{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.mjm .ws i{font-style:normal;color:#4C3DB8;font-weight:700}
+.mjbt{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.mjbt .quiet{min-height:40px!important;font-size:15px}
+.mjbt .quiet.glow{background:#F1ECFF!important;border-radius:12px}
+.mjst{display:flex;justify-content:center;gap:24px;font-size:16px;font-weight:700;color:var(--o-mu)}.mjst b{color:var(--o-ink)}
+.mjk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:100%}.mjk span{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 2px;text-align:center;border-radius:12px;background:#fff;border:1px solid #D9D3EE}
+.mjk .zh{font-size:28px;color:#5B4BA0;line-height:1.1}.mjk small{font-size:11px;line-height:1.15;font-weight:700;color:var(--o-mu)}
+.mjc{grid-template-columns:repeat(6,1fr)}.rc .k{font-size:22px}
+@media(max-width:600px){.mjr ol{font-size:15px;gap:4px}.mjr ol .zh{font-size:20px}.mjc{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){[data-t="3"] .mjw{flex-direction:row;align-items:flex-start}[data-t="3"] .mjb{flex:1}[data-t="3"] .mjs{width:260px;flex:none}[data-t="3"] .mjc{grid-template-columns:1fr 1fr 1fr}}
+/* урок 13: собери вопрос */
+.sqq{font-size:24px;font-weight:800;color:var(--o-ink);text-align:center}
+.sql{min-height:86px;width:100%;max-width:560px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:10px;border-radius:18px;background:#fff;border:2px dashed #C9C2F2}
+.sql.ok{border:2px solid #2DBE8C;background:#EFFAF5}.sql.hint{animation:sqsh .4s}@keyframes sqsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sqe{color:var(--o-mu);font-size:15px;font-weight:600}
+.sqb{width:100%;max-width:560px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.sqt{min-width:64px;min-height:64px;padding:6px 12px;border-radius:14px;background:linear-gradient(160deg,#FFFFFF,#F4F1FB);border:1px solid #D9D3EE;box-shadow:3px 4px 0 #CFC6EC;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation}
+.sqt .zh{font-size:30px;line-height:1.1;color:var(--o-ink);font-weight:400}.sqt small{font-size:13px;font-weight:700;color:#5B4BA0}
+.sqt.in{box-shadow:none;background:#F1ECFF}.sqt.gap{visibility:hidden;min-width:64px}
+.sql+.sqb{margin-top:6px}

@@ -41,9 +41,9 @@ const VOICE=AUDIO+'voice/';
 const playVoice=(id,el)=>tryURL(VOICE+id+'.wav',el);
 
 /* ---------- каркас экрана задания ---------- */
-const EMO={1:'✍️',2:'🃏'};
-const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8'};
-function topHTML(){return `<div class="otop n"><span class="zh">名字</span><div><h1>Задания урока 13</h1><small>Пропись 什 么 名 字 · мемори</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
+const EMO={1:'✍️',2:'🧩',3:'🀄',4:'🃏'};
+const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8',3:'#5B6BD8,#8E5BE8',4:'#8E5BE8,#5B6BD8'};
+function topHTML(){return `<div class="otop n"><span class="zh">名字</span><div><h1>Задания урока 13</h1><small>Пропись 什 么 名 字 · собери вопрос · маджонг ключей · мемори</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
 function pbarHTML(){const d=Object.keys(S.done).filter(k=>S.done[k]).length,pc=Math.round(d*100/NT);
  return `<div class="opbar n prog"><div class="pbt"><span>Выполнено <b>${d} из ${NT}</b></span><em>${pc}%</em></div><div class="pbl"><i style="width:${pc}%"></i></div></div>`;}
 function topOn(){const m=$('#me');if(m)m.onclick=()=>{clearTimers();stopGame();S.name='';keep();start();};}

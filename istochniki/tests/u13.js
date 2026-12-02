@@ -46,7 +46,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
   const done=async n=>{await p.waitForFunction(n=>{const h=document.querySelector('.fin-box h2');return h&&h.textContent.includes('Задание '+n+' сделано');},n,{timeout:30000});await shot(n+'-fin');};
   try{
    await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(500);await shot('0-list');
-   const tiles=await p.$$eval('.tile',e=>e.length);if(tiles!==2)log.bad.push('в списке '+tiles+' заданий, а не 2');
+   const tiles=await p.$$eval('.tile',e=>e.length);if(tiles!==4)log.bad.push('в списке '+tiles+' заданий, а не 4');
    // ---- 1. пропись
    await tapS('.tile[data-n="1"]');await p.waitForSelector('#hw');await sleep(400);
    const PR=await p.evaluate(()=>PR.map(x=>x[0]));
@@ -60,21 +60,50 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
      if(await ys()<y0-5)log.jump.push('1: страница прыгнула наверх ('+c+')');
      await tapS('#mn');}}
    await done(1);await tapS('#nx');await sleep(500);
-   // ---- 2. мемори
-   await p.waitForSelector('#mg');await sleep(300);await shot('2-start');await fits('2 мемори');
+   // ---- 2. собери вопрос
+   const SQx=await p.evaluate(()=>SQ);
+   for(let k=0;k<SQx.length;k++){await p.waitForSelector('#sqb');await sleep(200);const [ru,who,traps]=SQx[k];const right=[who,'叫','什么','名字'];
+    const pickT=async t=>{const els=await p.$$('#sqb .sqt[data-i]');for(const e of els){if((await e.$eval('.zh',x=>x.textContent))===t){await tap(e);return;}}throw new Error('2: нет плитки '+t);};
+    if(k===0){await shot('2-start');await fits('2 начало');}
+    if(k===2){
+     for(const t of [who,'你','叫','什么','名字'])await pickT(t);const y0=await ys();await tapS('#mn');await sleep(250);
+     const h=await p.$eval('#fb',e=>e.textContent);if(!/один раз/.test(h))log.bad.push('2: нет подсказки про два «кто»: '+h);if(await ys()<y0-5)log.jump.push('2: прыжок');await shot('2-trap');await fits('2 ловушка');
+     const extra=(await p.$$('#sql .sqt'))[1];await tap(extra);await sleep(100);await tapS('#mn');}
+    else if(k===1){for(const t of ['他','叫','什么','名字','吗'])await pickT(t);await tapS('#mn');await sleep(200);const h=await p.$eval('#fb',e=>e.textContent);if(!/吗/.test(h))log.bad.push('2: нет подсказки про 吗');
+     const ex=(await p.$$('#sql .sqt'))[4];await tap(ex);await sleep(100);await tapS('#mn');}
+    else{for(const t of right)await pickT(t);await tapS('#mn');}
+    await sleep(200);if(!await p.$('#fb.ok'))log.bad.push('2: верный ответ не принят: '+ru);if(k===0)await shot('2-ok');await tapS('#mn');}
+   await done(2);await tapS('#nx');await sleep(500);
+   // ---- 3. маджонг ключей
+   await p.waitForSelector('.mjdemo');await fits('3 правила');await shot('3-rule');await tapS('#mn');
+   const fr=async()=>(await p.evaluate(()=>__mj())).filter(x=>x.free);
+   const tile=async i=>(await p.$$('#mjb .mt'))[i];
+   for(let r=0;r<2;r++){await p.waitForSelector('#mjb .mt');await sleep(400);await fits('3 раунд '+(r+1));await shot('3-board-'+r);
+    if(r===0){const bl=await p.$('#mjb .mt.blk');if(bl){await tap(bl);await sleep(150);const t=await p.$eval('#mjm',e=>e.textContent);if(!/зажата/.test(t))log.bad.push('3: нажатие на зажатую без объяснения');}
+     const f=await fr();const a=f[0],b=f.find(x=>x.r!==a.r);
+     if(b){await tap(await tile(a.id));await tap(await tile(b.id));await sleep(200);const t=await p.$eval('#mjm',e=>e.textContent);if(!/Ключи разные/.test(t))log.bad.push('3: неверная пара без объяснения');await shot('3-wrong');await tap(await tile(b.id));await sleep(100);}
+     await tapS('#bh');await sleep(200);if(!await p.$('.mt.hint'))log.bad.push('3: подсказка не подсветила');}
+    for(let g=0;g<70;g++){if(!await p.$('#mjb .mt:not(.gone)'))break;const f=await fr();let pr=null;
+     for(let i=0;i<f.length&&!pr;i++)for(let j=i+1;j<f.length;j++)if(f[i].r===f[j].r){pr=[f[i],f[j]];break;}
+     if(!pr){await tapS('#bm');await sleep(300);continue;}
+     await tap(await tile(pr[0].id));await tap(await tile(pr[1].id));await sleep(350);if(g===0&&r===0)await shot('3-match');}
+    if(r===0){await p.waitForSelector('.fin-box',{timeout:5000});await shot('3-round');await tapS('#mn');}}
+   await done(3);await tapS('#nx');await sleep(500);
+   // ---- 4. мемори
+   await p.waitForSelector('#mg');await sleep(300);await shot('4-start');await fits('4 мемори');
    const MEMx=await p.evaluate(()=>MEM);const by={};MEMx.forEach(([a,ru],i)=>{by[a]=i;by[ru]=i;});
    const cards=await p.$$eval('.mc .mcf',e=>e.map(x=>x.textContent));
    // нарочно неверная пара
    let a0=0,b0=cards.findIndex((t,j)=>j>0&&by[t]!==by[cards[0]]);
-   await tapS(`.mc[data-j="${a0}"]`);await tapS(`.mc[data-j="${b0}"]`);await sleep(200);if(!await p.$('#fb.hint'))log.bad.push('2: не та пара без подсказки');await shot('2-miss');await sleep(1100);
+   await tapS(`.mc[data-j="${a0}"]`);await tapS(`.mc[data-j="${b0}"]`);await sleep(200);if(!await p.$('#fb.hint'))log.bad.push('4: не та пара без подсказки');await shot('4-miss');await sleep(1100);
    const used=new Set();
    for(let j=0;j<cards.length;j++){if(used.has(j))continue;const k=cards.findIndex((t,q)=>q!==j&&!used.has(q)&&by[t]===by[cards[j]]);used.add(j);used.add(k);
-    const y0=await ys();await tapS(`.mc[data-j="${j}"]`);await tapS(`.mc[data-j="${k}"]`);await sleep(320);if(await ys()<y0-5)log.jump.push('2: страница прыгнула');}
-   await done(2);await tapS('#nx');await sleep(500);await shot('3-itogi');
-   const t=await p.textContent('body');if(!/Все 2 заданий сделаны/.test(t))log.bad.push('итоги: не все задания отмечены');
-   await tapS('#go');await sleep(300);const dn=await p.$$eval('.tile.done',e=>e.length);if(dn!==2)log.bad.push('список: готово '+dn+' из 2');
+    const y0=await ys();await tapS(`.mc[data-j="${j}"]`);await tapS(`.mc[data-j="${k}"]`);await sleep(320);if(await ys()<y0-5)log.jump.push('4: страница прыгнула');}
+   await done(4);await tapS('#nx');await sleep(500);await shot('5-itogi');
+   const t=await p.textContent('body');if(!/Все 4 заданий сделаны/.test(t))log.bad.push('итоги: не все задания отмечены');
+   await tapS('#go');await sleep(300);const dn=await p.$$eval('.tile.done',e=>e.length);if(dn!==4)log.bad.push('список: готово '+dn+' из 4');
   }catch(e){log.bad.push('СТОП: '+e.message.split('\n')[0]);await shot('stop');}
-  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=2;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
+  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=4;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
   if(log.saves.some(s=>s.hw&&s.hw!=='u13'))log.bad.push('сохраняется не в u13');
   const au=await p.evaluate(()=>window.__au||[]).catch(()=>[]);const bada=au.filter(a=>a.err);if(bada.length)log.bad.push('ошибки <audio>: '+bada.length);
   console.log(`\n== ${v} ${w}×${h}: звуков ${log.ok.size} (${[...log.ok].join('')}), сохранений ${log.saves.length}`);
