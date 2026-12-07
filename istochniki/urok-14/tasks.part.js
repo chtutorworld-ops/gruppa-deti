@@ -503,7 +503,7 @@ function memo(){const n=8,L=MEM,NP=L.length;
 /* ================= список, старт, итоги ================= */
 function start(){clearTimers();
  $('#app').innerHTML=`<div class="scr start fade">${topHTML()}<div class="pan n" style="text-align:center"><h2>Кто это?</h2>
-  <p class="lead">Задания урока 14: пропись 谁 哥 姐 弟 妹, семейный альбом 小美, собери фразу и мемори. Делай по номерам.</p>
+  <p class="lead">Сначала вспоминаем слова и говорим с 小美, потом новое: пропись 谁 哥 姐 弟 妹, семейный альбом, собери фразу. Делай по номерам.</p>
   <input class="inp" id="nm" autocomplete="given-name" placeholder="Имя и буква фамилии" value="${esc(S.name||'')}">
   <button class="main" id="go">Начать →</button></div></div>`;
  const go=()=>{const v=$('#nm').value.trim();if(!v){$('#nm').focus();toast('Напиши своё имя');return;}
