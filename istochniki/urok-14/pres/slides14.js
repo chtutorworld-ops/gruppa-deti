@@ -28,26 +28,31 @@ const cab=(nums,title,sub)=>`${hd('','',title,'left')}
 
 /* ===== 1. Повторение ===== */
 const FAM0=[['xiaomei','她叫什么名字？','tā jiào shénme míngzi?','她叫小美。','tā jiào Xiǎo Měi.'],
- ['mama','她妈妈叫什么名字？','tā māma jiào shénme míngzi?','她妈妈叫 Lǐ Nà。','tā māma jiào Lǐ Nà.'],
- ['baba','她爸爸叫什么名字？','tā bàba jiào shénme míngzi?','她爸爸叫 Lǐ Dōng。','tā bàba jiào Lǐ Dōng.']];
-add(1,'Помните 小美? Её мама и папа',`${hd('','','Помните 小美? Спрашиваем: 叫什么名字？','left')}
-  <div class="c14rep">${FAM0.map(([k,q,qp,a,ap],i)=>`<div class="nk c14ri${i?' rv':''}">${pol(k)}<div class="c14q"><span class="z">${q}</span><span class="pyn">${tp(qp)}</span></div>
-   <div class="c14a rv"><span class="z">${a}</span><span class="pyn">${tp(ap)}</span></div></div>`).join('')}</div>`);
-add(1,'Спрашиваем по цепочке',`${hd('','','Спрашиваем по цепочке: 你叫什么名字？','left')}<div class="mode ind">🎤 По цепочке · включи микрофон</div>
-  <div class="c12chn">${[1,2,3,4,5].map(i=>`<div class="nk"><button class="sxn" data-tick aria-label="Отметить ученика ${i}">${i}</button>
-   ${i===1?`<div class="c12cs"><small>начинает</small><span class="z">你叫什么名字？</span></div><div class="c12cs c12last"><small>в конце отвечает</small><span class="z">我叫 …</span></div>`
-    :`<div class="c12cs"><small>отвечает</small><span class="z">我叫 …</span></div><div class="c12cs"><small>и спрашивает ${i<5?i+1:1}</small><span class="z">你叫什么名字？</span></div>`}</div>`).join('<span class="c12ar">→</span>')}</div>
-  <div class="c12chp nk"><span class="pyn">${tp('nǐ jiào shénme míngzi?')}</span><i>·</i><span class="pyn">${tp('wǒ jiào …')}</span></div>
-  <div class="c12note sm">1 спрашивает 2 → 2 отвечает и спрашивает 3 → … → 5 спрашивает 1. Учитель молчит — говорите только вы!</div>`);
+ ['mama','她妈妈叫什么名字？','tā māma jiào shénme míngzi?','她妈妈叫 Wáng Lì。','tā māma jiào Wáng Lì.'],
+ ['baba','她爸爸叫什么名字？','tā bàba jiào shénme míngzi?','她爸爸叫 Lǐ Dàmíng。','tā bàba jiào Lǐ Dàmíng.']];
 // диктант на листочке: учитель говорит слог, дети пишут пиньинь с тоном; ответы — по клику
 const DICT=['bīng','mín','fàng','tān','zhēng','pèn','lǐn','gāng','shén','dìng'];
 const NAS=/(ing|ang|eng|ong)$/,NONAS=/(in|an|en)$/;
 const plain=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const fs=s=>{const p=plain(s);const m=NAS.exec(p)||NONAS.exec(p);if(!m)return `<span class="syl u12s">${s}</span>`;const i=m.index;const ng=NAS.test(p);
  return `<span class="syl u12s">${s.slice(0,i)}<b class="${ng?'ng':'n0'}">${s.slice(i)}</b></span>`;};
-add(1,'Диктант на листочке',`${hd('','','Диктант на листочке: in · ing · an · ang · en · eng','left')}
-  <div class="c14dict">${DICT.map((s,i)=>`<div class="nk"><span>${i+1}</span><div class="rv">${fs(s)}</div></div>`).join('')}</div>
-  <div class="c12note sm">Учитель говорит слог — пиши пиньинь с тоном. Ответы открываются по клику</div>`);
+// открытая самостоятельная на фонетику (разгон): учитель говорит слог, дети показывают 1, 2 или 3
+const OC=[[['bīn','bīng','pīng'],2],[['míng','mín','mǐn'],2],[['fàn','fāng','fàng'],3],[['tān','tāng','dān'],1],[['zhēn','zhēng','zhèng'],2],
+ [['pèng','bèn','pèn'],3],[['lǐn','lǐng','lín'],1],[['gān','kāng','gāng'],3],[['shén','shéng','chén'],1],[['dìng','dǐng','tìng'],1]];
+add(1,'Разгон: какой слог?',`${hd('','','Разгон: какой слог сказал учитель? Покажи 1, 2 или 3','left')}
+  <div class="c14oc">${OC.map(([v,a],i)=>`<div class="nk"><span class="c12n">${i+1}</span><div class="c14v">${v.map((w,j)=>`<div><b>${j+1}</b>${fs(w)}${j+1===a?'<i class="rv">✓</i>':''}</div>`).join('')}</div></div>`).join('')}</div>
+  <div class="c12note sm">Ответ — жестом в камеру. По клику — правильный</div>`);
+add(1,'Задания № 1 и № 2: вспоминаем слова',cab([[1,'Поймай иероглиф','Карточки едут — лови нужную. Все наши иероглифы'],[2,'Собери комплект карточек','Иероглиф + пиньинь + перевод: 什 么 名 字 吗 是 不 妈 爸']],'Работаем в кабинете: задания № 1 и № 2'));
+add(1,'Спрашиваем по цепочке',`${hd('','','Спрашиваем по цепочке: 你叫什么名字？','left')}<div class="mode ind">🎤 По цепочке · включи микрофон</div>
+  <div class="c12chn">${[1,2,3,4,5].map(i=>`<div class="nk"><button class="sxn" data-tick aria-label="Отметить ученика ${i}">${i}</button>
+   ${i===1?`<div class="c12cs"><small>начинает</small><span class="z">你叫什么名字？</span></div><div class="c12cs c12last"><small>в конце отвечает</small><span class="z">我叫 …</span></div>`
+    :`<div class="c12cs"><small>отвечает</small><span class="z">我叫 …</span></div><div class="c12cs"><small>и спрашивает ${i<5?i+1:1}</small><span class="z">你叫什么名字？</span></div>`}</div>`).join('<span class="c12ar">→</span>')}</div>
+  <div class="c12chp nk"><span class="pyn">${tp('nǐ jiào shénme míngzi?')}</span><i>·</i><span class="pyn">${tp('wǒ jiào …')}</span></div>
+  <div class="c12note sm">1 спрашивает 2 → 2 отвечает и спрашивает 3 → … → 5 спрашивает 1. Учитель молчит — говорите только вы!</div>`);
+add(1,'Помните 小美? Её мама и папа',`${hd('','','Помните 小美? Спрашиваем: 叫什么名字？','left')}
+  <div class="c14rep">${FAM0.map(([k,q,qp,a,ap],i)=>`<div class="nk c14ri${i?' rv':''}">${pol(k)}<div class="c14q"><span class="z">${q}</span><span class="pyn">${tp(qp)}</span></div>
+   <div class="c14a rv"><span class="z">${a}</span><span class="pyn">${tp(ap)}</span></div></div>`).join('')}</div>`);
+add(1,'Задания № 3 и № 4: готовимся к разговору',cab([[3,'Расставь тоны','Мини-диалог 小美 пиньинем без тонов'],[4,'Разговор с 小美','小美 говорит голосом — отвечай в микрофон и спрашивай её про маму и папу']],'Работаем в кабинете: задания № 3 и № 4'));
 
 /* ===== 2. Фонетика ===== */
 const ZT=[['妈妈','māma','мама','1 + 0',0],['爸爸','bàba','папа','4 + 0',0],['哥哥','gēge','старший брат','1 + 0',1],['姐姐','jiějie','старшая сестра','3 + 0',1],['弟弟','dìdi','младший брат','4 + 0',1],['妹妹','mèimei','младшая сестра','4 + 0',1]];
@@ -126,9 +131,9 @@ add(3,'妹 — ключи',hzSlide('妹','mèi','младшая сестра',[0
 add(3,'Пропись: 谁 哥 姐 弟 妹',`${hd('','','Пропись: 谁 · 哥 · 姐 · 弟 · 妹 — пиши на листочке','left')}
   <div class="c14pw">${NEWZ.map(c=>`<div class="nk"><div class="hzw" data-hz="${c}" data-size="200"></div><button class="btn" data-replay="${c}">↻ Ещё раз</button></div>`).join('')}</div>
   <div class="c12note sm">Каждый знак — по 3 раза: смотри порядок черт и пиши</div>`);
-add(3,'Задание № 1 — пропись',cab([[1,'Пропись: 谁 哥 姐 弟 妹','Смотри, обведи 2 раза и напиши по памяти — каждый знак']],'Работаем в кабинете: задание № 1'));
+add(3,'Задание № 5 — пропись',cab([[5,'Пропись: 谁 哥 姐 弟 妹','Смотри, обведи 2 раза и напиши по памяти — каждый знак']],'Работаем в кабинете: задание № 5'));
 // альбом: учитель спрашивает 他是谁？/她是谁？ — ребёнок отвечает по фото в микрофон
-const ALB=[['baba','他','爸爸','bàba','Lǐ Dōng'],['mama','她','妈妈','māma','Lǐ Nà'],['gege','他','哥哥','gēge','Dàmíng'],['jiejie','她','姐姐','jiějie','Lìli'],['didi','他','弟弟','dìdi','Dōngdong'],['meimei','她','妹妹','mèimei','Tiántian']];
+const ALB=[['baba','他','爸爸','bàba','Lǐ Dàmíng'],['mama','她','妈妈','māma','Wáng Lì'],['gege','他','哥哥','gēge','Dàlóng'],['jiejie','她','姐姐','jiějie','Nàna'],['didi','他','弟弟','dìdi','Dōngdong'],['meimei','她','妹妹','mèimei','Tiántian']];
 add(3,'Альбом 小美: 他是谁？',`${hd('','','Альбом 小美: 他是谁？她是谁？ — отвечаем по очереди','left')}<div class="mode ind">🎤 По очереди · включи микрофон</div>
   <div class="c14alb">${ALB.map(([k,t,z,p])=>`<div class="nk">${pol(k)}<div class="c14aq"><span class="z">${t}是谁？</span></div><div class="c14aa rv"><span class="z">${t}是我${z}。</span><span class="pyn">${tp(t==='他'?'tā':'tā')} ${tp('shì wǒ '+p+'.')}</span></div></div>`).join('')}</div>`);
 add(3,'Альбом 小美: как зовут?',`${hd('','','А как зовут? 他叫什么名字？','left')}<div class="mode ind">🎤 По очереди · включи микрофон</div>
@@ -138,8 +143,8 @@ const SC2=[['didi',['哥哥','弟弟','妹妹'],2],['jiejie',['妈妈','妹妹',
 add(3,'Самостоятельная: кто это?',`${hd('','','Самостоятельная: кто это у 小美? Покажи 1, 2 или 3','left')}
   <div class="c14sc">${SC2.map(([k,v,a],i)=>`<div class="nk"><span class="c12n">${i+1}</span>${pol(k)}<div class="c14v">${v.map((w,j)=>`<div><b>${j+1}</b><span class="z">${w}</span>${j+1===a?'<i class="rv">✓</i>':''}</div>`).join('')}</div></div>`).join('')}</div>
   <div class="c12note sm">По клику подсвечивается правильный ответ</div>`);
-add(3,'Задания № 2 и № 3',cab([[2,'Семейный альбом','Кто на фото? Подпиши фото в альбоме 小美'],[3,'Собери фразу','他是谁？ 她是我姐姐。 你哥哥叫什么名字？ — из плиток']],'Работаем в кабинете: задания № 2 и № 3'));
-add(3,'Задание № 4 — мемори (запас)',cab([[4,'Мемори (запасная игра)','Если осталось время: пары иероглиф + перевод, и новые слова тоже']],'Если осталось время: задание № 4'));
+add(3,'Задания № 6 и № 7',cab([[6,'Семейный альбом','Кто на фото? Подпиши фото в альбоме 小美'],[7,'Собери фразу','他是谁？ 她是我姐姐。 你哥哥叫什么名字？ — из плиток']],'Работаем в кабинете: задания № 6 и № 7'));
+add(3,'Задание № 8 — мемори (запас)',cab([[8,'Мемори (запасная игра)','Если осталось время: пары иероглиф + перевод, и новые слова тоже']],'Если осталось время: задание № 8'));
 
 /* ===== 4. конец ===== */
 add(4,'Урок окончен',`<div class="c11cov"><div class="c11cl"><div class="k2">Урок 14</div><div class="c11ct">Урок окончен!</div>

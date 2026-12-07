@@ -48,5 +48,6 @@ for root in (os.path.join(HERE, '..', '..', 'public'), os.path.join(HERE, '..', 
         os.makedirs(os.path.join(z, 'img'), exist_ok=True); os.makedirs(u, exist_ok=True)
         shutil.copyfile(os.path.join(HERE, 'index.html'), os.path.join(z, 'index.html'))
         if os.path.exists(os.path.join(HERE, 'uchitel.html')): shutil.copyfile(os.path.join(HERE, 'uchitel.html'), os.path.join(u, 'index.html'))
+        shutil.copyfile(os.path.join(HERE, 'pinyin-pro.js'), os.path.join(z, 'pinyin-pro.js'))
         for f in os.listdir(os.path.join(HERE, 'img')): shutil.copyfile(os.path.join(HERE, 'img', f), os.path.join(z, 'img', f))
 print('KB', len(out) // 1024, 'иероглифов', len(hz))

@@ -41,9 +41,9 @@ const VOICE=AUDIO+'voice/';
 const playVoice=(id,el)=>tryURL(VOICE+id+'.wav',el);
 
 /* ---------- каркас экрана задания ---------- */
-const EMO={1:'✍️',2:'📷',3:'🧩',4:'🃏'};
-const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8',3:'#5B6BD8,#8E5BE8',4:'#8E5BE8,#5B6BD8'};
-function topHTML(){return `<div class="otop n"><span class="zh">谁</span><div><h1>Задания урока 14</h1><small>Пропись 谁 哥 姐 弟 妹 · семейный альбом · собери фразу · мемори</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
+const EMO={1:'🎯',2:'🗂️',3:'🎵',4:'💬',5:'✍️',6:'📷',7:'🧩',8:'🃏'};
+const RBX={1:'#5B6BD8,#8E5BE8',2:'#8E5BE8,#5B6BD8',3:'#5B6BD8,#8E5BE8',4:'#8E5BE8,#5B6BD8',5:'#5B6BD8,#8E5BE8',6:'#8E5BE8,#5B6BD8',7:'#5B6BD8,#8E5BE8',8:'#8E5BE8,#5B6BD8'};
+function topHTML(){return `<div class="otop n"><span class="zh">谁</span><div><h1>Задания урока 14</h1><small>Повторение: поймай иероглиф · комплект карточек · тоны · разговор с 小美. Новое: пропись · альбом · собери фразу</small></div>${S.name?`<button class="ome" id="me">${esc(S.name)} ✎</button>`:''}</div>`;}
 function pbarHTML(){const d=Object.keys(S.done).filter(k=>S.done[k]).length,pc=Math.round(d*100/NT);
  return `<div class="opbar n prog"><div class="pbt"><span>Выполнено <b>${d} из ${NT}</b></span><em>${pc}%</em></div><div class="pbl"><i style="width:${pc}%"></i></div></div>`;}
 function topOn(){const m=$('#me');if(m)m.onclick=()=>{clearTimers();stopGame();S.name='';keep();start();};}

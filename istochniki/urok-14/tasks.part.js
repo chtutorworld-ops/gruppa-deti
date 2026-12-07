@@ -1,5 +1,9 @@
 /* ---------- данные ---------- */
 const TASKS=[null,
+ {t:'Поймай иероглиф',s:'Вспоминаем слова: карточки едут, лови нужную. Все наши иероглифы',run:()=>catchGame()},
+ {t:'Собери комплект карточек',s:'Иероглиф + пиньинь + перевод: 什 么 名 字 吗 是 不 妈 爸',run:()=>kit()},
+ {t:'Расставь тоны',s:'Диалог 小美 пиньинем без тонов — поставь тоны сам',run:()=>tones()},
+ {t:'Разговор с 小美',s:'小美 говорит голосом, ты отвечаешь в микрофон и спрашиваешь её про маму и папу',run:()=>talk()},
  {t:'Пропись: 谁 哥 姐 弟 妹',s:'Смотри, обведи 2 раза и напиши по памяти',run:()=>propis()},
  {t:'Семейный альбом',s:'Кто на фото у 小美? Подпиши фото, а потом найди фото по фразе',run:()=>album()},
  {t:'Собери фразу',s:'他是谁？ 他是我哥哥。 你妹妹叫什么名字？ — из плиток',run:()=>sq()},
@@ -69,10 +73,211 @@ function hwOpts(sz,extra){return Object.assign({width:sz,height:sz,padding:sz*.0
  strokeAnimationSpeed:1,delayBetweenStrokes:260,charDataLoader:(ch,ok)=>ok(HZDATA[ch])},extra||{});}
 // одна клетка: квиз Hanzi Writer
 
+
+IC.mic='<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
+/* ================= 4. Разговор с 小美: ребёнок говорит в микрофон, распознавание речи браузера (zh-CN) =================
+   Реплики 小美 — детский голос из урока 6 (audio/girl/). Ответ ребёнка сверяем по слогам пиньиня (pinyin-pro.js рядом со страницей):
+   слово не услышано → просим сказать ещё раз; слово понято, но тон звучит как другой → подсказываем, как сказать (фраза засчитана). */
+const GIRL=t=>tryURL(AUDIO+'girl/'+code(String(t).replace(/[^㐀-鿿]/g,''))+'.mp3');
+const TLK=[
+ {ai:'你好！我叫小美。你叫什么名字？',py:'Nǐ hǎo! Wǒ jiào Xiǎo Měi. Nǐ jiào shénme míngzi?',ru:'Привет! Меня зовут Сяо Мэй. Как тебя зовут?'},
+ {kid:[['我','wo3'],['叫','jiao4'],'*'],zh:'我叫 …',py:'Wǒ jiào …',ru:'Ответь: меня зовут … (своё имя)'},
+ {kid:[['你','ni3'],['妈妈','ma1 ma0'],['叫','jiao4'],['什么','shen2 me0'],['名字','ming2 zi0']],zh:'你妈妈叫什么名字？',py:'Nǐ māma jiào shénme míngzi?',ru:'Спроси, как зовут её маму'},
+ {ai:'我妈妈叫王丽。你妈妈叫什么名字？',py:'Wǒ māma jiào Wáng Lì. Nǐ māma jiào shénme míngzi?',ru:'Мою маму зовут Ван Ли. А как зовут твою маму?'},
+ {kid:[['我','wo3'],['妈妈','ma1 ma0'],['叫','jiao4'],'*'],zh:'我妈妈叫 …',py:'Wǒ māma jiào …',ru:'Ответь: мою маму зовут …'},
+ {kid:[['你','ni3'],['爸爸','ba4 ba0'],['叫','jiao4'],['什么','shen2 me0'],['名字','ming2 zi0']],zh:'你爸爸叫什么名字？',py:'Nǐ bàba jiào shénme míngzi?',ru:'Спроси, как зовут её папу'},
+ {ai:'我爸爸叫李大明。你爸爸叫什么名字？',py:'Wǒ bàba jiào Lǐ Dàmíng. Nǐ bàba jiào shénme míngzi?',ru:'Моего папу зовут Ли Даминг. А как зовут твоего папу?'},
+ {kid:[['我','wo3'],['爸爸','ba4 ba0'],['叫','jiao4'],'*'],zh:'我爸爸叫 …',py:'Wǒ bàba jiào …',ru:'Ответь: моего папу зовут …'},
+ {ai:'她是我妈妈吗？',photo:'mama',py:'Tā shì wǒ māma ma?',ru:'Она моя мама?'},
+ {kid:[['是','shi4'],['她','ta1'],['是','shi4'],['你','ni3'],['妈妈','ma1 ma0']],zh:'是，她是你妈妈。',py:'Shì, tā shì nǐ māma.',ru:'Ответь: да, она твоя мама'},
+ {ai:'他是你爸爸吗？',photo:'baba',py:'Tā shì nǐ bàba ma?',ru:'Он твой папа?'},
+ {kid:[['不是','bu4 shi4'],['他','ta1'],['是','shi4'],['你','ni3'],['爸爸','ba4 ba0']],zh:'不是，他是你爸爸。',py:'Bú shì, tā shì nǐ bàba.',ru:'Ответь: нет, он твой папа (папа 小美)'},
+ {ai:'是，他是我爸爸。太好了！再见！',py:'Shì, tā shì wǒ bàba. Tài hǎo le! Zàijiàn!',ru:'Да, он мой папа. Отлично! Пока!'}];
+const TLK_ALB={mama:'img/f-mama.webp',baba:'img/f-baba.webp'};
+const TNAME={1:'1-й',2:'2-й',3:'3-й',4:'4-й'};
+const THOW={1:'начни выше и держи голос ровно, на одной высокой ноте',2:'веди голос снизу вверх, как будто удивлённо переспрашиваешь «да?»',3:'опусти голос низко, в «ямку»',4:'начни высоко и резко брось голос вниз, как команду'};
+let PYLIB=null;
+function pyLib(){if(PYLIB)return PYLIB;PYLIB=new Promise(res=>{if(window.pinyinPro)return res(window.pinyinPro);const s=document.createElement('script');s.src='pinyin-pro.js';s.onload=()=>res(window.pinyinPro||null);s.onerror=()=>res(null);document.head.appendChild(s);});return PYLIB;}
+const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+// разбор: [{b:'ma',t:1,w:номер слова,s:номер слога}] и '*' — любое (имя)
+function tlkSpec(kid){const out=[];kid.forEach((W,w)=>{if(W==='*'){out.push({any:1,w});return;}W[1].split(' ').forEach((sy,s)=>{const m=/^([a-zü]+)(\d)$/.exec(sy);out.push({b:m[1],t:+m[2],w,s});});});return out;}
+const tlkNorm=b=>b==='shui'?'shei':b.replace(/v/g,'ü');
+function tlkSyl(lib,text){const zh=String(text).replace(/[，。！？、,.!?\s]/g,'');if(!zh)return [];
+ return lib.pinyin(zh,{toneType:'num',type:'array',v:false}).map(x=>{const m=/^([a-zü]+)(\d?)$/i.exec(x);return m?{b:tlkNorm(m[1].toLowerCase()),t:+(m[2]||0)}:{b:x.toLowerCase(),t:-1};});}
+// сверка одной версии распознавания с ожидаемой фразой
+function tlkCheck(spec,got){let j=0;const miss=[],tone=[];
+ for(let i=0;i<spec.length;i++){const e=spec[i];
+  if(e.any){const nx=spec.slice(i+1).find(x=>!x.any);let k=j;if(nx){while(k<got.length&&got[k].b!==nx.b)k++;}else k=got.length;if(k-j<1)miss.push(e);j=k;continue;}
+  let k=j;while(k<got.length&&got[k].b!==e.b)k++;
+  if(k>=got.length){miss.push(e);continue;}
+  const g=got[k].t;if(e.t&&g&&g!==e.t&&!(e.t===3&&g===2)&&e.b!=='bu'&&g>0)tone.push({e,g});j=k+1;}
+ return {miss,tone,cost:miss.length*10+tone.length};}
+function talk(){const n=4;let k=0,score=0,heard=0,noMic=false;const ans=[],miss=[],log=[];
+ const bub=(who,html)=>{log.push(`<div class="tb ${who}">${who==='ai'?'<img class="tav" src="img/f-xiaomei.webp" alt="">':''}<div class="tbx">${html}</div></div>`);};
+ const draw=(say,pultHTML)=>{const keepY=$('.tlk')?scrollY:null;shell(n,{step:(k+1<=TLK.length?Math.min(k+1,TLK.length):TLK.length)+' / '+TLK.length,sub:'Поговори с 小美 про маму и папу! Она говорит голосом. Когда твоя очередь — нажми на микрофон и скажи фразу по-китайски.',
+   scene:`<div class="tlk" id="tlk">${log.join('')}</div>${say||''}`,pult:pultHTML});
+  if(keepY!=null)scrollTo(0,keepY);// страница не прыгает: остаёмся там же, где ребёнок нажимал
+  const t=$('#tlk');if(t)t.scrollTop=t.scrollHeight;
+  $$('.tlk .trp').forEach(b=>b.onclick=()=>GIRL(TLK[+b.dataset.i].ai));};
+ const aiHTML=(L,i)=>`${L.ai?`<span class="zh">${esc(L.ai)}</span>`:''}${L.py?`<small class="py">${pySent(L.py)}</small>`:''}<small class="tru">${esc(L.ru)}</small>${(L.photo||L.show)?`<img class="tph" src="${TLK_ALB[L.photo||L.show]}" alt="фото">`:''}${L.ai?`<button class="trp" data-i="${i}" aria-label="Послушать ещё раз">${IC.snd}</button>`:''}`;
+ const next=()=>{if(k>=TLK.length)return end();const L=TLK[k];
+  if(!L.kid){bub('ai',aiHTML(L,k));draw(`<div class="tsay tsw"><small>Сейчас говорит 小美</small><b>🎧 Слушай</b><span class="py">Послушай и нажми «Дальше»</span><small class="tru">Повторить фразу — кнопка 🔊 у её сообщения</small></div>`,`<div class="fb" id="fb"></div><button class="main" id="mn" disabled>Слушай 小美…</button>`);
+   const go=()=>{const mn=$('#mn');if(!mn)return;mn.disabled=false;mn.textContent=k+1<TLK.length?'Дальше':'Готово';mn.onclick=()=>{k++;next();};
+    if(TLK[k+1]&&TLK[k+1].kid&&!TLK[k+1].ai){k++;next();}};
+   if(L.ai){const kk=k;GIRL(L.ai).then(()=>{if(k===kk)later(go,250);});later(()=>{if(k===kk&&$('#mn')&&$('#mn').disabled)go();},9000);}else later(go,600);
+   return;}
+  kidTurn(L);};
+ const kidTurn=L=>{let tries=0,solved=false,listening=false;const spec=tlkSpec(L.kid);
+  const sayBox=`<div class="tsay"><small>Твоя очередь:</small><b class="zh">${esc(L.zh)}</b><span class="py">${pySent(L.py)}</span><small class="tru">${esc(L.ru)}</small></div>`;
+  draw(sayBox,`<div class="fb" id="fb"></div><button class="main tmic" id="mic">${IC.mic||'🎙️'} Нажми и скажи</button><button class="quiet" id="sk" hidden>Пропустить эту фразу</button>`);
+  if(!SRC||noMic){noMicMode();return;}
+  const mic=$('#mic'),sk=$('#sk');
+  sk.onclick=()=>{if(solved)return;solved=true;ans.push([L.zh,'пропущено',false,'']);if(!miss.includes(L.zh))miss.push(L.zh);bub('me',`<span class="zh">${esc(L.zh)}</span><small class="tru">пропущено</small>`);k++;next();};
+  const fail=(h)=>{tries++;if(tries===1){ans.push([L.zh,h.got||'—',false,h.txt]);if(!miss.includes(L.zh))miss.push(L.zh);}fb(h.txt,'hint');shake($('.tsay'));mic.disabled=false;mic.classList.remove('on');mic.innerHTML=(IC.mic||'🎙️')+' Скажи ещё раз';if(tries>=2)sk.hidden=false;};
+  mic.onclick=async()=>{if(solved||listening)return;listening=true;mic.disabled=true;mic.classList.add('on');mic.innerHTML='Слушаю… говори';fb('','');
+   const lib=await pyLib();let r;try{r=new SRC();}catch(e){noMic=true;noMicMode();return;}
+   r.lang='zh-CN';r.interimResults=false;r.maxAlternatives=5;r.continuous=false;let got=null,err='';
+   r.onresult=e=>{const res=e.results[0];got=[];for(let i=0;i<res.length;i++)got.push(res[i].transcript);};
+   r.onerror=e=>{err=e.error||'error';};
+   r.onend=()=>{listening=false;if(solved)return;
+    if(err==='not-allowed'||err==='service-not-allowed'){fail({txt:'Микрофон не разрешён. Разреши доступ к микрофону (значок в адресной строке) и нажми ещё раз.'});return;}
+    if(err==='network'||err==='audio-capture'){noMic=true;fb('Распознавание речи сейчас не отвечает. Скажи фразу вслух и нажми «Я сказал(а)».','hint');noMicMode(true);return;}
+    if(!got||!got.length||!lib){fail({txt:lib?'Я тебя не услышала. Нажми и говори погромче, ближе к микрофону.':'Не загрузилась проверка. Нажми ещё раз.'});return;}
+    let best=null;got.forEach(t=>{const c=tlkCheck(spec,tlkSyl(lib,t));c.text=t;if(!best||c.cost<best.cost)best=c;});
+    heard++;
+    if(best.miss.length){const m=best.miss[0];const W=L.kid[m.w];
+     fail({got:best.text,txt:W==='*'?`Я услышала «${esc(best.text)}». После <span class="zh">${esc(L.zh.replace(' …',''))}</span> скажи имя.`:`Я услышала «<span class="zh">${esc(best.text)}</span>», но не поняла слово <span class="zh">${W[0]}</span> (${esc(W[1].split(' ').map(x=>toned(x.replace(/\d/,''),+x.slice(-1))).join(''))}). Скажи всю фразу ещё раз, чётко.`});return;}
+    solved=true;if(!tries)score++;
+    const th=best.tone.map(x=>{const W=L.kid[x.e.w];const sy=toned(x.e.b,x.e.t);return `В слове <span class="zh">${W[0]}</span> слог <b>${esc(sy)}</b> прозвучал как ${TNAME[x.g]} тон. Нужен ${TNAME[x.e.t]}: ${THOW[x.e.t]}.`;});
+    if(!tries)ans.push([L.zh,best.text,true,th.join(' ')]);else if(th.length)ans[ans.length-1][3]+=' · потом: '+th.join(' ');
+    bub('me',`<span class="zh">${esc(best.text)}</span>`);
+    const t=$('#tlk');if(t){t.insertAdjacentHTML('beforeend',log[log.length-1]);t.scrollTop=t.scrollHeight;}
+    fb(th.length?'Поняла тебя! '+th.join(' '):'Поняла тебя! Молодец, всё чётко.',th.length?'tone':'ok');
+    mic.disabled=false;mic.classList.remove('on');mic.innerHTML=k+1<TLK.length?'Дальше':'Готово';mic.onclick=()=>{k++;next();};
+    sk.hidden=true;};
+   try{r.start();}catch(e){listening=false;noMic=true;noMicMode();}};
+  const noMicMode=(keepMsg)=>{const mic=$('#mic');if(!keepMsg)fb('Здесь браузер не умеет слушать речь (лучше открыть в Chrome или Edge). Скажи фразу вслух и нажми «Я сказал(а)».','hint');
+   mic.disabled=false;mic.classList.remove('on');mic.innerHTML='Я сказал(а) вслух';mic.onclick=()=>{if(solved)return;solved=true;ans.push([L.zh,'без микрофона',false,'']);bub('me',`<span class="zh">${esc(L.zh)}</span><small class="tru">сказал(а) вслух</small>`);k++;next();};};};
+ const end=()=>{const of=TLK.filter(x=>x.kid).length;
+  finish(n,{score,of,miss,ans,mic:!noMic},`<p>小美 поняла с первой попытки: ${score} из ${of} фраз.</p>${noMic?'<p>Микрофон не работал — фразы сказаны вслух без проверки.</p>':''}${miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${miss.map(m=>`<span class="x zh">${esc(m)}</span>`).join('')}</div>`:''}`);};
+ next();}
+
+/* ================= 1. Поймай иероглиф (из урока 12): все наши иероглифы + 什 么 名 字 ================= */
+const HZC=HZ.concat([['什','shen',2,'что (в 什么)'],['么','me',0,'в 什么'],['名','ming',2,'имя (в 名字)'],['字','zi',4,'иероглиф (в 名字)']]);
+const HZCM=Object.fromEntries(HZC.map(h=>[h[0],h]));
+const LV_TRAP={'妈':['吗','她','好'],'吗':['妈','叫','们'],'他':['她','你','们'],'她':['他','妈','好'],'你':['们','他','我'],'们':['你','他','什'],'好':['她','妈','你'],'我':['你','好','是'],'叫':['吗','好','爸'],'爸':['妈','他','叫'],'是':['不','我','好'],'不':['是','你','们'],'什':['么','你','们'],'么':['什','们','吗'],'名':['字','妈','叫'],'字':['名','好','她']};
+const LVWORD={'什':'什么','么':'什么','名':'名字','字':'名字'};
+const LVPAL='o';
+const lvCard=(z,i,demo)=>`<button class="lv-card" data-z="${z}" style="--lv-k:${(i%4)*-0.37}s"${demo?' tabindex="-1"':''}><i class="lb b1"></i><i class="lb b2"></i><i class="lb b3"></i><i class="lb b4"></i><i class="la"></i><i class="lg"></i><span class="zh">${z}</span></button>`;
+const lvStars=(n,seed)=>{let a=seed,o=[];const rnd=()=>(a=(a*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)o.push(`${Math.round(rnd()*1400)}px ${Math.round(rnd()*1400)}px rgba(255,255,255,${(.45+rnd()*.55).toFixed(2)})`);return o.join(',');};
+(()=>{const st=document.createElement('style');st.textContent=`.lvsky .s1{box-shadow:${lvStars(260,7)}}.lvsky .s2{box-shadow:${lvStars(110,99)}}.lvsky .s3{box-shadow:${lvStars(45,1234)}}`;document.head.appendChild(st);})();
+const LVSKY='<div class="lvsky" aria-hidden="true"><i class="neb n1"></i><i class="neb n2"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i></div>';
+function lvLane(list,{dur,rev,demo}){const q=list.length;
+ return `<div class="lv-slider" style="--lv-w:var(--lv-card);--lv-q:${q};--lv-d:${dur}s"${rev?' data-rev="1"':''}><div class="lv-list">${list.map((z,i)=>`<div class="lv-item" style="--lv-p:${i+1}">${lvCard(z,i+(rev?3:0),demo)}</div>`).join('')}</div></div>`;}
+function catchGame(){const n=1,ROUNDS=12;const order=shuffle(HZC.map(h=>h[0]));let r=0,score=0,errs=0;const miss=[],ans=[];let paused=false;
+ const rule=()=>{shell(n,{step:'',sub:'Сверху написано, какой иероглиф найти. Карточки едут — <b>успей нажать</b> нужную! С каждым раундом быстрее.',
+   scene:`<div class="lvarena" data-pal="${LVPAL}">${LVSKY}<div class="lvdemo">${lvLane(['你','妈','吗','什','么','名','字','是'],{dur:14,rev:false,demo:true})}</div></div><div class="tk">Осторожно: рядом едут похожие — <span class="zh">妈 吗</span>, <span class="zh">他 她</span>, <span class="zh">什 么</span>, <span class="zh">名 字</span>.</div>`,
+   pult:`<div class="fb" id="fb"></div><button class="main" id="mn">Играть</button>`});$('#mn').onclick=round;};
+ const round=()=>{if(r>=ROUNDS)return end();const c=order[r%order.length],h=HZCM[c];const byPy=r%3===2&&h[2]>0&&HZC.filter(x=>x[1]===h[1]&&x[2]===h[2]).length===1;
+  const dur=Math.max(5.6,13-r*0.65);let tries=0,solved=false;
+  const traps=LV_TRAP[c].filter(x=>HZCM[x]);const others=shuffle(HZC.map(x=>x[0]).filter(x=>x!==c&&!traps.includes(x)));
+  const A=shuffle([c,...traps.slice(0,2),...others.slice(0,5)]),B=shuffle([traps[2]||others[5],traps[0],...others.slice(5,11)]).slice(0,8);
+  shell(n,{step:'раунд '+(r+1)+' / '+ROUNDS,sub:'',
+   scene:`<div class="lvarena" data-pal="${LVPAL}">${LVSKY}<div class="lvq"><small>Найди</small><b>${byPy?pyHTML(toned(h[1],h[2])):'«'+esc(h[3])+'»'}</b></div>
+    <div class="lvw${paused?' lv-paused':''}" id="lvw">${lvLane(A,{dur,rev:false})+lvLane(B,{dur:dur*1.15,rev:true})}</div></div>`,
+   pult:`<div class="fb" id="fb"></div><div class="lvbar"><span>✓ ${score}</span><button class="quiet" id="pz">${paused?IC.play+' Продолжить':IC.pause+' Пауза'}</button></div>`});
+  $('#pz').onclick=()=>{paused=!paused;$('#lvw').classList.toggle('lv-paused',paused);$('#pz').innerHTML=paused?IC.play+' Продолжить':IC.pause+' Пауза';};
+  $$('.lv-card').forEach(b=>b.onclick=()=>{if(solved||paused)return;const v=b.dataset.z;
+   if(v===c){solved=true;b.classList.add('lv-ok');$('#lvw').classList.add('lv-paused');if(!tries)score++;ans.push([c,tries]);playWord(LVWORD[c]||c);
+    fb(`Поймал: <span class="zh">${c}</span> ${pyHTML(toned(h[1],h[2]))} «${esc(h[3])}»`,'ok');r++;later(round,1100);}
+   else{tries++;errs++;if(tries===1)miss.push(c);b.classList.remove('lv-no');void b.offsetWidth;b.classList.add('lv-no');
+    fb(`Это <span class="zh">${v}</span> «${esc(HZCM[v][3])}». Ищи ${byPy?pyHTML(toned(h[1],h[2])):'«'+esc(h[3])+'»'}`,'hint');
+    if(tries>=2)$$(`.lv-card[data-z="${c}"]`).forEach(q=>q.classList.add('lv-help'));}});};
+ const end=()=>{finish(n,{score,of:ROUNDS,errs,miss,ans},`<p>Поймано с первой попытки: ${score} из ${ROUNDS}.</p>${miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${[...new Set(miss)].map(m=>`<span class="x zh">${m}</span>`).join('')}</div>`:''}`);};
+ LVSTOP=()=>{};rule();}
+
+
+/* ================= 2. Собери комплект карточек (из урока 11): иероглиф + пиньинь + перевод ================= */
+const KIT=[['什','shen',2,'что (в 什么)'],['么','me',0,'(в 什么)'],['名','ming',2,'имя (в 名字)'],['字','zi',4,'иероглиф (в 名字)'],['吗','ma',0,'вопрос (частица)'],['是','shi',4,'являться · да'],['不','bu',4,'не, нет'],['妈','ma',1,'мама'],['爸','ba',4,'папа']];
+function kit(){const n=2,L=KIT,R=L.length;let errs=0,got=0;const conf=[];const py=i=>toned(L[i][1],L[i][2]);
+ const C={h:shuffle(L.map((_,i)=>i)),p:shuffle(L.map((_,i)=>i)),r:shuffle(L.map((_,i)=>i))};const pick={h:null,p:null,r:null};
+ const face=(k,i)=>k==='h'?`<span class="zh">${L[i][0]}</span>`:k==='p'?pyHTML(py(i)):`<span>${esc(L[i][3])}</span>`;
+ shell(n,{step:'0 / '+R,sub:'Нажми <b>иероглиф</b>, его <b>пиньинь</b> и <b>перевод</b> — получится комплект. Собери все 9.',
+  scene:`<div class="kt14"><div class="kt14h">Иероглиф</div><div class="kt14h">Пиньинь</div><div class="kt14h">Перевод</div>
+   ${['h','p','r'].map(k=>`<div class="kt14c">${C[k].map(i=>`<button class="kt14k k-${k}" data-k="${k}" data-i="${i}">${face(k,i)}</button>`).join('')}</div>`).join('')}</div>`,
+  pult:`<div class="fb" id="fb"></div>`});
+ const el=(k,i)=>document.querySelector(`.kt14k[data-k="${k}"][data-i="${i}"]`);
+ const clear=()=>{['h','p','r'].forEach(k=>{if(pick[k]!=null)el(k,pick[k]).classList.remove('sel');pick[k]=null;});};
+ const ok2=()=>{const {h,p,r}=pick;if(h!=null&&r!=null&&h!==r)return false;const a=h!=null?h:r;if(a!=null&&p!=null&&py(a)!==py(p))return false;return true;};
+ const lbl=(k,i)=>k==='h'?L[i][0]:k==='p'?py(i):L[i][3];
+ $$('.kt14k').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;const k=b.dataset.k,i=+b.dataset.i;
+  if(pick[k]===i){b.classList.remove('sel');pick[k]=null;return;}
+  if(pick[k]!=null)el(k,pick[k]).classList.remove('sel');pick[k]=i;b.classList.add('sel');
+  if(!ok2()){errs++;const others=['h','p','r'].filter(x=>x!==k&&pick[x]!=null).map(x=>lbl(x,pick[x]));conf.push([lbl(k,i),others.join(' · ')]);
+   const sel=['h','p','r'].filter(x=>pick[x]!=null).map(x=>el(x,pick[x]));sel.forEach(e=>{e.classList.add('bad');shake(e);});
+   const hh=pick.h!=null?pick.h:pick.r;fb(hh!=null&&pick.p!=null?`Это не один комплект: <span class="zh">${L[hh][0]}</span> читается ${pyHTML(py(hh))}`:'Это не один комплект — попробуй ещё раз','hint');
+   later(()=>{sel.forEach(e=>e.classList.remove('bad'));clear();},700);return;}
+  fb('','');
+  if(pick.h!=null&&pick.p!=null&&pick.r!=null){const set=['h','p','r'].map(x=>el(x,pick[x]));const ci=+set[0].dataset.i;set.forEach(e=>{e.classList.remove('sel');e.classList.add('done');e.disabled=true;});
+   ['h','p','r'].forEach(x=>pick[x]=null);got++;setCnt(got+' / '+R);fb(`Комплект: <span class="zh">${L[ci][0]}</span> ${pyHTML(py(ci))} — ${esc(L[ci][3])}`,'ok');playWord({'什':'什么','么':'什么','名':'名字','字':'名字'}[L[ci][0]]||L[ci][0]);
+   if(got===R)later(()=>finish(n,{score:Math.max(0,R-Math.min(R,errs)),of:R,errs,conf:conf.slice(0,20),miss:[...new Set(conf.map(x=>x[0]))].slice(0,8)},
+    `<p>${errs?`Ошибок: ${errs}. Можно повторить для закрепления.`:'Без единой ошибки!'}</p><div class="chips">${L.map(p=>`<span><span class="zh">${p[0]}</span> ${pyHTML(toned(p[1],p[2]))} ${esc(p[3])}</span>`).join('')}</div>`),900);}});}
+
+/* ================= 3. Расставь тоны (из урока 12): новый диалог 小美 про имя и семью ================= */
+// слово: [пиньинь без тонов, тоны слогов, перевод, 1 = имя (тоны уже стоят)]
+const TD=[
+ ['Сяо Мэй','Привет! Меня зовут Сяо Мэй. Как тебя зовут?',[['ni hao',[3,3],'привет'],['wo',[3],'я'],['jiao',[4],'звать'],['xiao',[3],'Сяо',1],['mei',[3],'Мэй',1],['ni',[3],'ты'],['jiao',[4],'звать'],['shen me',[2,0],'что? какой?'],['ming zi',[2,0],'имя']]],
+ ['Сяо Мин','Меня зовут Сяо Мин. Как зовут твою маму?',[['wo',[3],'я'],['jiao',[4],'звать'],['xiao',[3],'Сяо',1],['ming',[2],'Мин',1],['ni',[3],'ты'],['ma ma',[1,0],'мама'],['jiao',[4],'звать'],['shen me',[2,0],'что? какой?'],['ming zi',[2,0],'имя']]],
+ ['Сяо Мэй','Мою маму зовут Ван Ли.',[['wo',[3],'я'],['ma ma',[1,0],'мама'],['jiao',[4],'звать'],['wang',[2],'Ван',1],['li',[4],'Ли',1]]],
+ ['Сяо Мин','Как зовут твоего папу?',[['ni',[3],'ты'],['ba ba',[4,0],'папа'],['jiao',[4],'звать'],['shen me',[2,0],'что? какой?'],['ming zi',[2,0],'имя']]],
+ ['Сяо Мэй','Моего папу зовут Ли Даминг.',[['wo',[3],'я'],['ba ba',[4,0],'папа'],['jiao',[4],'звать'],['li',[3],'Ли',1],['da ming',[4,2],'Даминг',1]]],
+ ['Сяо Мин','Она твоя мама?',[['ta',[1],'она'],['shi',[4],'являться'],['ni',[3],'ты'],['ma ma',[1,0],'мама'],['ma',[0],'вопросительная частица']]],
+ ['Сяо Мэй','Нет, она не моя мама.',[['bu shi',[2,4],'нет, не является'],['ta',[1],'она'],['bu shi',[2,4],'не является'],['wo',[3],'я'],['ma ma',[1,0],'мама']]],
+ ['Сяо Мин','Он твой папа?',[['ta',[1],'он'],['shi',[4],'являться'],['ni',[3],'ты'],['ba ba',[4,0],'папа'],['ma',[0],'вопросительная частица']]],
+ ['Сяо Мэй','Да, он мой папа.',[['shi',[4],'да'],['ta',[1],'он'],['shi',[4],'являться'],['wo',[3],'я'],['ba ba',[4,0],'папа']]]];
+const TPART=[[0,1,2,3],[4,5,6,7,8]];
+const TSYL=[];TD.forEach((L,l)=>L[2].forEach((W,w)=>W[0].split(' ').forEach((b,s)=>TSYL.push({l,w,s,b,t:W[1][s],cap:!!W[3]&&s===0,fix:!!W[3]}))));
+const TQ=TSYL.filter(x=>!x.fix).length;
+const wPy=W=>{const sy=W[0].split(' ');const sep=/^(ni hao|bu shi)$/.test(W[0])?' ':'';return sy.map((b,i)=>`<span class="t${W[1][i]}">${esc(toned(b,W[1][i]))}</span>`).join(sep);};
+const tShow=(x,t)=>{const v=t==null||t<0?x.b:toned(x.b,t);return x.cap?v[0].toUpperCase()+v.slice(1):v;};
+function tones(){const n=3;S.t3=S.t3||{a:{},part:0};const A=S.t3;
+ const draw=()=>{const part=A.part,lines=TPART[part];const idx=TSYL.map((x,i)=>i).filter(i=>lines.includes(TSYL[i].l)&&!TSYL[i].fix);const all=TSYL.map((x,i)=>i).filter(i=>lines.includes(TSYL[i].l));
+  let sel=idx.find(i=>A.a[i]==null);if(sel==null)sel=idx[0];
+  shell(n,{step:'часть '+(part+1)+' / 2',sub:'Это диалог <b>пиньинем без тонов</b>. Нажми на слог, потом на его тон. Нулевой тон — кнопка «0». Имена уже с тонами.',
+   scene:`<div class="tdlg">${lines.map(l=>`<div class="tdl"><div class="tdw">${esc(TD[l][0])}</div><div class="tds">${TD[l][2].map((W,w)=>`<span class="tdword">${all.filter(i=>TSYL[i].l===l&&TSYL[i].w===w).map(i=>TSYL[i].fix?`<span class="tsy fix">${esc(tShow(TSYL[i],TSYL[i].t))}</span>`:`<button class="tsy${A.a[i]!=null?' set t'+A.a[i]:''}" data-i="${i}">${esc(tShow(TSYL[i],A.a[i]))}</button>`).join('')}</span>`).join('')}</div><small>${esc(TD[l][1])}</small></div>`).join('')}</div>`,
+   pult:`<div class="tpad"><div class="fb" id="fb"></div><div class="keys k5">${[1,2,3,4,0].map(t=>`<button class="key tkey" data-t="${t}">${t?TSVG(t):'<b>0</b>'}<small>${t?t+' тон':'нулевой'}</small></button>`).join('')}</div>
+    <button class="main" id="mn" disabled>${part?'Проверить':'Дальше: часть 2'}</button></div>`});
+  const mark=()=>{$$('.tsy').forEach(b=>b.classList.toggle('cur',+b.dataset.i===sel));const left=idx.filter(i=>A.a[i]==null).length;
+   $('#mn').disabled=left>0;fb(left?`Осталось расставить: ${left}`:'Все тоны расставлены'+(part?' — нажми «Проверить»':''),'');};
+  $$('.tsy').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;mark();});
+  const setT=t=>{if(sel==null)return;A.a[sel]=t;keep();const b=$(`.tsy[data-i="${sel}"]`);b.className='tsy set t'+t;b.textContent=tShow(TSYL[sel],t);
+   const after=idx.filter(i=>i>sel&&A.a[i]==null),before=idx.filter(i=>A.a[i]==null);sel=after.length?after[0]:before.length?before[0]:sel;mark();};
+  $$('.tkey').forEach(b=>b.onclick=()=>setT(+b.dataset.t));
+  tKey=e=>{if(!$('.tdlg'))return;if(/^[0-4]$/.test(e.key)){e.preventDefault();e.stopImmediatePropagation();setT(+e.key);}};
+  $('#mn').onclick=()=>{if(part===0){A.part=1;keep();draw();}else check();};mark();};
+ const check=()=>{const wrongW=[],seen=new Set();let ok=0;
+  TSYL.forEach((x,i)=>{if(x.fix)return;if(A.a[i]===x.t)ok++;else{const W=TD[x.l][2][x.w];const key=W[0];if(!seen.has(key)){seen.add(key);wrongW.push(W);}}});
+  const res={score:ok,of:TQ,miss:wrongW.map(W=>W[0].split(' ').map((b,s)=>toned(b,W[1][s])).join('')),ans:TSYL.map((x,i)=>[x,i]).filter(([x])=>!x.fix).map(([x,i])=>[tShow(x,x.t),tShow(x,A.a[i]),A.a[i]===x.t?1:0])};
+  const line=l=>`<div class="tdl"><div class="tdw">${esc(TD[l][0])}</div><div class="tds">${TD[l][2].map((W,w)=>`<span class="tdword">${TSYL.map((x,i)=>[x,i]).filter(([x])=>x.l===l&&x.w===w).map(([x,i])=>x.fix?`<span class="tsy fix">${esc(tShow(x,x.t))}</span>`:A.a[i]===x.t?`<span class="tsy set t${x.t}">${esc(tShow(x,x.t))}</span>`:`<span class="tsy bad"><s>${esc(tShow(x,A.a[i]))}</s>${esc(tShow(x,x.t))}</span>`).join('')}</span>`).join('')}</div><small>${esc(TD[l][1])}</small></div>`;
+  const words=wrongW.map(W=>`<div class="twr"><b>${wPy(W)}</b><small>${esc(W[2])}</small></div>`).join('');
+  const notes=[];if(wrongW.some(W=>W[0]==='bu shi'))notes.push('不 перед 4-м тоном пишем и читаем <b>bú</b> (2-й тон): bú shì.');
+  if(wrongW.some(W=>W[1].includes(0)))notes.push('ma (вопрос), второй слог в māma, bàba, а ещё me в shénme и zi в míngzi — <b>нулевой тон</b>, без значка.');
+  if(wrongW.some(W=>W[1].join()==='3,3'))notes.push('nǐ hǎo пишем 3 + 3, хотя говорим 2 + 3.');
+  tKey=null;shell(n,{step:'проверка',sub:'',
+   scene:`<div class="tres"><b>Верно ${ok} из ${TQ}</b>${ok===TQ?'<span>Ни одной ошибки!</span>':'<span>Ошибки — красным: зачёркнут твой тон, рядом правильный.</span>'}</div>
+    <div class="tdlg">${TD.map((_,l)=>line(l)).join('')}</div>
+    ${wrongW.length?`<div class="twl"><h3>Запомни, как правильно:</h3>${words}${notes.length?`<div class="tnote">${notes.join('<br>')}</div>`:''}</div>`:''}`,
+   pult:`<button class="main" id="mn">Готово</button><button class="quiet" id="ag">Расставить тоны ещё раз</button>`});
+  $('#mn').onclick=()=>{S.t3=null;keep();finish(n,res,`<p>Тоны верно: ${ok} из ${TQ}.</p>${res.miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${res.miss.map(m=>`<span class="x">${pyHTML(m)}</span>`).join('')}</div>`:''}`);};
+  $('#ag').onclick=()=>{send('t3try_'+Date.now().toString(36),res);S.t3={a:{},part:0};keep();draw();};
+  send('t3p',res);};
+ draw();}
+let tKey=null;addEventListener('keydown',e=>{if(tKey)tKey(e);},true);
+
 /* ================= 1. Пропись: 什 么 名 字 (смотри → обведи 2 раза → по памяти) ================= */
 const PR=[['谁','shéi','кто?'],['哥','gē','старший брат (哥哥)'],['姐','jiě','старшая сестра (姐姐)'],['弟','dì','младший брат (弟弟)'],['妹','mèi','младшая сестра (妹妹)']];
 const PRST=['Смотри, как пишется','Обведи по контуру','Ещё раз по контуру','Напиши по памяти'];
-function propis(){const n=1;let ci=0,st=0,errs=0;const log=[];
+function propis(){const n=5;let ci=0,st=0,errs=0;const log=[];
  const step=()=>{if(ci>=PR.length)return finish(n,{score:log.filter(x=>x[2]).length,of:PR.length,errs,log},`<p>Все 5 знаков прописаны: <span class="zh">谁 哥 姐 弟 妹</span>.</p>${errs?`<p>Ошибок в чертах: ${errs}. Пропиши ещё раз на листочке те, где ошибался.</p>`:'<p>Без ошибок в чертах! 🏆</p>'}`);
   const [c,py,ru]=PR[ci];
   shell(n,{step:(ci+1)+' / '+PR.length+' · '+(st+1)+' / 4',sub:'',
@@ -101,7 +306,7 @@ function famWhy(want,got){const W=FAMW[want],G=FAMW[got];
  if(W[3]!==G[3])return W[3]==='m'?'На фото мальчик или девочка? Посмотри ещё раз':'На фото девочка или мальчик? Посмотри ещё раз';
  if(W[4]===0||G[4]===0)return W[4]===0?'Посмотри на возраст: это взрослый — мама или папа':'Это не взрослый — это брат или сестра 小美';
  return W[4]>0?'Он(а) <b>старше</b> 小美 или младше? Старше — значит 哥哥 / 姐姐':'Он(а) <b>младше</b> 小美 или старше? Младше — значит 弟弟 / 妹妹';}
-function album(){const n=2;const A=shuffle(FAMK.slice()),Bq=shuffle(FAMK.slice());let k=0,score=0;const miss=[],ans=[];const N=A.length+Bq.length;
+function album(){const n=6;const A=shuffle(FAMK.slice()),Bq=shuffle(FAMK.slice());let k=0,score=0;const miss=[],ans=[];const N=A.length+Bq.length;
  const done=()=>finish(n,{score,of:N,miss,ans},`<p>С первой попытки: ${score} из ${N}.</p><div class="chips">${FAMK.map(w=>`<span><span class="zh">${w}</span> ${esc(FAMW[w][1])}</span>`).join('')}</div>${miss.length?`<p>Можно повторить для закрепления: <span class="zh">${miss.map(esc).join(' · ')}</span></p>`:''}`);
  const say=w=>`${FAMW[w][2]}是我${w}`;
  const one=()=>{if(k>=N)return done();
@@ -132,7 +337,7 @@ const SQ=[['Кто он?',['他','是','谁'],['吗'],'？'],['Кто она?',[
  ['Он мой младший брат.',['他','是','我','弟弟'],['哥哥'],'。'],['Она моя младшая сестра.',['她','是','我','妹妹'],['姐姐'],'。'],
  ['Как зовут твоего старшего брата?',['你','哥哥','叫','什么','名字'],['吗'],'？'],['Как зовут твою младшую сестру?',['你','妹妹','叫','什么','名字'],['谁'],'？']];
 const SIBS=['哥哥','姐姐','弟弟','妹妹'];
-function sq(){const n=3;let k=0,score=0;const miss=[],ans=[];
+function sq(){const n=7;let k=0,score=0;const miss=[],ans=[];
  const one=()=>{if(k>=SQ.length)return finish(n,{score,of:SQ.length,miss,ans},`<p>С первой попытки: ${score} из ${SQ.length}.</p><p>Главное: <span class="zh">谁</span> стоит там же, где ответ — <span class="zh">他是谁？ → 他是我哥哥。</span></p>${miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${miss.map(m=>`<span class="x">${esc(m)}</span>`).join('')}</div>`:''}`);
   const [ru,right,traps,pn]=SQ[k];const bank=shuffle(right.concat(traps)).map((t,i)=>({t,i}));let line=[],tries=0,solved=false;
   shell(n,{step:(k+1)+' / '+SQ.length,sub:'Собери фразу по-китайски: нажимай плитки по порядку. Лишнюю плитку не бери!',
@@ -279,7 +484,7 @@ function mahjong(){const n=3;S.m3=S.m3||{r:0,hints:0,mixes:0,errs:0,secs:0};cons
 
 /* ================= 4. Мемори — запасная игра (из урока 11) ================= */
 const MEM=[['谁','кто?'],['哥哥','старший брат'],['姐姐','старшая сестра'],['弟弟','младший брат'],['妹妹','младшая сестра'],['妈妈','мама'],['爸爸','папа'],['他','он'],['她','она'],['是','являться · да'],['什么','что? какой?'],['名字','имя']];
-function memo(){const n=4,L=MEM,NP=L.length;
+function memo(){const n=8,L=MEM,NP=L.length;
  const cards=shuffle(L.flatMap(([a,ru],i)=>[{i,k:'zh',t:a},{i,k:'ru',t:ru}]));
  shell(n,{step:'пар: 0 / '+NP,sub:'Открывай по <b>две</b> карточки и найди к иероглифу его перевод.',
   scene:`<div class="mhud"><span>⏱ <b id="mt">0:00</b></span><span>ходов: <b id="mm">0</b></span></div><div class="mem" id="mg">${cards.map((c,j)=>`<button class="mc" data-j="${j}" aria-label="Карточка ${j+1}"><span class="mcb"><i>汉</i></span><span class="mcf ${c.k}${c.t.length>8?' long':''}">${esc(c.t)}</span></button>`).join('')}</div>`,
