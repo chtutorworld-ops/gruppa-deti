@@ -39,7 +39,7 @@ function album(){const n=7;const A=shuffle(FAMK.slice()),Bq=shuffle(FAMK.slice()
   if(k<A.length){// 2.1 подпиши фото
    const w=A[k],t=FAMW[w][2];let tries=0,solved=false;
    shell(n,{step:'7.1 · '+(k+1)+' / '+A.length,sub:'Альбом 小美. <b>Кто на фото?</b> Ответь за 小美: «他是我…» — нажми слово',
-    scene:`<div class="alw"><div class="alpol"><img src="${FAMP[w]}" alt=""></div><div class="alq"><span class="zh">${t}是谁？</span><span class="py">${pySent('tā shì shéi?')}</span></div></div>`,
+    scene:`<div class="alw"><div class="alpol"><img src="${FAMP[w]}" alt=""></div><div class="alq"><span class="zh">${t}是谁？</span><span class="alqr"><span class="py">${pySent('tā shì shéi?')}</span>${lsnBtn(t+'是谁','Прослушать')}</span></div></div>`,
     pult:`<div class="fb" id="fb"></div><div class="alk" id="kk">${shuffle(FAMK.slice()).map(x=>`<button class="alb" data-v="${x}"><b class="zh">${x}</b><small>${esc(FAMW[x][0])}</small></button>`).join('')}</div><button class="main" id="mn" disabled>Дальше</button>`});
    $$('#kk .alb').forEach(b=>b.onclick=()=>{if(solved)return;const g=b.dataset.v;
     if(g===w){solved=true;if(!tries)score++;ans.push(['фото '+w,g,!tries]);b.classList.add('ok');
@@ -48,8 +48,8 @@ function album(){const n=7;const A=shuffle(FAMK.slice()),Bq=shuffle(FAMK.slice()
   }else{// 2.2 найди фото по фразе
    const i=k-A.length,w=Bq[i];let tries=0,solved=false;const opts=shuffle(FAMK.slice());
    shell(n,{step:'7.2 · '+(i+1)+' / '+Bq.length,sub:'<b>Найди фото</b>: о ком говорит 小美?',
-    scene:`<div class="alf"><span class="zh">${say(w)}。</span><span class="py">${pySent('tā shì wǒ '+FAMW[w][0]+'.')}</span></div><div class="alg" id="kk">${opts.map(x=>`<button class="alp" data-v="${x}"><img src="${FAMP[x]}" alt="фото"></button>`).join('')}</div>`,
-    pult:`<div class="fb" id="fb"></div><button class="main" id="mn" disabled>Дальше</button>`});
+    scene:`<div class="alf"><span class="zh">${say(w)}。</span><span class="py">${pySent('tā shì wǒ '+FAMW[w][0]+'.')}</span>${lsnBtn(say(w))}</div><div class="alg" id="kk">${opts.map(x=>`<button class="alp" data-v="${x}"><img src="${FAMP[x]}" alt="фото"></button>`).join('')}</div>`,
+    pult:`<div class="fb" id="fb"></div><button class="main" id="mn" disabled>Дальше</button>`});later(()=>playPhrase(say(w)),400);
    $$('#kk .alp').forEach(b=>b.onclick=()=>{if(solved)return;const g=b.dataset.v;
     if(g===w){solved=true;if(!tries)score++;ans.push(['фраза '+w,g,!tries]);b.classList.add('ok');fb(`Верно: <span class="zh">${w}</span> — ${esc(FAMW[w][1])}`,'ok');const mn=$('#mn');mn.disabled=false;mn.onclick=()=>{k++;one();};}
     else{tries++;if(tries===1){miss.push(w);ans.push(['фраза '+w,g,false]);}b.classList.add('no');shake(b);later(()=>b.classList.remove('no'),700);

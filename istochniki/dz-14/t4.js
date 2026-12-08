@@ -25,6 +25,7 @@ const LN=[
   ex:['她是我妹妹。','tā shì wǒ mèimei.','Она моя младшая сестра.']}];
 function hzParts(c,k,p,sz){const d=HZDATA[c];if(!d)return `<span class="zh" style="font-size:${sz*.8}px">${c}</span>`;
  return `<svg class="lnsv" viewBox="0 -40 1024 1064" width="${sz}" height="${sz}" aria-label="${c}"><g transform="scale(1,-1) translate(0,-900)">${d.strokes.map((s,i)=>`<path d="${s}" fill="${k.includes(i)?KCOL:p.includes(i)?PCOL:'#232746'}"/>`).join('')}</g></svg>`;}
+const lnWord=L=>L.c==='谁'?'谁':L.c+L.c;
 const LNST=['Смотри, как пишется','Обведи по контуру','Напиши по памяти'];
 function learn(){const n=4;S.l4n=S.l4n||{i:0,st:0,errs:0,log:[]};const A=S.l4n;
  const step=()=>{if(A.i>=LN.length){const res={score:A.log.filter(x=>x[2]).length,of:LN.length,errs:A.errs,log:A.log};S.l4n=null;keep();
@@ -32,22 +33,22 @@ function learn(){const n=4;S.l4n=S.l4n||{i:0,st:0,errs:0,log:[]};const A=S.l4n;
   const L=LN[A.i];
   if(A.st===0){// разбор
    shell(n,{step:'слово '+(A.i+1)+' / '+LN.length+' · разбор',sub:'Из чего состоит знак? Нажми на пример, чтобы послушать.',
-    scene:`<div class="ln"><div class="lnh">${hzParts(L.c,L.k,L.p,112)}<div class="lnw"><span class="py">${esc(L.py)}</span><b>${esc(L.ru)}</b>
+    scene:`<div class="ln"><div class="lnh">${hzParts(L.c,L.k,L.p,112)}<div class="lnw"><span class="py">${esc(L.py)}</span><b>${esc(L.ru)}</b>${lsnBtn(lnWord(L),'Нажми, чтобы прослушать <b class="zh">'+lnWord(L)+'</b>')}
       <div class="lnp">${L.parts.map(([z,t,col],j)=>`${j?'<i>+</i>':''}<span><b class="zh" style="color:${col}">${z}</b><small>${esc(t)}</small></span>`).join('')}</div></div></div>
      <div class="lns">${L.story.map(s=>`<p>${s}</p>`).join('')}</div>
      <button class="lnex" id="ex"><span class="snd sm">${IC.snd}</span><span><b class="zh">${L.ex[0]}</b><small class="py">${pySent(L.ex[1])}</small><small>${esc(L.ex[2])}</small></span></button>
      ${L.rule?`<div class="lnr">${L.rule.replace(/([㐀-鿿？。]+)/g,'<span class="zh">$1</span>')}</div>`:''}</div>`,
     pult:`<div class="fb" id="fb"></div><button class="main" id="mn">Дальше: пропись ${L.c}</button>`});
-   const ex=$('#ex');ex.onclick=()=>playPhrase(L.ex[0],ex.querySelector('.snd'));later(()=>playPhrase(L.ex[0],ex.querySelector('.snd')),500);
+   const ex=$('#ex');ex.onclick=()=>playPhrase(L.ex[0],ex.querySelector('.snd'));later(()=>playWord(lnWord(L)),400);later(()=>playPhrase(L.ex[0],ex.querySelector('.snd')),1900);
    $('#mn').onclick=()=>{A.st=1;keep();step();};return;}
   const st=A.st-1;// 0 смотри, 1 обведи, 2 по памяти
   shell(n,{step:'слово '+(A.i+1)+' / '+LN.length+' · пропись '+(st+1)+' / 3',sub:'',
-   scene:`<div class="lq">${st===2?'':`<b class="zh" style="font-size:34px">${L.c}</b>`} <span class="py">${esc(L.py)}</span> <small>«${esc(L.ru)}»</small></div><div class="tk"><b>${LNST[st]}</b></div><div class="wbox" id="wb">${GRID}<div class="hw" id="hw"></div></div>`,
+   scene:`<div class="lq">${st===2?'':`<b class="zh" style="font-size:34px">${L.c}</b>`} <span class="py">${esc(L.py)}</span> <small>«${esc(L.ru)}»</small> ${lsnBtn(lnWord(L),'Прослушать')}</div><div class="tk"><b>${LNST[st]}</b></div><div class="wbox" id="wb">${GRID}<div class="hw" id="hw"></div></div>`,
    pult:`<div class="fb" id="fb"></div>${st===0?'<button class="quiet" id="rp">↻ Ещё раз</button>':''}${st===2?'<button class="quiet" id="dk">Не помню — покажи</button>':''}<button class="main" id="mn"${st===0?'':' disabled'}>${st===2?(A.i+1<LN.length?'Следующее слово':'Готово'):'Дальше'}</button>`});
   const box=$('#hw'),mn=$('#mn');const go=()=>{A.st++;if(A.st>3){A.st=0;A.i++;}keep();const y=scrollY;step();scrollTo(0,y);};
   if(!window.HanziWriter||!HZDATA[L.c]){mn.disabled=false;mn.onclick=go;return;}
   const sz=box.clientWidth||260;
-  if(st===0){const hw=HanziWriter.create(box,L.c,hwOpts(sz,{showOutline:true}));const an=()=>{hw.hideCharacter();hw.animateCharacter();};later(an,300);$('#rp').onclick=an;mn.onclick=go;return;}
+  if(st===0){const hw=HanziWriter.create(box,L.c,hwOpts(sz,{showOutline:true}));const an=()=>{hw.hideCharacter();hw.animateCharacter();};later(an,300);later(()=>playWord(lnWord(L)),300);$('#rp').onclick=an;mn.onclick=go;return;}
   let mist=0,done=false;const hw=HanziWriter.create(box,L.c,hwOpts(sz,{showOutline:st<2}));
   hw.quiz({showHintAfterMisses:st<2?1:2,highlightOnComplete:true,
    onMistake:()=>{if(!box.isConnected)return;mist++;fb('Не та черта — посмотри подсказку и продолжай','hint');},

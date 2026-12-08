@@ -17,7 +17,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
  for(const [v,w,h,mobile] of VIEWS){
   const log={bad:[],err:[],ok:new Set(),voice:new Set(),saves:[],ups:[],lastVoice:null,jump:[]};
   const ctx=await b.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
-  await ctx.route(/\/audio\//,r=>{const f=decodeURIComponent(r.request().url().split('/audio/').pop().split('?')[0]);
+  await ctx.route(/\/audio\//,r=>{if(!r.request().url().startsWith(new URL('../audio/',BASE).href)&&!log.badPath){log.badPath=1;log.bad.push('НЕВЕРНЫЙ ПУТЬ К ЗВУКУ: '+r.request().url());}const f=decodeURIComponent(r.request().url().split('/audio/').pop().split('?')[0]);
    if(f==='voice/index.json')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(VIDX)});
    if(f.startsWith('voice/')){const id=f.slice(6).replace('.wav','');log.lastVoice=id;if(VIDX[id]){log.voice.add(id);return r.fulfill({status:200,contentType:'audio/wav',body:WAV});}log.bad.push('нет записи учителя: '+id);return r.fulfill({status:404,body:''});}
    if(f.startsWith('dict/')){log.bad.push('голос диктанта в ДЗ 13 не нужен: '+f);return r.fulfill({status:404,body:''});}
@@ -93,7 +93,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
    await done(3);await next();
    // ---- 4. Новые слова
    for(let i=0;i<5;i++){await p.waitForSelector('.ln');await sleep(400);await shot('4-'+i+'-razbor');await fits('4.'+(i+1)+' разбор');
-    const c=await p.evaluate(()=>LN[S.l4n.i].c);await tapS('#ex');await sleep(200);await tapS('#mn');
+    const c=await p.evaluate(()=>LN[S.l4n.i].c);const w4=c==='谁'?'谁':c+c;log.ok.delete(w4);await tapS('.ln .lsn');await sleep(300);if(!log.ok.has(w4))log.bad.push('4: кнопка «прослушать» не дала звук '+w4);await tapS('#ex');await sleep(200);await tapS('#mn');
     await p.waitForSelector('#hw');await sleep(300);await shot('4-'+i+'-look');await fits('4 смотри');await tapS('#mn');
     await p.waitForSelector('#hw');await sleep(400);if(i===0){await wrongStroke();if(!await p.$('#fb.hint'))log.bad.push('4: неверная черта без подсказки');}
     await draw(c);await en('#mn');const y0=await ys();await tapS('#mn');

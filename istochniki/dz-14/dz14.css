@@ -186,3 +186,11 @@ html.knoscroll,html.knoscroll body{overflow:hidden;overscroll-behavior:none}
 .sgpp .keys.ptk[data-s="0"]::before{content:'Тон 1-го слога'}.sgpp .keys.ptk[data-s="1"]::before{content:'Тон 2-го слога'}
 /* длинные шаги (разбор слова, свой альбом, рассказ): кнопка «Дальше» всегда видна внизу */
 .pan:has(.ln) .pult,.pan:has(.afam) .pult,.pan:has(.anm) .pult,.pan:has(.aphs) .pult,.pan:has(.ados) .pult,.pan:has(.alb2) .pult{position:sticky;bottom:0;z-index:20;margin:0 -12px -12px;padding:10px 12px 12px;border-radius:20px 20px 0 0;background:rgba(233,237,244,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -8px 20px -12px rgba(30,35,80,.35)}
+
+/* кнопка «Нажми, чтобы прослушать» */
+.lsn{display:inline-flex;align-items:center;gap:8px;margin:8px auto 0;padding:8px 16px 8px 10px;min-height:46px;border:0;border-radius:999px;background:linear-gradient(135deg,#6A6DDE,#664796);color:#fff;font:800 15px var(--sans);cursor:pointer;box-shadow:0 8px 18px -10px rgba(76,61,184,.8)}
+.lsn svg{width:26px;height:26px;flex:none}
+.lsn b.zh{font-weight:400;font-size:19px;margin-left:2px}
+.lq .lsn{margin:0 0 0 6px;min-height:38px;padding:5px 12px 5px 8px;font-size:14px;vertical-align:middle}.lq .lsn svg{width:22px;height:22px}
+.alqr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}.alq .lsn{margin:0;min-height:40px;padding:6px 14px 6px 9px;font-size:14px}
+.lq:has(.lsn){flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;padding:10px}

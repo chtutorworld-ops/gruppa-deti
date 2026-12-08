@@ -1,7 +1,7 @@
 /* ============ ДЗ 14 · старый вид (как ДЗ 8, урок 10, ДЗ 11, ДЗ 13) ============ */
 const HW_ID='dz14', LS_KEY='zh-dz14';
 const API=/workers\.dev$/.test(location.hostname)?'/api/dz/':'https://gruppa-deti.ch-tutor-world.workers.dev/api/dz/';
-const AUDIO=(/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname)&&!/workers\.dev$/.test(location.hostname))?new URL('../../audio/',location.href).href:'https://chtutorworld-ops.github.io/gruppa-deti-sait/audio/';
+const AUDIO=(/^https?:$/.test(location.protocol)&&!/claude/i.test(location.hostname)&&!/workers\.dev$/.test(location.hostname))?new URL('../audio/',location.href).href:'https://chtutorworld-ops.github.io/gruppa-deti-sait/audio/';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -24,6 +24,9 @@ function tryURL(u,el){return new Promise(res=>{try{curA&&curA.pause()}catch(e){}
 // диктор диктантов (протяжно, 3-й тон с ямкой): audio/dict/. В одном задании — только он (записи Дарьи не подмешиваем)
 const playDict=(c,el)=>tryURL(AUDIO+'dict/'+code(c)+'.mp3',el);
 const playWord=(w,el)=>tryURL(AUDIO+code(w)+'.mp3',el);
+// кнопка «Нажми, чтобы прослушать»: <button class="lsn" data-say="他是谁？">
+const lsnBtn=(t,lbl)=>`<button class="lsn" data-say="${t}">${IC.snd}<span>${lbl||'Нажми, чтобы прослушать'}</span></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-say]');if(!b)return;const t=b.dataset.say.replace(/[？。！，?.!,]/g,'');playWord(t,b);});
 
 /* ---------- сохранение ---------- */
 let S={};try{S=JSON.parse(localStorage.getItem(LS_KEY)||'{}')}catch(e){}
