@@ -33,7 +33,7 @@ function rockets(){const n=3;let r=0;const res={rounds:[],errs:0,missed:0};
    const el=document.createElement('button');el.className='rk';el.style.width=w+'px';el.style.left=x+'px';el.setAttribute('aria-label','Ракета '+c[0]);
    const col=['#8E5BE8','#5B6BD8','#3D88E0','#B8345E','#664796'][id%5];
    el.innerHTML=rocketSVG(col,id)+`<span class="zh">${c[0]}</span>`;field.appendChild(el);
-   const o={el,c:c[0],t:c[2],py:c[1],ru:c[3],y:H()+10,v:(H()/(8.4-Math.min(r,3)*.6))*(0.85+Math.random()*.3),alive:true,lane,id:id++};R.push(o);
+   const o={el,c:c[0],t:c[2],py:c[1],ru:c[3],y:H()+10,v:(H()/(3.9-Math.min(r,3)*.3))*(0.85+Math.random()*.3),alive:true,lane,id:id++};R.push(o);
    el.onpointerdown=e=>{e.preventDefault();if(!o.alive||paused||!alive)return;
     if(o.t===tone){o.alive=false;hit++;el.classList.add('boom');playWord(RKWORD[o.c]||o.c);$('#rkh').textContent=hit;
      fb(`<span class="zh">${o.c}</span> ${pyHTML(o.py)} — ${tone} тон`,'ok');later(()=>el.parentNode&&el.parentNode.removeChild(el),520);
@@ -43,7 +43,7 @@ function rockets(){const n=3;let r=0;const res={rounds:[],errs:0,missed:0};
     else{errs++;if(!wrong.includes(o.c))wrong.push(o.c);el.classList.remove('no');void el.offsetWidth;el.classList.add('no');
      fb(`<span class="zh">${o.c}</span> ${pyHTML(o.py)} — это <b>${o.t} тон</b>. Ищи ${tone} тон!`,'hint');}};};
   const step=ts=>{if(!alive||!field.isConnected)return;const dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;
-   if(!paused){spawnT-=dt;if(spawnT<=0){spawn();spawnT=1.1-Math.min(r,3)*.08;}
+   if(!paused){spawnT-=dt;if(spawnT<=0){spawn();spawnT=.62-Math.min(r,3)*.04;}
     for(const o of R){if(!o.alive)continue;o.y-=o.v*dt;o.el.style.transform=`translateY(${o.y}px)`;
      if(o.y<-o.el.offsetHeight){o.alive=false;o.el.parentNode&&o.el.parentNode.removeChild(o.el);if(o.t===tone){missed++;$('#rkm').textContent='Улетело ракет '+tone+' тона: '+missed;}}}}
    requestAnimationFrame(step);};
