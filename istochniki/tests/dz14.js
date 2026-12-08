@@ -134,20 +134,29 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
    await done(8);await next();
    // ---- 9. Мой семейный альбом
    await p.waitForSelector('.afk');await shot('9-1');await fits('9.1');
-   for(const k of ['mama','baba','jiejie','didi'])await tapS(`.afk[data-k="${k}"]`);await tapS('.afk[data-k="didi"]');await tapS('.afk[data-k="meimei"]');await tapS('#mn');
+   for(const k of ['mama','baba','jiejie','didi'])await tapS(`.afk[data-k="${k}"]`);await tapS('.afk[data-k="didi"]');await tapS('.afk[data-k="meimei"]');await tapS('.afk[data-k="mao"]');await tapS('#mn');
    await p.waitForSelector('.anm');await tapS('#mn');await sleep(200);if(!await p.$('#fb.hint'))log.bad.push('9: без имён пропустило дальше');
-   const NAMES={baba:'Сергей',mama:'Анна',jiejie:'Мария',meimei:'Алиса'};for(const [k,v] of Object.entries(NAMES)){await p.fill(`.anm .inp[data-k="${k}"]`,v);}
-   await sleep(300);const hz=await p.$$eval('.anm em .zh',e=>e.map(x=>x.textContent));if(hz.length!==4||hz.some(x=>!x))log.bad.push('9: имена не превратились: '+hz.join(','));await shot('9-2');await fits('9.2');await tapS('#mn');
+   const NAMES={baba:'Сергей',mama:'Анна',jiejie:'Мария',meimei:'Алиса',mao:'Мурка'};for(const [k,v] of Object.entries(NAMES)){await p.fill(`.anm .inp[data-k="${k}"]`,v);}
+   await sleep(300);const hz=await p.$$eval('.anm em .zh',e=>e.map(x=>x.textContent));if(hz.length!==5||hz.some(x=>!x))log.bad.push('9: имена не превратились: '+hz.join(','));await shot('9-2');await fits('9.2');await tapS('#mn');
    await p.waitForSelector('.aphs');await (await p.$('.aphs input[data-k="mama"]')).setInputFiles(__dirname+'/foto.jpg');await p.waitForSelector('.apf img',{timeout:8000});
    await (await p.$('.aphs input[data-k="baba"]')).setInputFiles(__dirname+'/foto.jpg');await sleep(1200);await shot('9-3');await fits('9.3');
    if(await p.$$eval('.apf img',e=>e.length)!==2)log.bad.push('9: не 2 фото');await tapS('#mn');
-   await p.waitForSelector('.ados');await tapS('.acb[data-c="sap"]');await tapS('.afb[data-f="gold"]');await tapS('.asb[data-s="heart"]');await tapS('.asb[data-s="moon"]');await tapS('.asb[data-s="note"]');
-   await sleep(200);if(!/до 4/.test(await p.$eval('#fb',e=>e.textContent)))log.bad.push('9: 5-й стикер без подсказки');await shot('9-4');await fits('9.4');await tapS('#mn');
-   await p.waitForSelector('.alb2');await sleep(300);await shot('9-5');await p.screenshot({path:`${OUT}/${v}-9-5-full.png`,fullPage:true});
-   const pages=await p.$$eval('.alb2 .apg',e=>e.length);if(pages!==4)log.bad.push('9: в альбоме '+pages+' страниц, а не 4');
+   await p.waitForSelector('.acvs');await tapS('.acvb[data-v="wall"]');await tapS('.abgb[data-b="kosm"]');await tapS('.acb[data-c="green"]');
+   await (await p.$('.acvp input')).setInputFiles(__dirname+'/foto.jpg');await p.waitForSelector('.acvp.on img',{timeout:8000});await sleep(300);await shot('9-4');await fits('9.4');
+   const bgOk=await p.$eval('#apv .alb2',e=>/u-kosm\.webp/.test(e.getAttribute('style')));if(!bgOk)log.bad.push('9: фон не применился');
+   await tapS('#mn');
+   await p.waitForSelector('.afcs');await tapS('.afb[data-f="arch"]');await tapS('.afcb[data-fc="red"]');for(const s of ['heart','moon','note','bow'])await tapS(`.asb[data-s="${s}"]`);await tapS('.asb[data-s="crown"]');
+   await sleep(200);if(!/до 6/.test(await p.$eval('#fb',e=>e.textContent)))log.bad.push('9: 7-й стикер без подсказки');await shot('9-5');await fits('9.5');await tapS('#mn');
+   await p.waitForSelector('.bk');await sleep(300);await shot('9-6');const y0=await ys();
+   const pages=await p.$$eval('.bk .bpc',e=>e.length);if(pages!==5)log.bad.push('9: в книжечке '+pages+' страниц, а не 5');
+   const nl=await p.$$eval('.bk .blf',e=>e.length);for(let i=0;i<nl;i++){await tapS('.bkb[data-d="1"]');await sleep(900);}
+   if(await p.$eval('.bkb[data-d="1"]',e=>!e.disabled))log.bad.push('9: книжечка не дошла до конца');await shot('9-6-end');
+   if(Math.abs((await ys())-y0)>60)log.bad.push('9: страница прыгнула при листании');
+   const broken=await p.evaluate(async()=>{const u=[...document.querySelectorAll('.bk [style*="u-"]')].map(e=>(e.getAttribute('style').match(/u-[a-z0-9]+(-m)?\.webp/)||[])[0]).filter(Boolean);
+    const r=[];for(const f of new Set(u)){const x=await fetch('img/'+f);if(!x.ok)r.push(f);}return r;});if(broken.length)log.bad.push('9: нет картинок '+broken.join(','));
    await tapS('#mn');await done(9);
-   const ph=log.ups.filter(u=>/^ph_/.test(u));if(ph.length!==2||ph.some(u=>!/image\/jpeg/.test(u)))log.bad.push('9: фото отправлены не так: '+ph.join(' | '));
-   const s9=log.saves.find(s=>s.part==='t9');if(!s9||!s9.data||!s9.data.names||!s9.data.names.mama||s9.data.photos.length!==2)log.bad.push('9: в результате нет имён/фото');else if(JSON.stringify(s9).length>60000)log.bad.push('9: результат больше 60 КБ');
+   const ph=log.ups.filter(u=>/^ph_/.test(u));if(ph.length!==3||ph.some(u=>!/image\/jpeg/.test(u)))log.bad.push('9: фото отправлены не так: '+ph.join(' | '));
+   const s9=log.saves.find(s=>s.part==='t9');if(!s9||!s9.data||!s9.data.names||!s9.data.names.mama||s9.data.photos.length!==3||!s9.data.pets.includes('mao'))log.bad.push('9: в результате нет имён/фото/питомца');else if(JSON.stringify(s9).length>60000)log.bad.push('9: результат больше 60 КБ');
    await next();
    // ---- 10. Запись рассказа
    await p.waitForSelector('.mono');await shot('10-start');await fits('10');const ln=await p.$$eval('.mnl',e=>e.length);if(ln!==6)log.bad.push('10: строк '+ln+' а не 6');

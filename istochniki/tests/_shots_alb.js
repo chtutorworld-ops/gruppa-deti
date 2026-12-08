@@ -8,12 +8,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await p.goto('http://localhost:8765/dz-14/?name=Афина');await sleep(800);
   const prep=async(step,extra)=>{await p.evaluate(([step,extra])=>{S.name='Афина';
     const N={baba:['Сергей',0],mama:['Анна',1],gege:['Максим',0],meimei:['Алиса',1],mao:['Мурка',0],gou:['Бобик',0]};const names={};for(const k in N)names[k]=nmName(N[k][0],!!N[k][1]);
-    S.alb=Object.assign({fam:['baba','mama','gege','meimei'],pets:['mao','gou'],names,photo:{baba:'img/f-baba.webp',mama:'img/f-mama.webp',gege:'img/f-gege.webp',meimei:'img/f-meimei.webp'},color:'ame',frame:'pol',fc:'white',bg:'akv',cov:'mount',st:['star','flower','butterfly','lantern','bow','crown'],step},extra||{});
+    S.alb=Object.assign({fam:['baba','mama','gege','meimei'],pets:['mao','gou'],names,photo:{baba:'img/f-baba.webp',mama:'img/f-mama.webp',gege:'img/f-gege.webp',meimei:'img/f-meimei.webp'},color:'ame',frame:'pol',fc:'white',bg:'akv1',cov:'city',st:['star','flower','butterfly','lantern','bow','crown'],step},extra||{});
     keep();TASKS[9].run();scrollTo(0,0);},[step,extra]);await sleep(900);};
   await prep(1);await p.screenshot({path:`${OUT}/${v}-1-kto.png`,fullPage:m});
   await prep(4);await p.screenshot({path:`${OUT}/${v}-2-oblozhka-fon.png`,fullPage:true});
   await prep(5,{frame:'arch',fc:'gold'});await p.screenshot({path:`${OUT}/${v}-3-ramki-stikery.png`,fullPage:true});
-  for(const [nm,ex] of [['akv',{}],['gory',{bg:'mount',cov:'lant',frame:'gold',fc:'gold'}],['sakura',{bg:'sakura',cov:'sakura',frame:'round',fc:'rose'}]]){
+  for(const [nm,ex] of [['akv',{}],['kosmos',{bg:'kosm',cov:'wall',color:'green',frame:'gold',fc:'gold'}],['more',{bg:'more',cov:'kosm',color:'sky',frame:'round',fc:'orange'}],['bumaga',{bg:'bum',cov:'lant',color:'red',frame:'arch',fc:'red'}]]){
    await prep(6,ex);const bk=await p.$('.abk');await bk.scrollIntoViewIfNeeded();
    await bk.screenshot({path:`${OUT}/${v}-4-kniga-${nm}-oblozhka.png`});
    for(let i=1;i<=2;i++){await p.click('.bkb[data-d="1"]');await sleep(1000);await bk.screenshot({path:`${OUT}/${v}-4-kniga-${nm}-${i}.png`});}
