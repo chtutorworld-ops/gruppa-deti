@@ -786,8 +786,14 @@ function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();f
  const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.8));};im.src=fr.result;};fr.readAsDataURL(file);});}
 const dataBlob=u=>{const [h,b]=u.split(',');const bin=atob(b);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'});};
 async function upload(item,blob){if(isTest())return true;if(!S.sid)return false;
- for(let k=0;k<3;k++){try{const r=await fetch(API+'audio?hw='+HW_ID+'&sid='+encodeURIComponent(S.sid)+'&item='+item,{method:'POST',headers:{'Content-Type':blob.type||'audio/webm'},body:blob});if(r.ok)return true;}catch(e){}await new Promise(r=>setTimeout(r,1500*(k+1)));}
+ for(let k=0;k<3;k++){const ac=window.AbortController?new AbortController():null;const tm=setTimeout(()=>{try{ac&&ac.abort()}catch(e){}},12000);
+  try{const r=await fetch(API+'audio?hw='+HW_ID+'&sid='+encodeURIComponent(S.sid)+'&item='+item,{method:'POST',headers:{'Content-Type':blob.type||'audio/webm'},body:blob,signal:ac?ac.signal:undefined});clearTimeout(tm);if(r.ok)return true;}catch(e){clearTimeout(tm);}await new Promise(r=>setTimeout(r,1500*(k+1)));}
  return false;}
+// запасной путь, если сервер недоступен: файл, который ребёнок пересылает учителю
+const TRL={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ы:'y',э:'e',ю:'yu',я:'ya'};
+const fnm=()=>(S.name||'').toLowerCase().trim().split('').map(c=>TRL[c]!=null?TRL[c]:c).join('').replace(/[^a-z0-9 -]/g,'').trim().replace(/\s+/g,'-')||'uchenik';
+async function saveFile(name,blob){try{const f=new File([blob],name,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true;}}catch(e){if(e&&e.name==='AbortError')return false;}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true;}
 function myAlbum(){const n=9;const A=alS();A.me=meName();const NS=6;
  const go=s=>{A.step=s;keep();const y=scrollY;draw();scrollTo(0,Math.min(y,scrollY+0));};
  const card=([k,z,p,r])=>`<button class="afk${alKeys(A).includes(k)?' on':''}" data-k="${k}"><b class="zh">${z}</b><span class="py">${esc(p)}</span><small>${esc(r)}</small><i>${IC.ok}</i></button>`;
@@ -855,8 +861,15 @@ function myAlbum(){const n=9;const A=alS();A.me=meName();const NS=6;
   $('#bk2').onclick=()=>go(4);
   $('#mn').onclick=async()=>{const mn=$('#mn');mn.disabled=true;mn.textContent='Отправляю…';let ok=true;const ph=[];
    const keys=alKeys(A).concat(A.cov==='ph'?['cov']:[]);
-   for(const k of keys){if(!A.photo[k])continue;const sent=await upload('ph_'+k,dataBlob(A.photo[k]));if(sent)ph.push(k);else ok=false;}
-   if(!ok){mn.disabled=false;mn.textContent='Отправить ещё раз';fb('Не все фото отправились. Проверь интернет и нажми ещё раз.','hint');return;}
+   for(const k of keys){if(!A.photo[k])continue;const sent=await upload('ph_'+k,dataBlob(A.photo[k]));if(sent)ph.push(k);else{ok=false;break;}}
+   if(!ok){mn.disabled=false;mn.textContent='Отправить ещё раз';fb('Альбом не отправился: сервер недоступен. Нажми «Сохранить альбом файлом» и перешли файл учителю (Telegram, WhatsApp, почта).','hint');
+    if(!$('#fl')){mn.insertAdjacentHTML('afterend','<button class="main" id="fl">💾 Сохранить альбом файлом</button>');
+     $('#fl').onclick=async()=>{const ph2={};keys.forEach(k=>{if(A.photo[k])ph2[k]=A.photo[k];});
+      const res2={score:1,of:1,fam:A.fam,pets:A.pets,names:A.names,me:A.me,color:A.color,frame:A.frame,fc:A.fc,bg:A.bg,cov:A.cov,st:A.st,photos:Object.keys(ph2),file:1};
+      const data={kind:'dz14-album',name:S.name,sid:S.sid,t:Date.now(),alb:res2,ph:ph2,done:S.done};
+      const sent=await saveFile('album-'+fnm()+'.json',new Blob([JSON.stringify(data)],{type:'application/json'}));if(!sent)return;
+      A.sent=Date.now();keep();finish(n,res2,`<p><b>Файл с альбомом сохранён.</b> Перешли его учителю в Telegram или WhatsApp — учитель покажет книжку на уроке.</p><p>Теперь задание 10: расскажи о семье по своему альбому.</p>`);};}
+    return;}
    const res={score:1,of:1,fam:A.fam,pets:A.pets,names:A.names,me:A.me,color:A.color,frame:A.frame,fc:A.fc,bg:A.bg,cov:A.cov,st:A.st,photos:ph};A.sent=Date.now();keep();
    finish(n,res,`<p>Альбом отправлен учителю! На уроке ты сможешь его показать.</p><p>Теперь задание 10: расскажи о семье по своему альбому.</p>`);};};
  draw();}
@@ -872,7 +885,7 @@ function mono(){const n=10;const A=S.alb;
  shell(n,{step:'',sub:'Прочитай рассказ <b>вслух</b> и запиши себя: нажми на микрофон, прочитай всё подряд, нажми «стоп». Можно перезаписать.',
   scene:`<div class="mono">${L.map(([z,p,r])=>`<div class="mnl"><span class="zh">${esc(z)}</span><small class="py">${esc(p)}</small><small>${esc(r)}</small></div>`).join('')}</div><div id="rb" class="rbx"></div>`,
   pult:`<div class="fb" id="fb"></div><button class="quiet" id="nm">Не получается записать — расскажу на уроке</button>`});
- recBox($('#rb'),'mono',120,sec=>finish(n,{score:1,of:1,sec,text:L.map(x=>x[0]).join('')},`<p>Запись отправлена учителю (${sec} сек.). Молодец!</p>`),
+ recBox($('#rb'),'mono',120,(sec,f)=>finish(n,{score:1,of:1,sec,file:f?1:0,text:L.map(x=>x[0]).join('')},f?`<p><b>Запись сохранена файлом.</b> Перешли её учителю в Telegram или WhatsApp. Молодец!</p>`:`<p>Запись отправлена учителю (${sec} сек.). Молодец!</p>`),
   ()=>finish(n,{score:0,of:1,noMic:true,text:L.map(x=>x[0]).join('')},'<p>Хорошо! Расскажи это учителю на уроке.</p>'));
  $('#nm').onclick=()=>finish(n,{score:0,of:1,noMic:true,text:L.map(x=>x[0]).join('')},'<p>Хорошо! Расскажи это учителю на уроке.</p>');}
 function recBox(box,item,maxS,onSent,onNoMic){box.innerHTML=`<div class="rbc"><button class="rmic" id="mic" aria-label="Записать">${IC.mic}</button><div class="rtm" id="tmr">0:00</div><div id="rv"></div></div>`;
@@ -888,7 +901,10 @@ function recBox(box,item,maxS,onSent,onNoMic){box.innerHTML=`<div class="rbc"><b
    rv.innerHTML=`<p class="tk">Послушай себя:</p><audio controls src="${u}"></audio><button class="main" id="snd">Отправить учителю</button><button class="quiet" id="re">Перезаписать</button>`;
    rv.querySelector('#re').onclick=()=>{rv.innerHTML='';tmr.textContent='0:00';};
    rv.querySelector('#snd').onclick=async()=>{const b=rv.querySelector('#snd');b.disabled=true;b.textContent='Отправляю…';const ok=await upload(item,blob);
-    if(!ok){b.disabled=false;b.textContent='Отправить ещё раз';toast('Не получилось отправить. Проверь интернет и нажми ещё раз.');return;}
+    if(!ok){b.disabled=false;b.textContent='Отправить ещё раз';toast('Не получилось отправить: сервер недоступен.');
+     if(!rv.querySelector('#fl')){b.insertAdjacentHTML('afterend','<p class="tk">Не отправляется? Сохрани запись файлом и перешли её учителю (Telegram, WhatsApp, почта).</p><button class="main" id="fl">💾 Сохранить запись файлом</button>');
+      rv.querySelector('#fl').onclick=async()=>{const ext=/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm';if(await saveFile('rasskaz-'+fnm()+'.'+ext,blob))onSent(Math.round(dur),1);};}
+     return;}
     onSent(Math.round(dur));};};
   REC.start(1000);t0=Date.now();mic.classList.add('on');mic.innerHTML=IC.pause;rv.innerHTML='';
   tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);if(!document.body.contains(tmr)){clearInterval(tick);try{REC.stop()}catch(e){}return;}tmr.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=maxS&&REC.state==='recording')REC.stop();},250);};}
