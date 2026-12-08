@@ -78,6 +78,7 @@ td.nm{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .show.on{display:block}.show .x{position:fixed;top:14px;right:16px;z-index:2;padding:10px 16px;border-radius:12px;background:#fff;font-weight:800}
 .show .albw{max-width:760px;margin:0 auto}
 .show .alb2{gap:20px;padding:22px}.show .acov .zh{font-size:64px}.show .acov .py{font-size:24px}.show .apg{grid-template-columns:44% 1fr;gap:20px;padding:18px}.show .atx .zh{font-size:34px}.show .atx .py{font-size:20px}.show .atx small{font-size:17px}
+.shbk .bkw{--pw:min(calc((100vw - 80px)/2),calc((100vh - 190px)*.75))}.shbk .bkn{color:#C9C3E6}.shnm{text-align:center;color:#fff;font-weight:800;font-size:22px;margin:0 0 10px}
 .show .shn{display:flex;justify-content:center;gap:10px;margin:16px auto 0;max-width:760px}
 /*__ALBCSS__*/
 </style></head><body>
@@ -161,8 +162,8 @@ function details(s){const P=s.parts||{},det=[],a=AUD[s.sid]||{};
  const p12=P.t12;if(p12)det.push(`<h4>№ 12 ${T[11]}</h4>ответов ${p12.of}, верно ${p12.score}${(p12.miss||[]).length?' · ошибался(ась) на: <span class="zh">'+p12.miss.map(esc).join(' ')+'</span>':''}`);
  return det;}
 function showAlb(sid){const s=SUBS.find(x=>x.sid===sid);if(!s)return;const A=albOf(s);const all=SUBS.filter(albOf);const i=all.indexOf(s);
- document.getElementById('shb').innerHTML=`<div class="albw">${albumHTML(A,albSrc(s,A))}</div><div class="shn">${i>0?`<button class="btn g" data-sh="${esc(all[i-1].sid)}">← ${esc(all[i-1].name)}</button>`:''}${i<all.length-1?`<button class="btn g" data-sh="${esc(all[i+1].sid)}">${esc(all[i+1].name)} →</button>`:''}</div>`;
- const sh=document.getElementById('show');sh.classList.add('on');sh.scrollTop=0;sh.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>showAlb(b.dataset.sh));
+ document.getElementById('shb').innerHTML=`<div class="shbk"><div class="shnm">${esc(s.name)}</div>${bookHTML(A,albSrc(s,A))}</div><div class="shn">${i>0?`<button class="btn g" data-sh="${esc(all[i-1].sid)}">← ${esc(all[i-1].name)}</button>`:''}${i<all.length-1?`<button class="btn g" data-sh="${esc(all[i+1].sid)}">${esc(all[i+1].name)} →</button>`:''}</div>`;
+ bookMount(document.querySelector('#shb .bkw'));const sh=document.getElementById('show');sh.classList.add('on');sh.scrollTop=0;sh.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>showAlb(b.dataset.sh));
  const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});}
 document.getElementById('shx').onclick=()=>{document.getElementById('show').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});};
 async function load(){const st=document.getElementById('st');

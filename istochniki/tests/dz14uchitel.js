@@ -21,7 +21,7 @@ const subs=[{sid:'s1',name:'Семён',parts:full},{sid:'s2',name:'Афина',
   const albs=await p.$$eval('#albs .alb2',e=>e.length);if(albs!==2)no(v+': альбомов '+albs);
   const img=await p.$eval('#albs .alb2 img',e=>e.naturalWidth).catch(()=>0);if(!img)no(v+': фото в альбоме не показалось');
   const at=await p.textContent('#albs');for(const z of ['我叫谢苗','她叫安娜','他是我爸爸','Мама: Анна'])if(!at.includes(z))no(v+': в альбоме нет '+z);
-  await p.click('#albs [data-sh="s1"]');await p.waitForTimeout(500);if(!await p.$('#show.on .alb2'))no(v+': «Показать на уроке» не открылся');
+  await p.click('#albs [data-sh="s1"]');await p.waitForTimeout(500);if(!await p.$('#show.on .bk'))no(v+': «Показать на уроке» не открыл книжечку');await p.screenshot({path:`/mnt/project-files/dz14-alb-proba/uchitel-${v}-kniga-oblozhka.png`});for(let i=0;i<2;i++){await p.click('#show .bkb[data-d="1"]');await p.waitForTimeout(950);}await p.screenshot({path:`/mnt/project-files/dz14-alb-proba/uchitel-${v}-kniga-stranicy.png`});
   await p.screenshot({path:`/tmp/claude-0/t14dz/uchitel-show-${v}.png`});
   const nx=await p.$('#show [data-sh="s2"]');if(!nx)no(v+': нет перехода к следующему альбому');else{await nx.click();await p.waitForTimeout(300);if(!/Сергей/.test(await p.textContent('#shb')))no(v+': следующий альбом пустой');}
   await p.click('#shx');await p.waitForTimeout(300);if(await p.$('#show.on'))no(v+': показ не закрылся');
