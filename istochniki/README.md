@@ -66,3 +66,4 @@
 ## API (src/worker.js, KV DZ)
 `/api/dz/save` · `/api/dz/audio` · `/api/dz/list?hw=` · `/api/dz/play` · `/api/voice/put|list|get`.
 Имя «учитель», «teacher», «тест» — ничего не сохраняется.
+| povtor-vova-3 | Повторение к понедельнику для Вовы (2026-12-10, старый вид как ДЗ 14, hw pv3): 12 заданий по дням чт/пт/сб/вс (день открывается после предыдущего): лесенка 8 ступенек дробно (t_lad.js, LSET: у каждого слова свои ступеньки), «скажи сам» в 3 шага с записью (t_say.js sayTask, miniRec → /api/dz/audio item t<n>_<i>_<повтор>), да/нет с 吗, n/ng (записи Дарьи), рассказ о семье (item mono). Сборка: `./sobrat.sh && python3 build.py /tmp/claude-0/fonts`. Тесты: tests/pv3.js (phone\|small\|desk; SAIT=путь к сайту), tests/pv3uchitel.js | site/povtor-vova-3/ |

@@ -1,0 +1,33 @@
+/* ---- Повторение 3: дни, лесенка дробно, «скажи сам» ---- */
+.ldst i.pre{background:#C9D9F0;opacity:.55}.ldst i.post{background:#EEF0F6;opacity:.6}
+.lhint{font-size:.55em;color:var(--o-mu,#7D86A3);font-weight:500}
+.dayh{display:flex;align-items:baseline;gap:10px;margin:18px 2px 8px;font-weight:700;font-size:19px;color:#2A2F5C}
+.dayh small{font-weight:500;color:#7D86A3;font-size:14px}.dayh .dk{margin-left:auto;font-size:13px;font-weight:600;color:#16767A}
+.dayh.lock{color:#9AA1B8}.tile.lock{opacity:.5;filter:grayscale(.4)}
+.say{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.say .sph{height:min(30vh,300px);aspect-ratio:4/3;max-width:100%;border-radius:20px;overflow:hidden;background:#EEF0F6}
+.say .sph img{width:100%;height:100%;object-fit:cover;display:block}
+.say .sq{font-size:15px;color:#5B6178;text-align:center}.say .sq .zh{font-size:28px;color:#2A2F5C}
+.say .sz{font-size:44px;line-height:1.15;color:#1E2350;text-align:center}.say .sp{font-size:20px;text-align:center}
+.say .sr{font-size:19px;color:#3D4560;text-align:center;font-weight:600}
+.say .shid{font-size:15px;color:#9AA1B8;letter-spacing:.06em}
+.say .stp{display:flex;gap:6px;justify-content:center}.say .stp i{width:34px;height:7px;border-radius:5px;background:#DDE2EC}.say .stp i.ok{background:linear-gradient(90deg,#5B6BD8,#8E5BE8)}.say .stp i.now{background:#B9C2F2}
+.mrec{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mrec .rmic{width:76px;height:76px}
+.mrec .tk{font-size:14px;text-align:center}
+.mrec audio{width:260px;max-width:100%}
+.ynq{display:flex;flex-direction:column;align-items:center;gap:6px}
+.keys .key .zh{font-size:24px}
+.fam6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:560px}
+.fam6 button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid #DDE2EC;border-radius:16px;background:#fff;padding:8px 4px;cursor:pointer;font:inherit}
+.fam6 button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.fam6 button .zh{font-size:24px}.fam6 button small{font-size:13px;color:#5B6178}
+.fam6 button.on{border-color:#5B6BD8;box-shadow:0 0 0 3px #B9C2F2}
+.stl{display:flex;flex-direction:column;gap:8px;width:100%;max-width:560px}
+.stl .sl{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(40,50,110,.06)}
+.stl .sl .snd{width:40px;height:40px}.stl .sl .zh{font-size:26px;color:#1E2350}.stl .sl small{display:block;font-size:14px;color:#5B6178}
+.stl .sl.ok{outline:2px solid #9FD9D5}
+@media (max-width:520px){.say .sz{font-size:36px}.fam6{gap:6px}}
+.say:has(.sq) .sph{height:min(20vh,190px)}
+.say .sq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px}.say .sq br{display:none}.say .sq .py,.say .sq small{flex-basis:100%;text-align:center}
+.lad3.many{gap:3px;padding:8px 10px}.lad3.many .ldst{height:18px}.lad3.many .ldr .zh{font-size:20px}
