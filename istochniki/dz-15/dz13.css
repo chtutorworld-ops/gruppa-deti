@@ -1,0 +1,33 @@
+/* 4–5. n / ng */
+.nr h3{font-size:24px;margin:0 0 6px}.nr p{margin:6px 0}
+.nrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.nrl span{padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.22);font-weight:800}
+.np{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:460px}
+.npk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 8px;border-radius:22px;background:var(--o-bg);box-shadow:5px 5px 12px var(--o-sh1),-5px -5px 12px #fff}
+.npk svg.i{width:30px;height:30px;stroke:#4C3DB8}.npk b .py{font-size:38px}.npk small{font-size:15px;font-weight:800}
+.npk.nb1 small,.key.nb1 b{color:#2F80C4}.npk.nb2 small,.key.nb2 b{color:#8E3FD0}
+.npk.on{box-shadow:inset 0 0 0 3px #8E5BE8}.npk.ok{background:#F3EEFF}
+.key.nk{min-height:78px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;font-weight:800}
+.key.nk b{font-size:26px}.key.nk small{font-size:13px;color:var(--o-mu)}
+#pa{font-size:30px;min-height:40px}
+/* ДЗ 13 */
+.kcbox{margin:14px auto 0;max-width:520px;padding:14px 16px;border-radius:18px;background:#F3EEFF;border:2px solid #C9B8F5;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.kcbox b{font-size:18px;color:var(--o-ink)}.kcbox span{font-size:15px;font-weight:600;color:var(--o-ink)}
+a.kca{text-decoration:none;color:#5B3FA8!important;font-weight:800;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 14px;border-radius:14px;background:#fff!important}
+a.kcl{display:block;margin:-2px 0 6px;padding:10px 14px;border-radius:14px;background:#F3EEFF;border:1.5px dashed #B59AF2;color:#5B3FA8;font-weight:800;font-size:14.5px;text-decoration:none;line-height:1.35}
+.keys.f6 .key{min-height:64px!important}.keys.f6 .key b{font-size:26px}
+.w2{display:flex;gap:6px;justify-content:center;font-size:44px;line-height:1.1}.w2 .zh{color:var(--o-ink)}.w2 .q{color:#7B3FE4;min-width:1em;text-align:center;border-bottom:3px dashed #B59AF2}
+.bq .w2{font-size:52px}
+.qab{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:14px 18px;border-radius:20px;background:#fff;box-shadow:inset 3px 3px 8px var(--o-sh1)}
+.qab small{font-size:13px;font-weight:800;color:var(--o-mu);text-transform:uppercase;letter-spacing:.06em}
+.qab b{font-size:38px;font-weight:400;color:var(--o-ink);line-height:1.2}.qab .py{font-size:17px;color:#4C3DB8}
+.keys.qak .key{min-height:58px!important;font-size:26px!important;font-weight:400}.keys.qak .key .zh{font-size:28px}
+.sql.erl{border-style:solid}.sqt.bad{background:#FFE3EB;border-color:#FF8FA8;text-decoration:line-through;text-decoration-color:#B0284F}
+.erq{font-size:30px;color:var(--o-mu)}
+.erfix{min-height:34px;font-size:18px;font-weight:700;color:var(--o-ink);text-align:center}.erfix .zh{font-size:30px;font-weight:400;color:#14855E}
+.lad3 .ldr{grid-template-columns:64px 1fr 40px}.lad3 .ldr .zh{white-space:nowrap;padding:2px 4px}
+.lad3:has(+.lq) .ldr{grid-template-columns:52px 1fr 40px}
+.lq .lqc{font-size:13px;font-weight:800;color:var(--o-mu)}
+[data-t="4"] .w2{font-size:32px}
+[data-t="4"] .wbox{width:min(300px,74vw,36vh)}
+.zh .lat{font-family:Onest,var(--sans),sans-serif;font-size:.8em;font-weight:600}
