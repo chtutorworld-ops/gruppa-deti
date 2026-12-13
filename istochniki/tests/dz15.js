@@ -108,7 +108,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
     const txt=w.map(s=>s.b).join(''),tn=w.map(s=>s.t);
     if(k===0){await shot('4-q');await fits('4');}
     if(k===1||k===3){await typePy(txt,tn.map(t=>t===4?1:4));await tapS('#mn');await sleep(200);if(!await p.$('#fb.hint'))log.bad.push('4: ошибка без подсказки');
-     if(k===3){await tapS('#mn');await sleep(200);if(!/Запомни/.test(await p.$eval('#fb',e=>e.textContent)))log.bad.push('4: после 2 ошибок не показан ответ');await shot('4-show');const y0=await ys();await tapS('#mn');if(await ys()<y0-5)log.jump.push('4: прыжок');continue;}
+     if(k===3){if(await p.$eval('#pyv',e=>e.textContent))log.bad.push('4: после ошибки поле не очистилось');await typePy(txt,tn.map(t=>t===4?1:4));await tapS('#mn');await sleep(200);if(!/Запомни/.test(await p.$eval('#fb',e=>e.textContent)))log.bad.push('4: после 2 ошибок не показан ответ');await shot('4-show');const y0=await ys();await tapS('#mn');if(await ys()<y0-5)log.jump.push('4: прыжок');continue;}
      for(let i=0;i<txt.length;i++)await tapS('.pk[data-k="⌫"]');}
     await typePy(txt,tn);const y0=await ys();await tapS('#mn');await sleep(200);if(!await p.$('#fb.ok'))log.bad.push('4: '+z+' не принят: '+await p.$eval('#fb',e=>e.textContent));
     if(await ys()<y0-5)log.jump.push('4: прыжок');await tapS('#mn');}

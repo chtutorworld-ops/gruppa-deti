@@ -112,12 +112,12 @@ function sign(){const n=4;S.s4=S.s4||{ok:{},tries:{}};const A=S.s4;
    const okT=tx===sy.map(s=>s.b).join(''),okN=tns.every((t,i)=>t===sy[i].t);
    if(okT&&okN){answered=true;A.ok[w[0]]=A.tries[w[0]]?2:1;keep();P.lock();P.show(sgPy(w));fb('Верно! <span class="zh">'+w[0]+'</span> — '+pyHTML(sgPy(w)),'ok');mn.textContent='Дальше';
     const y=scrollY;$('.sgt').outerHTML=textHTML(-1);scrollTo(0,y);return;}
-   A.tries[w[0]]++;keep();
-   const why=[];if(!okT)why.push(/[а-яё]/i.test(tx)?'печатай латинскими буквами':'буквы не те');if(!okN)why.push(sy.length>1?'тоны не те (второй слог в словах вроде māma — нулевой тон)':'тон не тот');
+   A.tries[w[0]]++;(A.got=A.got||{})[w[0]]=(A.got[w[0]]||[]).concat(g.txt+' '+tns.join(','));keep();
+   const why=[];if(!okT)why.push(/[а-яё]/i.test(tx)?'печатай латинскими буквами':'буквы не те');if(!okN)why.push(sy.length>1?(sy.some(x=>x.t===0)?'тоны не те (второй слог тут нулевой тон)':sy.every(x=>x.t===3)?'тоны не те (пишем 3 + 3, хотя говорим 2 + 3)':'тоны не те'):'тон не тот');
    if(A.tries[w[0]]>=2){answered=true;A.ok[w[0]]=3;keep();P.lock();P.show(sgPy(w));fb(`Запомни: <span class="zh">${w[0]}</span> — ${pyHTML(sgPy(w))}`,'hint');mn.textContent='Дальше';
     const y=scrollY;$('.sgt').outerHTML=textHTML(-1);scrollTo(0,y);return;}
-   fb('Почти: '+why.join(', ')+'. Попробуй ещё раз','hint');};};
+   P.clear();fb('Почти: '+why.join(', ')+'. Набери слово заново','hint');};};
  const end=()=>{const words=Q.map(i=>SG_TEXT[i]);const ok=words.filter(w=>A.ok[w[0]]===1).length;const miss=words.filter(w=>A.ok[w[0]]!==1).map(w=>w[0]+' '+sgPy(w));
-  const res={score:ok,of:words.length,miss,ans:words.map(w=>[w[0],sgPy(w),A.ok[w[0]]])};S.s4=null;keep();
+  const res={score:ok,of:words.length,miss,ans:words.map(w=>[w[0],sgPy(w),A.ok[w[0]],((A.got||{})[w[0]]||[])])};S.s4=null;keep();
   finish(n,res,`<p>С первой попытки: ${ok} из ${words.length}.</p>${textHTML(-1).replace('class="sgt"','class="sgt sm"')}<div class="sgru">${esc(SG_RU)}</div>${miss.length?`<p>Можно повторить для закрепления:</p><div class="chips">${miss.map(m=>`<span class="x">${esc(m)}</span>`).join('')}</div>`:''}`);};
  next();}
