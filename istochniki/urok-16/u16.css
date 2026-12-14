@@ -37,3 +37,7 @@ html body .pr16mini~.wbox{width:min(300px,74vw,max(170px,calc(100dvh - 600px)))!
 .t31w .key{padding:6px 4px!important;min-height:0!important}.t31w .zh{font-size:26px!important}.t31w small{font-size:12px!important}
 .t31c{padding:6px 12px!important}
 @media (max-width:600px){.pr16h .hzsv{width:140px!important;height:140px!important}.pr16s{font-size:14px!important}.pr16p .zh{font-size:30px!important}}
+@media (max-width:600px){.rkrule{gap:6px}.rkrule>*{padding:6px 8px!important}.rkrule .zh{font-size:22px!important}
+ [data-t="3"] .snd{width:72px!important;height:72px!important}[data-t="3"] .pk{min-height:40px!important}}
+html body .yw16q .snd{width:80px!important;height:80px!important;min-height:0!important}
+@media (max-width:400px){html body .sql{min-height:150px}}

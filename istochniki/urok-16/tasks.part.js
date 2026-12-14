@@ -159,7 +159,7 @@ function yw(){const n=3;S.p3=S.p3||0;
   const items=shuffle([...pickF(ys,4),...pickF(ws,4)]);let k=0,score=0;const miss=[],ans=[];
   const one=()=>{if(k>=items.length){S.p3=0;keep();return finish(n,{score,of:items.length,miss,ans},sumMiss(score,items.length,miss.map(pyHTML)));}
    const [py,c]=items[k],want={txt:plain(py),tone:toneOf(py)};let tries=0,answered=false;
-   shell(n,{step:(k+1)+' / '+items.length,sub:'Послушай слог и напиши его латинскими буквами, потом выбери тон.',
+   shell(n,{step:(k+1)+' / '+items.length,sub:'Послушай слог, напиши его латиницей и выбери тон.',
     scene:`<div class="yw16q"><button class="snd" id="ps" aria-label="Послушать">${IC.snd}</button><div id="pp" class="pp"></div></div>`,
     pult:`<div class="fb" id="fb"></div><button class="main soft" id="ag">${IC.snd} Послушать ещё раз</button><button class="main" id="mn" disabled>Проверить</button>`});
    const P=pyPad($('#pp')),mn=$('#mn');const play=()=>playDict(c,$('#ps'));$('#ps').onclick=play;$('#ag').onclick=play;later(play,350);
