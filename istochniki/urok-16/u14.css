@@ -1,0 +1,57 @@
+/* урок 14: семейный альбом */
+.alw{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.alpol{background:#fff;padding:8px 8px 14px;border-radius:8px;box-shadow:0 10px 24px -12px rgba(43,50,112,.5);transform:rotate(-2deg);width:min(46vw,200px)}
+.alpol img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.alq{display:grid;justify-items:center;gap:4px}.alq .zh{font-size:44px;line-height:1.1}.alq .py{font-size:20px}
+#kk.alk{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.alb{display:grid;justify-items:center;gap:2px;padding:10px 4px;min-height:72px;border-radius:14px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;border:2px solid transparent}
+.alb .zh{font-size:32px;line-height:1.1;color:#2C2248}.alb small{font-size:15px;font-weight:700;color:#62578A}
+.alb.ok,.alp.ok{background:#DDF3F2;border-color:#5CC2BE}.alb.no,.alp.no{background:#FBE5EC}
+.alf{display:grid;justify-items:center;gap:4px;margin-bottom:12px}.alf .zh{font-size:40px;line-height:1.1}.alf .py{font-size:20px}
+#kk.alg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px;margin:0 auto}
+.alp{padding:5px;border-radius:12px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;border:3px solid transparent}
+.alp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+@media (max-height:880px){.alpol{width:158px}}@media (max-height:700px){.alpol{width:150px}.alg{max-width:330px}}
+@media (min-width:900px){.alk{grid-template-columns:repeat(3,1fr)}.alg{max-width:520px}}
+/* разговор с 小美 */
+.tlk{width:100%;align-self:stretch;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;height:34vh;min-height:120px;overflow-y:auto;padding:6px 4px 8px;overscroll-behavior:contain}
+.tb{display:flex;gap:8px;align-items:flex-end;max-width:92%;align-self:flex-start}.tb.me{align-self:flex-end;flex-direction:row-reverse}
+.tav{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 4px 10px -4px rgba(43,50,112,.5)}
+.tbx{position:relative;display:grid;gap:3px;padding:10px 14px;border-radius:18px 18px 18px 6px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD}
+.tb.me .tbx{border-radius:18px 18px 6px 18px;background:#EFEBFA}
+.tbx .zh{font-size:24px;line-height:1.25;color:#2C2248}.tbx .py{font-size:15px}.tru{font-size:13px;color:#62578A;font-weight:600}
+.tph{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:8px;margin-top:4px;transform:rotate(-2deg);box-shadow:0 8px 18px -10px rgba(43,50,112,.6);border:5px solid #fff}
+.trp{position:absolute;right:-10px;top:-10px;width:32px;height:32px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 8px -3px rgba(43,50,112,.5);display:grid;place-items:center;color:#5B6BD8}
+.trp .i{width:18px;height:18px}
+.tsay{display:grid;justify-items:center;gap:2px;margin-top:10px;padding:10px 12px;border-radius:16px;background:#EFEBFA;text-align:center}
+.tsay small{font-size:13px;color:#62578A;font-weight:700}.tsay .zh{font-size:30px;line-height:1.2;color:#2C2248}.tsay .py{font-size:17px}
+.main.tmic{display:flex;align-items:center;justify-content:center;gap:8px}.main.tmic .i{width:22px;height:22px}
+.main.tmic.on{animation:tpulse 1s ease-in-out infinite}
+@keyframes tpulse{50%{box-shadow:0 0 0 8px rgba(142,91,232,.25)}}
+html body .fb.tone{color:#5A3FA0!important}
+@media (max-height:700px){.tlk{height:28vh}.tph{width:90px}.tsay .zh{font-size:26px}}
+/* комплект карточек (из урока 11) */
+.kt14{display:grid;grid-template-columns:.8fr 1fr 1.25fr;gap:6px 8px;width:100%}
+.kt14h{text-align:center;font-weight:800;font-size:11.5px;color:#62578A;text-transform:uppercase;letter-spacing:.04em}
+.kt14c{display:grid;gap:6px;align-content:start}
+.kt14k{min-height:44px;border-radius:13px;background:#fff;border:2px solid transparent;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;display:grid;place-items:center;padding:3px 4px;font-weight:700;font-size:14px;line-height:1.15;color:#2C2248;text-align:center;touch-action:manipulation;transition:transform .12s,background .2s}
+.kt14k .zh{font-size:28px;line-height:1;font-weight:400}.kt14k .py{font-size:18px}
+.kt14k.sel{background:#EFEBFA;border-color:#8E5BE8;transform:translateY(-1px)}
+.kt14k.bad{background:#FBE5EC;border-color:#A3214F}
+.kt14k.done{background:#DDF3F2;border-color:#5CC2BE;opacity:.6}
+@media(min-width:700px){.kt14{gap:8px 14px}.kt14k{min-height:56px;font-size:16px}.kt14k .zh{font-size:34px}.kt14k .py{font-size:20px}}
+@media(max-height:680px){.kt14k{min-height:40px}.kt14k .zh{font-size:24px}.kt14c,.kt14{gap:5px 6px}}
+@media (max-width:520px){.tlk{height:25vh}.tbx .zh{font-size:20px}.tbx .py{font-size:14px}.tsay{margin-top:6px;padding:6px 10px}.tsay .zh{font-size:24px}.tsay .py{font-size:15px}}
+.tsay.tsw{background:#F3F1FA}.tsay.tsw .zh{color:#9A93B8}
+/* урок 15: мемори с фото, правило d / j */
+.mem.m15 .mcf.ph{padding:4px;background:#fff}
+.mem.m15 .mcf.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.mem.m15 .mc.ok .mcf.ph{box-shadow:inset 0 0 0 3px #16767A}
+.dj15r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dj15c{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;text-align:center}
+.dj15c .py{font-size:44px;line-height:1;font-weight:800;color:#664796}.dj15c.j .py{color:#3D88E0}
+.dj15c p{font-size:16px;font-weight:600;color:#2C2248;line-height:1.3}.dj15c small{font-size:14px;color:#62578A}
+.mem.m15{grid-template-columns:repeat(7,1fr);max-width:880px}
+@media(max-width:600px){.mem.m15{grid-template-columns:repeat(4,1fr)}}
+.keys .key.dj15k{display:grid;justify-items:center;gap:2px;min-height:104px}
+.keys .key.dj15k small{font-size:15px;font-weight:700;color:#62578A}

@@ -1,0 +1,45 @@
+/* ===== ДЗ 15 ===== */
+/* 4. имена в тексте — только пиньинем */
+.sgw .sgnm{font-size:15px;font-weight:700;color:#4C3DB8;line-height:1.55;white-space:nowrap}
+/* 3. Тон за 3 секунды */
+.t3rule{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:520px}
+.t3r{display:grid;justify-items:center;gap:4px;padding:12px 6px;border-radius:16px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD}
+.t3r b{font-size:15px;color:#2C2248}
+.t3r .tsv{width:46px;height:32px}
+.t3card{display:grid;justify-items:center;gap:2px;width:190px;height:190px;align-content:center;border-radius:28px;background:linear-gradient(145deg,#FFFFFF,#F1EEFB);box-shadow:-6px -6px 14px #fff,8px 8px 18px #D9D4EA,inset 0 0 0 2px #E6E0F7;margin:4px auto 0}
+.t3card .zh{font-size:112px;line-height:1;color:#2C2248}
+.t3card .py{font-size:22px;min-height:28px}
+.t3bar{width:100%;max-width:420px;height:10px;border-radius:99px;background:#ECE8F7;overflow:hidden;margin:14px auto 0}
+.t3bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#8E5BE8,#5B6BD8)}
+.keys.t3k .key{min-height:84px;display:grid;justify-items:center;align-content:center;gap:4px}
+.keys.t3k .key .tsv{width:44px;height:30px}
+.keys.t3k .key small{font-size:15px;font-weight:700}
+.keys .key.ans{box-shadow:inset 0 0 0 3px #16767A!important;background:#DDF3F2!important}
+.keys .key.bad{background:#FBE5EC!important;color:#A3214F!important}
+@media (max-width:520px){.t3card{width:150px;height:150px}.t3card .zh{font-size:88px}.keys.t3k .key{min-height:70px}}
+/* 5. Кто это? — очередь ребёнка с фото */
+.tsay.ask{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left}
+.tsay.ask>div{display:grid;gap:3px;justify-items:start}
+.tsay.ask .tph{width:86px;margin:0;flex:none}
+.tsay.ask .aru{font-size:18px;color:#2C2248;line-height:1.25}
+.tsay.ask .ahint{min-height:36px;padding:4px 12px;font-size:14px;margin-top:4px}
+@media (max-width:520px){.tsay.ask .tph{width:64px}.tsay.ask .aru{font-size:16px}}
+/* 6. Переведи и напиши */
+.trq{display:grid;justify-items:center;gap:6px;text-align:center;width:100%}
+.trq>b{font-size:22px;color:#2C2248;line-height:1.25}
+.trq .py{font-size:18px}
+.trcs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+.trc{width:40px;height:40px;border-radius:10px;background:#fff;box-shadow:inset 2px 2px 6px #E2DEEE,inset -2px -2px 6px #fff;display:grid;place-items:center;font-family:'LXGW WenKai GB',serif;font-size:28px;color:#2C2248}
+.trc.cur{box-shadow:0 0 0 3px #8E5BE8;background:#F5F2FD}
+.trc.ok{background:#DDF3F2;color:#16767A}
+.trpu{align-self:flex-end;font-size:24px;color:#62578A;font-family:'LXGW WenKai GB',serif}
+.trh{min-height:24px;font-size:16px;color:#4C3DB8;font-weight:600;text-align:center}
+.trbt{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;width:100%}
+.trbt .quiet{flex:1;min-width:140px}
+.trq.done .zh{font-size:40px;line-height:1.2;color:#2C2248}
+.trq.done small{font-size:16px;color:#62578A}
+@media (max-width:520px){.trq>b{font-size:19px}.trc{width:34px;height:34px;font-size:24px}}
+.t3card.pop{animation:t3pop .22s ease-out}
+@keyframes t3pop{from{transform:scale(.86);opacity:.4}to{transform:none;opacity:1}}
+.wbox.trwb{width:min(280px,70vw,calc(100dvh - 520px))!important;min-width:190px}
+.tsay.ask .zh{font-size:22px}

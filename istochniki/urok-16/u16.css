@@ -1,0 +1,39 @@
+.dj15r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dj15c{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;text-align:center}
+.dj15c .py{font-size:44px;line-height:1;font-weight:800;color:#664796}.dj15c.j .py{color:#3D88E0}
+.dj15c p{font-size:16px;font-weight:600;color:#2C2248;line-height:1.3}.dj15c small{font-size:14px;color:#62578A}
+.keys .key.dj15k{display:grid;justify-items:center;gap:2px;min-height:104px}
+.keys .key.dj15k small{font-size:15px;font-weight:700;color:#62578A}
+/* ===== урок 16 ===== */
+.yw16r{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.yw16c{display:grid;justify-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD;text-align:center}
+.yw16c .py{font-size:48px;line-height:1;font-weight:800;color:#664796}.yw16c.w .py{color:#3D88E0}
+.yw16c p{font-size:17px;font-weight:600;color:#2C2248;line-height:1.3}
+.yw16q{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.t31r{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px}.t31r>i{font-style:normal;font-size:28px;font-weight:800;color:#664796}
+.t31c{display:grid;justify-items:center;gap:2px;padding:10px 18px;border-radius:16px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD}
+.t31c b{font-size:34px;line-height:1;color:#664796}.t31c svg{width:70px;height:44px}.t31c svg path{fill:none;stroke:#3D88E0;stroke-width:5;stroke-linecap:round}.t31c small{font-size:14px;font-weight:700;color:#62578A}
+.t31w{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.keys .key.t31k,.t31w .key.t31k{display:grid;justify-items:center;gap:0;min-height:96px;padding:6px 4px}
+.t31k .zh{font-size:30px;line-height:1.1}.t31k .py{font-size:17px}.t31k small{font-size:12.5px;color:#62578A;font-weight:700}
+@media(max-width:420px){.t31w{grid-template-columns:repeat(2,1fr)}}
+.t31q{display:grid;justify-items:center;gap:2px}.t31q .zh{font-size:56px;line-height:1.1}.t31q .py{font-size:24px}.t31q small{font-size:15px;color:#62578A;font-weight:700}
+.pr16{display:flex;flex-direction:column;gap:12px;width:100%}
+.pr16h{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:12px;border-radius:20px;background:#fff;box-shadow:-4px -4px 10px #fff,4px 4px 10px #DDDDDD}
+.pr16h .hzsv{width:min(190px,44vw);height:auto}
+.pr16w{display:grid;justify-items:center;gap:4px}.pr16w .py{font-size:28px}.pr16w>b{font-size:18px;color:#2C2248}
+.pr16p{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pr16p>div{display:grid;justify-items:center;gap:2px;padding:8px 14px;border-radius:14px;background:#fff;box-shadow:-3px -3px 8px #fff,3px 3px 8px #DDDDDD;min-width:110px;text-align:center}
+.pr16p .zh{font-size:44px;line-height:1.1}.pr16p small{font-size:14px;font-weight:700;color:#2C2248}.pr16p>i{font-style:normal;font-size:26px;font-weight:800;color:#664796}
+.pr16s{padding:12px 16px;border-radius:16px;background:#EFEBFA;border:1px solid rgba(102,71,150,.22);color:#2C2248;font-size:16px;line-height:1.45;display:grid;gap:6px}
+.pr16s .zh{font-size:20px}
+.pr16mini{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;color:#2C2248;margin-top:6px}.pr16mini .hzsv{width:44px;height:44px}.pr16mini .zh{font-size:20px}
+.pr16rule{background:#FBE5EC;border-radius:14px;padding:8px 12px;color:#2C2248}
+html body .pr16mini~.wbox{width:min(300px,74vw,max(170px,calc(100dvh - 600px)))!important}
+@media (max-height:700px){.pr16mini{margin-top:2px}.pr16mini .hzsv{width:32px;height:32px}html body .pr16mini~.tk{margin:2px 0}}
+/* компактнее, чтобы кнопка «Дальше» была на экране */
+[data-t="3"] .snd,[data-t="4"] .snd{width:96px!important;height:96px!important}
+[data-t="4"] .keys .key{min-height:64px!important;padding:8px!important}
+.t31w .key{padding:6px 4px!important;min-height:0!important}.t31w .zh{font-size:26px!important}.t31w small{font-size:12px!important}
+.t31c{padding:6px 12px!important}
+@media (max-width:600px){.pr16h .hzsv{width:140px!important;height:140px!important}.pr16s{font-size:14px!important}.pr16p .zh{font-size:30px!important}}
