@@ -62,7 +62,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
    await done(1);await tapS('#nx');await sleep(500);
    // ---- 2. собери вопрос
    const SQx=await p.evaluate(()=>SQ);
-   for(let k=0;k<SQx.length;k++){await p.waitForSelector('#sqb');await sleep(200);const [ru,who,traps]=SQx[k];const right=[who,'叫','什么','名字'];
+   for(let k=0;k<SQx.length;k++){await p.waitForSelector('#sqb');await sleep(200);let [ru,who,traps]=SQx[k];const right=Array.isArray(who)?who:[who,'叫','什么','名字'];who=right[0]; // формат урока 13 и формат набора
     const pickT=async t=>{const els=await p.$$('#sqb .sqt[data-i]');for(const e of els){if((await e.$eval('.zh',x=>x.textContent))===t){await tap(e);return;}}throw new Error('2: нет плитки '+t);};
     if(k===0){await shot('2-start');await fits('2 начало');}
     if(k===2){

@@ -1,0 +1,6 @@
+/* memo: вариант с фото (класс m15, число колонок = число пар, но не больше 7) */
+.mem.m15 .mcf.ph{padding:4px;background:#fff}
+.mem.m15 .mcf.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.mem.m15 .mc.ok .mcf.ph{box-shadow:inset 0 0 0 3px #16767A}
+.mem.m15{grid-template-columns:repeat(var(--mc,7),1fr);max-width:880px}
+@media(max-width:600px){.mem.m15{grid-template-columns:repeat(4,1fr)}}
