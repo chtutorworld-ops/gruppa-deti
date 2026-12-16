@@ -7,6 +7,7 @@
    MJI={'什':['shén','что (в 什么)'], …}                            — чтение и перевод знаков-костей (не ключей)
    MJ_ROUNDS=[{rads:['亻','十','夕','口','宀','子'],color:true},{rads:[…],color:false}]
    MJ_RULE=['<b>Пара</b> — две кости с <b>одним ключом</b>: …', …]  — пункты правил (html)
+   MJ_NP={'亻':4,…}  (необязательно) — сколько пар у ключа в раунде (всего 16); без него — поровну
    MJ_DEMO=[[{c:'夕'},0,0,0,1,2],[{c:'叫',s:[0,1,2]},1,0,0,0,3], …] — кости на картинке правил: [кость, x, y, слой, 1 = свободна, номер цвета 0–5]
  Номера черт — по hanzi-writer-data (проверь: HZDATA['名'].strokes). Знаки нужны в HanziWriter-данных — сборщик берёт их сам из dannye.js.
  TASKS: {id:'mahjong', t, s, emo, rule?}.  Пример: урок 13 № 3, урок 14 (запас). Звук: только щелчки (без записей). */
@@ -61,7 +62,10 @@ function mahjong(){const n=NUM.mahjong,K='m'+n;S[K]=S[K]||{r:0,hints:0,mixes:0,e
    const slots=MJ_LAYOUT.map(([x,y,z])=>({x,y,z}));const prs=[];
    // в каждой паре — ключ и иероглиф с ним (или два иероглифа с одним ключом), всё по кругу
    const pools={};const nextC=r=>{if(!pools[r]||!pools[r].length)pools[r]=shuffle(MJT[r].slice(1));const [c,s]=pools[r].pop();return {c,s,r};};
-   const NP={'亻':4,'口':3,'子':3,'十':2,'夕':2,'宀':2};
+   // сколько пар у каждого ключа (всего 16): MJ_NP из данных, иначе как в уроке 13, иначе поровну + лишние пары ключам с бóльшим числом знаков
+   const NP13={'亻':4,'口':3,'子':3,'十':2,'夕':2,'宀':2};
+   const NP=(typeof MJ_NP!=='undefined'&&MJ_NP)||(rads.every(r=>NP13[r])?NP13:(()=>{const o={};const base=Math.floor(16/rads.length);rads.forEach(r=>o[r]=base);let left=16-base*rads.length;
+     rads.slice().sort((a,b)=>MJT[b].length-MJT[a].length).forEach(r=>{if(left>0){o[r]++;left--;}});return o;})());
    rads.forEach(r=>{for(let i=0;i<NP[r];i++){const a=i%2===0||MJT[r].length<4?{c:r,s:null,r}:nextC(r);prs.push([a,nextC(r)]);}});
    rads.forEach(r=>{done[r+'_t']=prs.filter(p=>p[0].r===r).length;});
    const map=solve(slots,prs);

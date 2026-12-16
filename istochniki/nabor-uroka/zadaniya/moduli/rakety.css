@@ -1,0 +1,28 @@
+/* 3. ракеты: та же космическая арена, что в «Поймай иероглиф» (по находкам Дарьи) */
+.rkrule{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.rkr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:18px;background:#fff;box-shadow:4px 4px 10px var(--o-sh1),-4px -4px 10px #fff}
+.rkr b{font-size:16px;color:var(--o-ink)}
+.rkr .zh{font-size:30px;color:var(--o-ink);letter-spacing:.06em}
+html body .lvarena.rkarena{padding:12px 0 0;gap:0;height:min(62dvh,560px);min-height:380px}
+.rkarena .lvq{position:relative;z-index:3;padding:6px 20px 8px!important}
+.rkarena .lvq>b{font-size:26px;display:flex;align-items:center;gap:8px;line-height:1.1}
+.rkarena .lvq .tsvw path{stroke:#fff}
+.rkarena .lvq em{display:block;font-style:normal;color:#CFC4F5;font-weight:800;font-size:15px}
+.rkarena .lvq em b{display:inline;font-size:17px;color:#fff;text-shadow:none}
+.rkfield{position:relative;flex:1;overflow:hidden;touch-action:none}
+.rk{position:absolute;top:0;left:0;padding:0;border:0;background:none;cursor:pointer;will-change:transform;touch-action:none;-webkit-tap-highlight-color:transparent}
+.rk .rks{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.rk .zh{position:absolute;left:0;right:0;top:35%;text-align:center;font-size:30px;color:#1B1430;line-height:1;pointer-events:none}
+.rk .rkf{animation:rkFl .18s ease-in-out infinite alternate;transform-origin:30px 100px}
+@keyframes rkFl{to{transform:scaleY(.7)}}
+.rk.no{animation:rkNo .45s}
+@keyframes rkNo{0%,100%{margin-left:0}25%{margin-left:-8px}75%{margin-left:8px}}
+.rk.boom{pointer-events:none}
+.rk.boom .rks,.rk.boom .zh{animation:rkBoom .5s forwards}
+.rk.boom::after{content:'';position:absolute;left:50%;top:40%;width:20px;height:20px;margin:-10px;border-radius:50%;background:radial-gradient(circle,#fff,#FFD27A 40%,#E4608C 70%,transparent 72%);animation:rkBurst .5s forwards}
+@keyframes rkBoom{to{opacity:0;transform:scale(1.4) rotate(12deg)}}
+@keyframes rkBurst{from{transform:scale(.2);opacity:1}to{transform:scale(7);opacity:0}}
+.rk.gone{opacity:0;transition:opacity .4s}
+.lv-paused .rk .rkf{animation-play-state:paused}
+@media (max-width:600px){.rkrule{gap:6px}.rkrule>*{padding:6px 8px!important}.rkrule .zh{font-size:22px!important}
+ [data-t="3"] .snd{width:72px!important;height:72px!important}[data-t="3"] .pk{min-height:40px!important}}

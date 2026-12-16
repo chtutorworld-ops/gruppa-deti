@@ -1,0 +1,4 @@
+/* tonslog: клавиши тонов */
+.key.tsk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px}
+.key.tsk .tsv{width:44px;height:30px}
+.key.tsk b{font-size:22px;color:inherit}

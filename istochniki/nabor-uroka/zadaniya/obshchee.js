@@ -68,3 +68,11 @@ function hwOpts(sz,extra){return Object.assign({width:sz,height:sz,padding:sz*.0
 IC.mic='<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>';
 let MJ=null;
 let tKey=null;addEventListener('keydown',e=>{if(tKey)tKey(e);},true);
+
+/* ---------- клетки пиньиня (урок 17: «ключ → иероглифы», «переведи»): проверка одного слога и иероглиф с цветным ключом ---------- */
+// want — слог с тоном ('mā'), got — {txt,tone} из pyPad → {ok, py: пиньинь верный, tone: тон верный}
+const pyCmp=(want,got)=>{const p=plain(want)===got.txt,t=toneOf(want)===got.tone;return {ok:p&&t,py:p,tone:t};};
+const pyTyped=g=>esc(toned(g.txt,g.tone>0?g.tone:0)||g.txt)+(g.tone===0?'<small> (нулевой)</small>':'');
+// иероглиф из черт Hanzi Writer, черты st — цветом col (ключ)
+const hzSvgK=(c,st,size,col='#8E5BE8')=>{const D=HZDATA[c];if(!D)return `<span class="zh" style="font-size:${size*.85}px">${c}</span>`;
+ return `<svg class="hzk" viewBox="0 0 1024 1024" width="${size}" height="${size}" aria-label="${c}"><g transform="translate(0,900) scale(1,-1)">${D.strokes.map((d,i)=>`<path d="${d}" fill="${(st||[]).includes(i)?col:'#1E2350'}"/>`).join('')}</g></svg>`;};
