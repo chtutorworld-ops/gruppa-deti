@@ -5,7 +5,7 @@
   for (const c in HZX) if (!KAT.HZ[c]) KAT.HZ[c] = HZX[c];
 
   // ключи на полке: цвет на тёмном фоне, число черт ключа (он пишется первым)
-  const KEYS = {
+  let KEYS = {
     '又':{name:'рука', mean:'рука, ладонь', c:'#F6B39C', n:2},
     '氵':{name:'вода', mean:'вода', c:'#BE98FF', n:3},
     '口':{name:'рот', mean:'рот, речь', c:'#9BEFE6', n:3},
@@ -16,7 +16,7 @@
 
   const REST = '#F4EDE2';
   // ДЗ 16 (Дарья 15.12): 几 «столик» + 又 «рука» = 殳 «оружие»; 氵 + 殳 = 没; 口 + 禾 = 和. В 有 ключ «рука» не берём (вариант).
-  const SETS = [
+  let SETS = [
     {part:'几', py:'jī', ru:'столик', note:'几 — ключ «столик». Добавь 又 «рука, ладонь»: столик + рука = 殳 shū, ключ «оружие».',
       makes:[{k:'又', ch:'殳', py:'shū', ru:'оружие (ключ)', rs:[2,3], extra:'殳 сам тоже ключ — он живёт в 没.'}]},
     {part:'殳', py:'shū', ru:'оружие', note:'殳 «оружие» = 几 + 又. Добавь ключ 氵 «вода»: вещь ушла под воду — нет.',
@@ -31,7 +31,7 @@
       makes:[{k:'女', ch:'妹', py:'mèi', ru:'младшая сестра', extra:'她是我妹妹。 — Она моя младшая сестра.'}]},
   ];
 
-  const TOTAL = SETS.reduce((a, s) => a + s.makes.length, 0);
+  let TOTAL = SETS.reduce((a, s) => a + s.makes.length, 0);
   const CX = 640, CY = 468;            // центр поверхности зелья
 
   const hzColored = (ch, size, keyC, rs, cls = '') => {
@@ -252,6 +252,9 @@
     css,
     audio: [...SETS.map(s => s.part), ...SETS.flatMap(s => s.makes.map(m => m.ch))],
     mount(stage, K) {
+      // ДЗ может дать свои наборы: window.ALCH_SETS / window.ALCH_KEYS (задаёт модуль kotel.js до запуска игры)
+      if (window.ALCH_SETS) { SETS = window.ALCH_SETS; TOTAL = SETS.reduce((a, s) => a + s.makes.length, 0); }
+      if (window.ALCH_KEYS) KEYS = Object.assign({}, KEYS, window.ALCH_KEYS);
       const R = !!K.reduce;
       const timers = new Set(); let alive = true, raf = 0;
       const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); if (alive) fn(); }, R ? Math.min(ms, 60) : ms); timers.add(t); return t; };

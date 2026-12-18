@@ -1,0 +1,87 @@
+
+/* ===== ДЗ 17: новые задания (мелодия, тетрадь 小美, дом, альбом). Вид — как карточки ДЗ 15–16 (t3card) ===== */
+.mlmel{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;margin:6px auto 14px;padding:14px 12px;border-radius:22px;background:linear-gradient(145deg,#FFFFFF,#F1EEFB);box-shadow:-6px -6px 14px #fff,8px 8px 18px #D9D4EA,inset 0 0 0 2px #E6E0F7;max-width:560px}
+.mlc{display:grid;justify-items:center;align-content:start;gap:4px;flex:1 1 0;min-width:0;max-width:72px}
+.mlc .mlsv{display:flex;align-items:center;justify-content:center;height:40px;width:100%}
+.mlc .mlsv svg{width:100%;max-width:54px;height:38px}.mlri .mlsv svg{width:54px;height:38px}
+.mlc .tsv,.mlri .tsv{stroke-width:5}
+.mlc small{display:grid;justify-items:center;font-size:13px}
+.mlc small .zh{font-size:24px;line-height:1.1}
+.mlop{display:grid;gap:10px;max-width:520px;margin:0 auto}
+.mlb{padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #E6E0F7,4px 4px 12px #E2DDF2;text-align:center}
+.mlb .zh{font-size:32px;letter-spacing:2px}
+.mlb.ok{box-shadow:0 0 0 3px #16767A;background:#DDF3F2}
+.mlb.no{box-shadow:0 0 0 3px #A3214F;background:#FBE5EC}
+.mlb:disabled:not(.ok){opacity:.45}
+.mlrule{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:4px 0 12px}
+.mlri{display:grid;justify-items:center;gap:2px;width:96px;padding:10px 4px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #E6E0F7}
+.mlri small{font-size:13px;color:#5B5675;text-align:center}
+
+.ttpage{max-width:520px;margin:0 auto;padding:16px 16px 18px;border-radius:20px;background:repeating-linear-gradient(#FFFFFF 0 37px,#E7ECF7 37px 38px);box-shadow:0 0 0 2px #E6E0F7,6px 8px 18px #D9D4EA;position:relative}
+.ttpage:before{content:"";position:absolute;top:0;bottom:0;left:34px;width:2px;background:#F3C4D3}
+.ttnote{padding-left:30px;font-size:16px;color:#2C2248;margin-bottom:10px}
+.ttrow{display:flex;justify-content:center;gap:10px}
+.ttp{width:132px;height:150px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #E6E0F7,4px 4px 12px #E2DDF2;font-family:'LXGW WenKai GB',serif;font-size:96px;line-height:1;color:#1E2350}
+.ttp.no{box-shadow:0 0 0 3px #16767A}
+.ttp.bad{box-shadow:0 0 0 3px #A3214F;background:#FBE5EC;color:#A3214F}
+.ttsmall{display:flex;justify-content:center;margin-top:8px}
+.ttg{display:inline-flex;align-items:center;font-family:'LXGW WenKai GB',serif;font-size:84px;line-height:1;color:#1E2350;padding:2px 10px;border-radius:12px;background:#fff}
+.ttg .ttl{display:inline-block;transform:scaleX(.7);transform-origin:right center;width:.5em;margin-left:-.12em}
+.ttg .ttr{display:inline-block;transform:scaleX(.62);transform-origin:left center;width:.62em}
+.ttk .zh{font-size:40px}
+.ttfix{display:flex;align-items:center;justify-content:center;gap:16px;padding-left:24px}
+.ttfix>.zh{font-size:110px;line-height:1;color:#1E2350}
+.ttfix>div{display:grid;gap:6px;justify-items:start}
+.ttwhy{margin-top:10px;padding:10px 12px 10px 34px;font-size:15px;line-height:1.5;color:#2C2248}
+.ttwhy b{font-family:'LXGW WenKai GB',serif;font-size:20px;color:#664796}
+
+.dmw{display:grid;gap:12px;max-width:560px;margin:0 auto}
+.dmh{border-radius:22px;background:#fff;box-shadow:0 0 0 2px #E6E0F7,6px 8px 18px #D9D4EA;overflow:hidden}
+.dmroof{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:10px;background:linear-gradient(135deg,#8E5BE8,#5B6BD8);color:#fff}
+.dmroof .zh{font-size:30px}.dmroof small{opacity:.85}
+.dmwin{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:104px;padding:10px;background:#F4F1FC}
+.dmin{display:grid;justify-items:center;width:84px;padding:4px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px #E6E0F7}
+.dmin img{width:72px;height:64px;object-fit:cover;border-radius:10px}.dmin .zh{font-size:20px}
+.dme{align-self:center;color:#8A86A3}
+.dmph{display:flex;align-items:center;gap:12px}
+.dmtx{display:grid;gap:2px;font-size:15px}.dmtx .zh{font-size:24px}.dmtx .py{font-weight:700}
+.dmp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dmc{display:grid;justify-items:center;gap:2px;padding:6px 4px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #E6E0F7}
+.dmc img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.dmc .zh{font-size:22px}.dmc small{font-size:11px;color:#5B5675;text-align:center;line-height:1.2}
+.dmc.on{box-shadow:0 0 0 3px #664796;background:#EFEBFA}
+.alq0{color:#5B5675}#tx.alq0{display:grid;gap:2px}#tx .zh{font-size:24px}
+@media (max-width:420px){.ttp{width:110px;height:124px;font-size:80px}.ttfix>.zh{font-size:84px}.mlb .zh{font-size:28px}.dmc small{display:none}}
+@media (min-width:900px){.alg{grid-template-columns:repeat(6,1fr)!important;max-width:600px!important}.alf{margin-bottom:6px}.alf .snd{width:56px;height:56px}
+ .dmw{max-width:640px;gap:8px}.dmp{max-width:440px;margin:0 auto}.dmph .snd{width:56px;height:56px}.dmc img{aspect-ratio:1/1}.dmwin{min-height:96px}.ttp{width:120px;height:132px;font-size:84px}}
+
+/* тетрадь 小美 v2 (правка Дарьи 18.12): предложения → нажми иероглиф → крупно → нажми неверную часть */
+.ttline{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px;padding:6px 6px 6px 30px}
+.ttc{min-width:52px;height:64px;padding:0 2px;border-radius:12px;background:transparent;display:grid;place-items:center}
+.ttc .zh{font-size:46px;line-height:1;color:#1E2350}
+.ttc .ttg{font-size:46px;padding:0;background:transparent}
+.ttc:hover,.ttc:active{background:#EFEBFA}
+.ttc.fixed{background:#DDF3F2}.ttc.fixed .zh{color:#16767A}
+.ttpn{font-family:'LXGW WenKai GB',serif;font-size:40px;color:#1E2350;align-self:flex-end;padding-bottom:6px}
+.ttzoom{display:flex;justify-content:center;padding:10px 0 14px}
+.ttg.big{font-size:180px;background:#fff;border-radius:22px;box-shadow:0 0 0 2px #E6E0F7,4px 4px 12px #E2DDF2;padding:6px 18px}
+.ttg.big [data-s]{cursor:pointer;border-radius:12px;transition:background .2s}
+.ttg.big [data-s]:hover{background:#EFEBFA}
+.ttg [data-s].red{color:#A3214F;background:#FBE5EC}
+.ttfix .ttg.big{font-size:110px;padding:4px 10px}
+.ttfix i{font-style:normal;font-size:40px;color:#664796}
+.ttright{font-size:110px;line-height:1;color:#16767A}
+.ttfx2{padding-left:30px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+@media (max-width:420px){.ttc{min-width:42px;height:54px}.ttc .zh,.ttc .ttg{font-size:38px}.ttpn{font-size:32px}.ttg.big{font-size:150px}.ttfix .ttg.big,.ttright{font-size:84px}}
+.ttsent{display:flex;flex-wrap:wrap;justify-content:center;width:100%}
+.ttg.big [data-s]{padding:0 .04em}
+
+/* v3: неверный знак из черт */
+.ttbr{flex-basis:100%;height:0}
+svg.ttg{display:block;fill:#1E2350;background:transparent;padding:0}
+svg.ttg.big{background:#fff;border-radius:22px;box-shadow:0 0 0 2px #E6E0F7,4px 4px 12px #E2DDF2;padding:10px}
+svg.ttg.big .ttpart{cursor:pointer}
+svg.ttg .ttpart.red{fill:#A3214F}
+.ttc svg.ttg{width:46px;height:46px}
+@media (max-width:420px){.ttc svg.ttg{width:38px;height:38px}svg.ttg.big{width:190px;height:190px}.ttfix svg.ttg.big{width:100px;height:100px}}
+@media (max-width:420px){.ttline{padding-left:22px}.ttc{min-width:34px;height:48px;padding:0}.ttc .zh{font-size:32px}.ttc svg.ttg{width:32px;height:32px}.ttpn{font-size:28px;padding-bottom:4px}}
