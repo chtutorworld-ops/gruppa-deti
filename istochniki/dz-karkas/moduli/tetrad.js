@@ -43,6 +43,7 @@ function tetr(){const n=7;let pg=0,score=0,tot=0;const miss=[],ans=[];
     if(!errs.includes(i)){shake(b);return fb(`<span class="zh">${c}</span> написан правильно. Ищи дальше!`,'hint');}
     zoom(i,c);});};
   const zoom=(i,c)=>{const [L,R,bad,py,ru,why]=TTE[c];let first=!tried.has(i);
+   {const sc=$('#scene'),pu=$('#pult');sc.style.minHeight=sc.offsetHeight+'px';pu.style.minHeight=pu.offsetHeight+'px';}
    $('#scene').innerHTML=`<div class="ttpage"><div class="ttnote">Нажми часть, которая написана <b>неправильно</b></div><div class="ttzoom">${ttGlyph(c,true,220)}</div></div>`;
    $('#pult').innerHTML=`<div class="fb" id="fb"></div><button class="quiet" id="bk2">‹ Назад к тетради</button>`;$('#bk2').onclick=draw;
    $$('.ttg.big .ttpart').forEach(p=>p.onclick=()=>{const s=+p.dataset.s;

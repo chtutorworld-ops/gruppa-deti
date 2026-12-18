@@ -52,7 +52,7 @@
 .dmc.on{box-shadow:0 0 0 3px #664796;background:#EFEBFA}
 .alq0{color:#5B5675}#tx.alq0{display:grid;gap:2px}#tx .zh{font-size:24px}
 @media (max-width:420px){.ttp{width:110px;height:124px;font-size:80px}.ttfix>.zh{font-size:84px}.mlb .zh{font-size:28px}.dmc small{display:none}}
-@media (min-width:900px){.alg{grid-template-columns:repeat(6,1fr)!important;max-width:600px!important}.alf{margin-bottom:6px}.alf .snd{width:56px;height:56px}
+@media (min-width:900px){.alg{grid-template-columns:repeat(6,1fr)!important;max-width:600px!important}.alf{margin-bottom:6px}
  .dmw{max-width:640px;gap:8px}.dmp{max-width:440px;margin:0 auto}.dmph .snd{width:56px;height:56px}.dmc img{aspect-ratio:1/1}.dmwin{min-height:96px}.ttp{width:120px;height:132px;font-size:84px}}
 
 /* тетрадь 小美 v2 (правка Дарьи 18.12): предложения → нажми иероглиф → крупно → нажми неверную часть */
@@ -85,3 +85,9 @@ svg.ttg .ttpart.red{fill:#A3214F}
 .ttc svg.ttg{width:46px;height:46px}
 @media (max-width:420px){.ttc svg.ttg{width:38px;height:38px}svg.ttg.big{width:190px;height:190px}.ttfix svg.ttg.big{width:100px;height:100px}}
 @media (max-width:420px){.ttline{padding-left:22px}.ttc{min-width:34px;height:48px;padding:0}.ttc .zh{font-size:32px}.ttc svg.ttg{width:32px;height:32px}.ttpn{font-size:28px;padding-bottom:4px}}
+/* тетрадь: знак препинания не уезжает на отдельную строку */
+.ttsent{flex-wrap:nowrap}
+@media (max-width:420px){.ttc{min-width:32px}.ttc .zh{font-size:30px}.ttc svg.ttg{width:30px;height:30px}.ttpn{font-size:26px}}
+@media (max-width:380px){.ttc{min-width:30px}.ttc .zh{font-size:28px}.ttc svg.ttg{width:28px;height:28px}.ttpn{font-size:24px}}
+/* низкий экран телефона: дом и альбом целиком видны */
+@media (max-height:700px) and (max-width:600px){body .dmph .snd:not(.sm),body .alf .snd:not(.sm){width:72px!important;height:72px!important}.dmph .snd svg,.alf .snd svg{width:30px;height:30px}.dmwin{min-height:72px;padding:6px}.dmroof{padding:6px}.alf{margin-bottom:4px}}

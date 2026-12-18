@@ -27,6 +27,11 @@ KATALOG = {
  'perevod-palcem':   (['perevod-palcem.js'], 'trans()', 'Переведи и напиши пальцем', '✍️', 'TR фразы, TRC пиньинь+смысл каждого знака'),
  'memori':           (['memori.js'], 'memo()', 'Мемори', '🃏', 'MEM пары'),
  'madzhong':         (['madzhong.js'], 'mahjong()', 'Маджонг ключей', '🀄', 'MJK ключи, MJT кости, MJI; на телефоне меньше костей'),
+ 'melodiya':         (['melodiya.js'], 'mel()', 'Мелодия фразы', '🎼', 'MLF фразы [пиньинь, перевод], MLR раунды [верная, ловушка, ловушка]; звук фраз — audio-list.txt'),
+ 'tony-dialog':      (['tony-dialog.js'], 'tones()', 'Расставь тоны в диалоге', '🎯', 'TD диалог [кто, перевод, [[слоги, тоны, перевод]]], TPART части'),
+ 'tetrad':           (['tetrad.js'], 'tetr()', 'Тетрадь 小美 с ошибками', '📓', 'TTE/TTX/TTP; в "cherty" — и знаки, и неверные части'),
+ 'dom':              (['dom.js'], 'dom()', 'Заселяем дом', '🏠', 'DMR фразы 有/没有, DMW фото img/f-*.webp'),
+ 'albom':            (['albom.js'], 'alb()', 'Альбом 小美: найди фото', '📸', 'ALR реплики голосом 小美 (audio-girl.txt), ALW фото img/f-*.webp'),
 }
 if len(sys.argv) < 4 or not sys.argv[1].isdigit():
     print(__doc__ if __doc__ else ''); print('Модули:'); [print(f'  {k:16} {v[2]} — {v[4]}') for k, v in KATALOG.items()]
@@ -47,7 +52,7 @@ for arg in sys.argv[3:]:
     for f in fl:
         if f not in files: files.append(f); shutil.copyfile(os.path.join(KAR, 'moduli', f), os.path.join(D, f))
     notes.append(f'{mid}: {note}')
-    if mid == 'sprosi-golosom' and os.path.isdir(os.path.join(ISTO, 'dz-15', 'img')):
+    if mid in ('sprosi-golosom', 'dom', 'albom') and os.path.isdir(os.path.join(ISTO, 'dz-15', 'img')):
         shutil.copytree(os.path.join(ISTO, 'dz-15', 'img'), os.path.join(D, 'img'), dirs_exist_ok=True)
 cfg = {
  'n': N, 'hw': f'dz{N}', 'zh': NAZV.strip()[:1], 'nazv': NAZV,
