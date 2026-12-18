@@ -42,6 +42,11 @@
 
 **Номер ДЗ = номер урока** (с 2026-10-30): папка dz-1 = ДЗ 2, dz-2 = ДЗ 3, dz-3 = ДЗ 4, dz-5 = ДЗ 5 (dz-4 — переадресация на dz-5). Папки dz-1…dz-3 и hw-id в хранилище (dz1…dz4) не переименованы, чтобы старые ссылки и результаты детей остались.
 
+## Новое ДЗ — только каркасом (с 18.12.2026)
+`istochniki/dz-karkas/` — `python3 dz-karkas/novoe.py N "название" модули…` → заполнить `dz-N/dz.json` и данные модулей →
+`python3 dz-karkas/build.py dz-N [--vylozhit]` → `tests/dz-karkas.js` + глубокий тест. Подробно — `dz-karkas/README.md`,
+правила — скил kak-delaem-dz. Прошлые ДЗ для сборки не читать.
+
 ## Сборка
 Иероглифы — шрифт LXGW WenKai GB, вшитый подмножеством (навык chinese-course-font; шрифт кладётся в
 /root/.fonts/LXGWWenKaiGB-Regular.ttf, нужен `pip install fonttools`).
