@@ -3,7 +3,7 @@
    так звучит. После верного ответа фраза звучит (диктор, целиком) и подписывается пиньинем в цветах тонов.
    Тоны — как в словаре (3 + 3 пишем оба 3-х), нулевой тон — точка.
    Данные: MLF={фраза:[пиньинь, перевод]} (тоны берутся из пиньиня); MLR=[[верная фраза, ловушка, ловушка], …] —
-   ловушки той же длины, мелодия отличается в 1–2 слогах. Звуки фраз — tools/audio-list.txt (без знаков препинания). */
+   ловушки той же длины, мелодия отличается в 1–2 слогах. Мелодия — как говорим (3 + 3 → 2 + 3), подпись — как в словаре. Звуки фраз — tools/audio-list.txt (без знаков препинания). */
 const MLF={
  '他有妹妹。':['tā yǒu mèi mei','У него есть младшая сестра.'],'我有哥哥。':['wǒ yǒu gē ge','У меня есть старший брат.'],'你有姐姐。':['nǐ yǒu jiě jie','У тебя есть старшая сестра.'],
  '你有哥哥吗？':['nǐ yǒu gē ge ma','У тебя есть старший брат?'],'你有姐姐吗？':['nǐ yǒu jiě jie ma','У тебя есть старшая сестра?'],'她有妹妹吗？':['tā yǒu mèi mei ma','У неё есть младшая сестра?'],
@@ -11,16 +11,18 @@ const MLF={
  '我有姐姐和妹妹。':['wǒ yǒu jiě jie hé mèi mei','У меня есть старшая сестра и младшая сестра.'],'我有哥哥和弟弟。':['wǒ yǒu gē ge hé dì di','У меня есть старший брат и младший брат.'],'他有哥哥和妹妹。':['tā yǒu gē ge hé mèi mei','У него есть старший брат и младшая сестра.']};
 const MLR=[['他有妹妹。','我有哥哥。','你有姐姐。'],['你有哥哥吗？','你有姐姐吗？','她有妹妹吗？'],['我没有哥哥。','我没有姐姐。','他没有弟弟。'],
  ['我没有姐姐。','我没有哥哥。','你有哥哥吗？'],['我有姐姐和妹妹。','我有哥哥和弟弟。','他有哥哥和妹妹。'],['他没有弟弟。','我没有哥哥。','她有妹妹吗？']];
-const mlTones=f=>MLF[f][0].split(' ').map(toneOf);
+// мелодия — как ГОВОРИМ (Дарья 18.12): 3 + 3 звучит 2 + 3; цепочка 3 + 3 + 3 → 2 + 2 + 3. Пиньинь подписываем как в словаре.
+const mlDict=f=>MLF[f][0].split(' ').map(toneOf);
+const mlTones=f=>{const T=mlDict(f);return T.map((t,i)=>t===3&&T[i+1]===3?2:t);};
 const mlHz=f=>[...f].filter(c=>/[㐀-鿿]/.test(c));
 const ML_NAME={1:'ровно',2:'вверх',3:'ямкой',4:'вниз',0:'точка — нулевой'};
 // мелодия: по клетке на слог, в клетке линия тона (нулевой — точка); подпись слога появляется после ответа
-const mlMel=(f,show)=>{const T=mlTones(f),H=mlHz(f),P=MLF[f][0].split(' ');
- return `<div class="mlmel">${T.map((t,i)=>`<div class="mlc t${t}"><span class="mlsv">${TSVG(t)}</span><small>${show?`<b class="zh">${H[i]}</b>${pyHTML(P[i])}`:'&nbsp;'}</small></div>`).join('')}</div>`;};
+const mlMel=(f,show)=>{const T=mlTones(f),D=mlDict(f),H=mlHz(f),P=MLF[f][0].split(' ');
+ return `<div class="mlmel">${T.map((t,i)=>`<div class="mlc t${t}"><span class="mlsv">${TSVG(t)}</span><small>${show?`<b class="zh">${H[i]}</b>${pyHTML(P[i])}${D[i]!==t?'<em class="mlsd">звучит 2 тоном</em>':''}`:'&nbsp;'}</small></div>`).join('')}</div>`;};
 function mel(){const n=3;let k=0,score=0;const miss=[],ans=[];const R=shuffle(MLR);
  const rule=()=>{shell(n,{step:'правило',sub:'Каждая линия — <b>тон одного слога</b>. Посмотри на мелодию и найди фразу, которая <b>так звучит</b>.',
-   scene:`<div class="mlrule">${[1,2,3,4,0].map(t=>`<div class="mlri t${t}"><span class="mlsv">${TSVG(t)}</span><b>${t?t+' тон':'нулевой'}</b><small>${ML_NAME[t]}</small></div>`).join('')}</div>
-    <div class="tk">Тоны — как в словаре: <b>3 + 3 пишем оба 3-х</b> (nǐ yǒu), хотя говорим 2 + 3. Второй слог в 哥哥, 姐姐 и 吗 — нулевой тон.</div>`,
+   scene:`<div class="mlhi"><b>Мелодия — как мы ГОВОРИМ!</b><span>3 + 3 звучит как <b>2 + 3</b>: <span class="zh">你有</span> пишем nǐ yǒu, а говорим <b>ní yǒu</b>.</span><div class="mlmel mlex"><div class="mlc t2"><span class="mlsv">${TSVG(2)}</span><small><b class="zh">你</b>ní</small></div><div class="mlc t3"><span class="mlsv">${TSVG(3)}</span><small><b class="zh">有</b>yǒu</small></div></div></div><div class="mlrule">${[1,2,3,4,0].map(t=>`<div class="mlri t${t}"><span class="mlsv">${TSVG(t)}</span><b>${t?t+' тон':'нулевой'}</b><small>${ML_NAME[t]}</small></div>`).join('')}</div>
+    <div class="tk">Второй слог в 哥哥, 姐姐 и 吗 — нулевой тон, точка.</div>`,
    pult:`<div class="fb" id="fb"></div><button class="main" id="mn">Начать</button>`});$('#mn').onclick=one;};
  const one=()=>{if(k>=R.length)return finish(n,{score,of:R.length,miss,ans},sumMiss(score,R.length,miss.map(m=>`<span class="zh">${esc(m)}</span>`)));
   const [right,...tr]=R[k],opts=shuffle([right,...tr]);let first=true,solved=false;

@@ -34,6 +34,7 @@ for i, z in enumerate(Z, 1):
     assert z.get('run'), f'у задания {i} нет run (например "lad()")'
     tasks.append(f" {{t:{jsq(z['t'])},s:{jsq(z.get('s',''))},e:{jsq(z.get('e',''))}{',opt:true' if z.get('opt') else ''},run:()=>{z['run']}}},")
 tasks.append('];')
+if CFG.get('po_zhelaniyu'): tasks.append(f"const OPT_LEAD={jsq(CFG['po_zhelaniyu'])};")  # текст под «По желанию» в списке
 # обязательные раньше «по желанию»: иначе номера у ребёнка и в кабинете поедут
 seen_opt = False
 for i, z in enumerate(Z, 1):

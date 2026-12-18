@@ -54,7 +54,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
   const typePy=async(txt,tone)=>{await typeLetters(txt);if(Array.isArray(tone)){const rows=await p.$$('.ptk');for(let q=0;q<tone.length;q++)await tap(await rows[q].$(`.pt[data-t="${tone[q]}"]`));}else await tapS(`.ptk .pt[data-t="${tone}"]`);};
   try{
    await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(500);await shot('0-list');await fits('список');
-   const tiles=await p.$$eval('.tile',e=>e.length);if(tiles<11)log.bad.push('в списке '+tiles+' плиток, ждали 11 + 1');
+   const tiles=await p.$$eval('.tile',e=>e.length);if(tiles!==16)log.bad.push('в списке '+tiles+' плиток, ждали 11 + 5');
    // ---- 1. Диктант: слог и тон
    await tapS('.tile[data-n="1"]');await sleep(400);await shot('1-start');await fits('1 начало');
    if(await p.$('#mn:not([disabled])')&&!await p.$('#pp .pk')){await tapS('#mn');await sleep(400);}
@@ -86,7 +86,7 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
     if(q>=40)log.bad.push('2: не закончилось');}
    await done(2);await next();
    // ---- 3. Мелодия фразы
-   await p.waitForSelector('#mn');await shot('3-rule');await fits('3 правило');await tapS('#mn');
+   await p.waitForSelector('#mn');await shot('3-rule');await fits('3 правило');if(!await p.$('.mlhi'))log.bad.push('3: в правиле нет выделенного «как говорим»');await tapS('#mn');
    for(let r=0;r<6;r++){await p.waitForSelector('#mo .mlb');await sleep(200);if(r===0){await shot('3-q');await fits('3 вопрос');}
     const y0=await ys();
     const idx=await p.evaluate(()=>{const want=[...document.querySelectorAll('.mlmel .mlc')].map(c=>+c.className.match(/t(\d)/)[1]).join();
@@ -190,18 +190,50 @@ async function main(){const b=await chromium.launch({args:['--autoplay-policy=no
      await tapS(`.alp[data-v="${it[3]}"]`);await sleep(250);if(!await p.$('#fb.ok'))log.bad.push('11: верное фото не принято');if(r===0)await shot('11-ok');
      if(await ys()<y0-5)log.jump.push('11: прыжок');await fits('11 ответ');log.girl='';await tapS('#mn');}}
    await done(11);await next();await shot('12-after11');if(!/Все 11 заданий сделаны/.test(await p.textContent('body')))log.bad.push('итоги: не все 11 отмечены');
-   // ---- 12. Мемори (по желанию)
-   {const t=await p.textContent('body');if(!await p.$('.mem')){{await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(400);await tapS('.tile[data-n="12"]');}}}
-   await p.waitForSelector('#mg .mc');await sleep(300);await shot('12-start');await fits('12 мемори');
+   // ---- 12–14. Повторение: три лесенки (по желанию)
+   const openOpt=async n=>{await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(400);if(n===12){await shot('12-list');const t=await p.textContent('body');if(!/Повторение изученного/.test(t))log.bad.push('список: нет подписи «Повторение изученного… по желанию»');}await tapS(`.tile[data-n="${n}"]`);await sleep(400);};
+   for(const [n,k] of [[12,'old'],[13,'rec'],[14,'new']]){
+    await openOpt(n);await p.waitForSelector('.lad3');await shot(n+'-start');await fits(n+' лесенка');
+    {const t=await p.$eval('#sub',e=>e.textContent);if(!/Повторение/.test(t))log.bad.push(n+': подзаголовок без «Повторение»: '+t);}
+    await tapS('#mn');
+    const LWx=await p.evaluate(k=>window.LWB[k].w,k);const W=Object.fromEntries(LWx.map(w=>[w.c,w]));let q2=0,miss2=0;const seen=new Set();
+    while(q2<120){await sleep(220);if(await p.$('.fin-box'))break;
+     const c=await p.evaluate(()=>window.__lw);const w=W[c];if(!w)throw new Error(n+': слово не из своего блока '+c);const ph=+(await p.$eval('.lq small',e=>e.textContent.match(/Ступенька (\d)/)[1]));q2++;
+     const bad=!seen.has('x'+ph)&&miss2<2&&n===12;if(!seen.has('s'+ph)){seen.add('s'+ph);if(n===12)await shot(n+'-ph'+ph);await fits(n+' ступенька '+ph);}
+     if([1,4,5,7].includes(ph)){const keys=await p.$$('.keys .key');const texts=[];let pick=null,wrong=null;for(const kk of keys){const t=(await kk.textContent()).trim();texts.push(t);const right=[1,5].includes(ph)?t===w.ru:t===c;if(right)pick=kk;else wrong=wrong||kk;}
+      if(new Set(texts).size!==texts.length)log.bad.push(n+': одинаковые варианты '+texts.join('/'));
+      if([4,7].includes(ph)&&texts.some(t=>t!==c&&W[t]&&W[t].py===w.py))log.bad.push(n+': два варианта с одним пиньинем '+texts.join('/'));
+      if([1,5].includes(ph)){const all=await p.evaluate(()=>Object.values(window.LWB).flatMap(b=>b.w));if(texts.some(t=>t!==w.ru&&all.some(x=>x.ru===t&&x.py===w.py)))log.bad.push(n+': перевод-ловушка с тем же звуком '+texts.join('/'));}
+      await tap(bad?wrong:pick);}
+     else if(ph===2||ph===6){await p.fill('#an',bad?'кошка':w.acc[0].replace('старш','старший').replace('младш','младший').replace('сестр','сестра'));await tapS('#mn');}
+     else if(ph===3){await typePy(bad?'xx':w.syl.join(''),w.tn);await tapS('#mn');}
+     else if(ph===8){for(let i=0;i<c.length;i++){await p.waitForSelector('#hw');await sleep(300);await draw(c[i]);await sleep(900);}}
+     if(bad){seen.add('x'+ph);miss2++;}
+     await en('#mn',25000);const okNow=await p.$('#fb.ok');if(bad&&okNow)log.bad.push(n+': ошибка засчитана ('+ph+')');if(!bad&&!okNow)log.bad.push(n+': верный не засчитан ('+ph+', '+c+'): '+await p.$eval('#fb',e=>e.textContent));
+     await tapS('#mn');}
+    if(q2>=120)throw new Error(n+': лесенка не закончилась');
+    await done(n);}
+   // ---- 15. Мемори
+   await openOpt(15);await p.waitForSelector('#mg .mc');await sleep(300);await shot('15-start');await fits('15 мемори');
    {const cards=await p.$$eval('#mg .mc',e=>e.map(b=>b.querySelector('.mcf').textContent));const M=await p.evaluate(()=>MEM);const pairOf={};M.forEach(([a,ru],i)=>{pairOf[a]=i;pairOf[ru]=i;});
     const by={};cards.forEach((t,j)=>{(by[pairOf[t]]=by[pairOf[t]]||[]).push(j);});
-    await tapS('.mc[data-j="'+by[0][0]+'"]');await tapS('.mc[data-j="'+by[1][0]+'"]');await sleep(300);if(!await p.$('#fb.hint'))log.bad.push('12: не пара без подсказки');await sleep(1100);
+    await tapS('.mc[data-j="'+by[0][0]+'"]');await tapS('.mc[data-j="'+by[1][0]+'"]');await sleep(300);if(!await p.$('#fb.hint'))log.bad.push('15: не пара без подсказки');await sleep(1100);
     for(const k of Object.keys(by)){await tapS('.mc[data-j="'+by[k][0]+'"]');await tapS('.mc[data-j="'+by[k][1]+'"]');await sleep(350);}}
-   await done(12);await shot('12-fin');
-   {const b=await p.$('.fin-box button:has-text("итоги"), #nx');if(b){await tap(b);await sleep(500);}await shot('end-itogi');}
+   await done(15);
+   // ---- 16. Маджонг ключей
+   await openOpt(16);await p.waitForSelector('.mjdemo');await fits('16 правила');await shot('16-rule');await tapS('#mn');
+   {const fr=async()=>(await p.evaluate(()=>__mj())).filter(x=>x.free);const tile=async i=>(await p.$$('#mjb .mt'))[i];
+    for(let r=0;r<2;r++){await p.waitForSelector('#mjb .mt');await sleep(400);await fits('16 раунд '+(r+1));await shot('16-board-'+r);
+     if(r===0){const f=await fr();const a=f[0],bb=f.find(x=>x.r!==a.r);if(bb){await tap(await tile(a.id));await tap(await tile(bb.id));await sleep(200);const t=await p.$eval('#mjm',e=>e.textContent);if(!/Ключи разные/.test(t))log.bad.push('16: неверная пара без объяснения');await tap(await tile(bb.id));await sleep(100);}}
+     for(let g=0;g<70;g++){if(!await p.$('#mjb .mt:not(.gone)'))break;const f=await fr();let pr=null;
+      for(let i=0;i<f.length&&!pr;i++)for(let j=i+1;j<f.length;j++)if(f[i].r===f[j].r){pr=[f[i],f[j]];break;}
+      if(!pr){await tapS('#bm');await sleep(300);continue;}await tap(await tile(pr[0].id));await tap(await tile(pr[1].id));await sleep(350);}
+     if(r===0){await p.waitForSelector('.fin-box',{timeout:5000});await tapS('#mn');}}}
+   await done(16);await shot('16-fin');
+   await p.goto(BASE+'?name='+encodeURIComponent('Проверка '+v));await sleep(400);await shot('end-list');
 
   }catch(e){log.bad.push('СТОП: '+e.message.split('\n')[0]);await shot('stop');}
-  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=12;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
+  const parts=new Set(log.saves.map(s=>s.part));for(let i=1;i<=16;i++)if(!parts.has('t'+i))log.bad.push('не отправлен результат t'+i);
   if(log.saves.some(s=>s.hw&&s.hw!=='dz17'))log.bad.push('сохраняется не в dz17');
   const au=await p.evaluate(()=>window.__au||[]).catch(()=>[]);const bada=au.filter(a=>a.err);if(bada.length)log.bad.push('ошибки <audio>: '+bada.length);
   console.log(`\n== ${v} ${w}×${h}: звуков ${log.ok.size} (${[...log.ok].join(' ')}), сохранений ${log.saves.length}`);

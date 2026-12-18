@@ -31,3 +31,7 @@ a.kcl{display:block;margin:-2px 0 6px;padding:10px 14px;border-radius:14px;backg
 [data-t="4"] .w2{font-size:32px}
 [data-t="4"] .wbox{width:min(300px,74vw,36vh)}
 .zh .lat{font-family:Onest,var(--sans),sans-serif;font-size:.8em;font-weight:600}
+/* лесенка на много слов (ДЗ 17 «Повторение»): две колонки, чтобы кнопка оставалась на экране телефона */
+.lad3.many{grid-template-columns:1fr 1fr;gap:6px 12px;padding:8px 10px}
+.lad3.many .ldr{grid-template-columns:44px 1fr 30px;gap:6px}
+.lad3.many .ldr .zh{font-size:22px}.lad3.many .ldr em{font-size:12px}

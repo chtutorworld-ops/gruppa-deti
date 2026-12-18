@@ -91,3 +91,11 @@ svg.ttg .ttpart.red{fill:#A3214F}
 @media (max-width:380px){.ttc{min-width:30px}.ttc .zh{font-size:28px}.ttc svg.ttg{width:28px;height:28px}.ttpn{font-size:24px}}
 /* низкий экран телефона: дом и альбом целиком видны */
 @media (max-height:700px) and (max-width:600px){body .dmph .snd:not(.sm),body .alf .snd:not(.sm){width:72px!important;height:72px!important}.dmph .snd svg,.alf .snd svg{width:30px;height:30px}.dmwin{min-height:72px;padding:6px}.dmroof{padding:6px}.alf{margin-bottom:4px}}
+/* мелодия: правило «как говорим» ярко (Дарья 18.12) */
+.mlhi{display:grid;gap:8px;justify-items:center;text-align:center;margin:10px 0;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#6A6DDE,#664796);color:#fff;font-size:17px;line-height:1.35;box-shadow:0 10px 24px -12px #664796}
+.mlhi>b{font-size:20px}.mlhi .zh{font-size:22px}
+.mlhi .mlex{margin:2px 0 0}.mlhi .mlc{background:#fff;color:#1E2350}
+.mlsd{display:block;font-style:normal;font-size:11px;color:#A3214F;font-weight:700}
+.mlrule{flex-wrap:nowrap;gap:6px}.mlri{flex:1 1 0;min-width:0;max-width:96px;padding:8px 2px}
+@media (max-width:600px){.mlri .mlsv svg{width:40px;height:30px}.mlri b{font-size:14px}.mlri small{font-size:11px}.mlhi{font-size:15px;padding:12px}.mlhi>b{font-size:18px}}
+.mlrule{width:100%;max-width:520px;margin-left:auto;margin-right:auto;box-sizing:border-box}

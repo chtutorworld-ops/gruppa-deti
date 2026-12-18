@@ -1,26 +1,31 @@
 /* ================= 1. Разминка: лесенка 8 фаз на братьев и сестёр (как «Тренировка: 8 фаз» в «Тренировке лексики и иероглифики») =================
    Верно — слово поднимается на ступеньку. Ошибка — остаётся и спросим ещё раз в следующем круге (не откатываем).
    Ступеньки 7–8 открываются, когда все слова прошли 1–6. Звук — диктор (синтез) целым словом, записи Дарьи тут не звучат. */
-const LW=[
+let LW=[
  {c:'哥哥',py:'gēge',syl:['ge','ge'],tn:[1,0],ru:'старший брат',q:'старший брат',acc:['старш брат','брат старш']},
  {c:'姐姐',py:'jiějie',syl:['jie','jie'],tn:[3,0],ru:'старшая сестра',q:'старшая сестра',acc:['старш сестр','сестр старш']},
  {c:'弟弟',py:'dìdi',syl:['di','di'],tn:[4,0],ru:'младший брат',q:'младший брат',acc:['младш брат','брат младш']},
  {c:'妹妹',py:'mèimei',syl:['mei','mei'],tn:[4,0],ru:'младшая сестра',q:'младшая сестра',acc:['младш сестр','сестр младш']}];
-const LLOOK={'哥哥':['姐姐','弟弟','爸爸'],'姐姐':['妹妹','哥哥','妈妈'],'弟弟':['哥哥','妹妹','爸爸'],'妹妹':['姐姐','弟弟','妈妈']};
+let LLOOK={'哥哥':['姐姐','弟弟','爸爸'],'姐姐':['妹妹','哥哥','妈妈'],'弟弟':['哥哥','妹妹','爸爸'],'妹妹':['姐姐','弟弟','妈妈']};
 const LPH=[null,'Пиньинь → выбери перевод','Пиньинь → напиши перевод','Перевод → напиши пиньинь и тоны','Пиньинь → выбери иероглифы',
  'Слушай → выбери перевод','Слушай → напиши перевод','Перевод → выбери иероглифы','Перевод → напиши иероглифы по памяти'];
 const normW=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я\s-]/g,' ').split(/[\s-]+/).filter(Boolean);
 const accW=(w,v)=>{const ws=normW(v);return w.acc.some(a=>a.split(' ').every(p=>ws.some(x=>p.length<=2?x===p:x.startsWith(p))));};
-const lS=()=>{S.l16=S.l16||{ph:{},log:[],n:0,ok:0};LW.forEach(w=>{if(!S.l16.ph[w.c])S.l16.ph[w.c]=1;});return S.l16;};
+// несколько лесенок в одном ДЗ (ДЗ 17 «Повторение»): LWB={ключ:{w:[слова как LW], look:{как LLOOK}, sub:'подзаголовок'}}, вызов lad(номер,'ключ')
+const LWB=window.LWB||null;let LN=1,LK='',LSUB='';
+const lSet=(nn,k)=>{LN=nn;LK=k||'';if(k&&LWB&&LWB[k]){LW=LWB[k].w;LLOOK=LWB[k].look||{};LSUB=LWB[k].sub||'';}};
+const lAll=()=>LWB?Object.values(LWB).flatMap(b=>b.w):LW;
+const lKey=()=>'l16'+LK;
+const lS=()=>{const K=lKey();S[K]=S[K]||{ph:{},log:[],n:0,ok:0};LW.forEach(w=>{if(!S[K].ph[w.c])S[K].ph[w.c]=1;});return S[K];};
 const lOpen7=()=>LW.every(w=>lS().ph[w.c]>=7);
 const lDone=()=>LW.every(w=>lS().ph[w.c]>=9);
 const lPct=()=>Math.round(LW.reduce((a,w)=>a+Math.min(lS().ph[w.c],9)-1,0)*100/(LW.length*8));
 function ladHTML(cur){const L=lS();
- return `<div class="lad3" aria-label="Лесенка">${LW.map(w=>{const p=Math.min(L.ph[w.c],9);
+ return `<div class="lad3${LW.length>5?' many':''}" aria-label="Лесенка">${LW.map(w=>{const p=Math.min(L.ph[w.c],9);
   return `<div class="ldr${w.c===cur?' cur':''}"><span class="zh">${w.c}</span><div class="ldst">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<p?'ok':i===p?'now':''}${i===7?' gap':''}"></i>`).join('')}</div><em>${p>8?'✓':p+'/8'}</em></div>`;}).join('')}</div>`;}
-function lad(){const n=1;const L=lS();
+function lad(nn,k){const n=1;if(nn!=null)lSet(nn,k);else if(!LK)LN=n;const L=lS();
  if(lDone())return lEnd();
- shell(n,{step:lPct()+'%',sub:'Разминка: <b>哥哥 姐姐 弟弟 妹妹</b>: восемь ступенек. Верно — слово поднимается на ступеньку. Ошибся — спросим ещё раз, пока не запомнишь.',
+ shell(LN,{step:lPct()+'%',sub:(LSUB||'Разминка: <b>'+LW.map(w=>w.c).join(' ')+'</b>')+': восемь ступенек. Верно — слово поднимается на ступеньку. Ошибся — спросим ещё раз, пока не запомнишь.',
   scene:`${ladHTML()}<div class="ldleg">${[1,2,3,4,5,6,7,8].map(i=>`<span><b>${i}</b> ${LPH[i]}</span>`).join('')}</div>`,
   pult:`<div class="fb" id="fb"></div><button class="main" id="mn">${L.n?'Продолжить':'Начать'}</button>`});
  $('#mn').onclick=()=>lRound();}
@@ -28,9 +33,9 @@ function lRound(){const L=lS();
  const Q=shuffle(LW.filter(w=>{const p=L.ph[w.c];return p<=6||(p<=8&&lOpen7());}));
  if(!Q.length)return lDone()?lEnd():lad();
  let k=0;const next=()=>{if(lDone())return lEnd();if(k>=Q.length)return lRound();const w=Q[k++];lAsk(w,L.ph[w.c],ok=>{L.n++;if(ok){L.ok++;if(L.ph[w.c]<9)L.ph[w.c]++;}
-   L.log.push([w.c,L.ph[w.c]-(ok?1:0),ok?1:0]);keep();send('t1p',{pct:lPct(),ph:L.ph,n:L.n,ok:L.ok});next();});};
+   L.log.push([w.c,L.ph[w.c]-(ok?1:0),ok?1:0]);keep();send('t'+LN+'p',{pct:lPct(),ph:L.ph,n:L.n,ok:L.ok});next();});};
  next();}
-function lAsk(w,p,done){const n=1;let answered=false;window.__lw=w.c;
+function lAsk(w,p,done){const n=LN;let answered=false;window.__lw=w.c;
  const head=(main,sub)=>`${p===3||p===8?'':ladHTML(w.c)}<div class="lq" data-w="${p}"><small>Ступенька ${p} · ${esc(LPH[p])}</small>${main}<span>${sub}</span></div>`;
  const big=(t,cls)=>`<b class="${cls}">${t}</b>`;
  const pyW=`<span class="py">${esc(w.py)}</span>`;
@@ -46,8 +51,8 @@ function lAsk(w,p,done){const n=1;let answered=false;window.__lw=w.c;
   const inp=$('#an');const go=()=>{if(answered)return;const v=inp.value.trim();if(!v){toast('Напиши перевод');return;}inp.disabled=true;
    verdict(accW(w,v),accW(w,v)?'':` · ты написал(а): «${esc(v)}»`);};
   $('#mn').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();answered?$('#mn').click():go();}};};
- const ruOpts=()=>[w.ru,...shuffle(LW.filter(x=>x!==w).map(x=>x.ru)).slice(0,3)];
- const zhOpts=()=>[w.c,...shuffle(LLOOK[w.c]).slice(0,3)];
+ const ruOpts=()=>[w.ru,...[...new Set(shuffle(LW.filter(x=>x!==w&&x.py!==w.py).map(x=>x.ru)).concat(shuffle(lAll().filter(x=>x.c!==w.c&&x.py!==w.py).map(x=>x.ru))))].filter(r=>r!==w.ru).slice(0,3)];
+ const zhOpts=()=>[w.c,...shuffle(LLOOK[w.c]||lAll().filter(x=>x.c!==w.c&&x.c.length===w.c.length).map(x=>x.c)).slice(0,3)];
  const snd=`<button class="snd sm" id="ps" aria-label="Послушать">${IC.snd}</button>`;
  if(p===1)choose(ruOpts(),w.ru,false,head(big(pyW,'lpy'),'Что это значит?'));
  else if(p===2)typeRu(head(big(pyW,'lpy'),'Напиши, что это значит, по-русски'));
@@ -75,8 +80,8 @@ function lAsk(w,p,done){const n=1;let answered=false;window.__lw=w.c;
    $('#dk').onclick=()=>{if(fin)return;fin=true;shown=true;$('#dk').remove();try{hw.cancelQuiz()}catch(e){}hw.hideCharacter();fb('Смотри, как он пишется','hint');
     hw.animateCharacter({onComplete:()=>{if(box.isConnected)later(nextC,500);}});};};
   cell();}}
-function lEnd(){const n=1,L=lS();const miss=[...new Set(L.log.filter(x=>!x[2]).map(x=>x[0]))];
+function lEnd(){const n=LN,L=lS();const miss=[...new Set(L.log.filter(x=>!x[2]).map(x=>x[0]))];
  const first=L.n?Math.round(L.ok*100/L.n):100;
  finish(n,{score:L.ok,of:L.n,pct:100,miss,log:L.log,ph:L.ph},`<p>Все слова на вершине лесенки! Ответов: ${L.n}, верно: ${L.ok} (${first}%).</p>${miss.length?`<p>Ошибался(ась) на этих словах — можно повторить для закрепления:</p><div class="chips">${miss.map(m=>`<span class="x zh">${m}</span>`).join('')}</div>`:''}<button class="quiet" id="lagain">Пройти лесенку ещё раз</button>`);
- const a=$('#lagain');if(a)a.onclick=()=>{S.l16=null;keep();lad();};}
+ const a=$('#lagain');if(a)a.onclick=()=>{S[lKey()]=null;keep();lad();};}
 
