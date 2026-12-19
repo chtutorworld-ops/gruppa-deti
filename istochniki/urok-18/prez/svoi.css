@@ -114,3 +114,8 @@
 
 .c18to .nk.c18tk{display:flex!important;flex-direction:column;align-items:flex-start;gap:6px}
 .c18ml.t{font-size:17px}
+.c18mi{position:relative;width:100%;aspect-ratio:1}
+.c18mi img{width:100%;height:100%;object-fit:contain;border-radius:20px}
+.c18lb{position:absolute;padding:5px 14px;border-radius:999px;font:800 20px Nunito,var(--sans);background:#fff;box-shadow:0 2px 10px rgba(60,40,110,.18);white-space:nowrap}
+.c18lb.nb{left:56%;top:22%;color:#664796}
+.c18lb.sj{left:57%;top:49%;transform:translateX(-50%);color:#fff;background:#664796}

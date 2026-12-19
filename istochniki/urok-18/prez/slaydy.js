@@ -30,18 +30,8 @@ add(1,'По очереди: сочетания тонов',`${hd('','','Соче
    <div class="nk c18tk"><div class="k2">В каждом ряду по порядку</div>${TCOMB.map(t=>`<span>${t}</span>`).join('')}</div></div>`,'c12full');
 
 // рот сбоку: q — середина языка прижата к нёбу, x — поднята к нёбу, остаётся щель
-const MOUTH=x=>{const d=x?13:0,y=v=>v+d;
- return `<svg class="c18m" viewBox="40 40 330 270" aria-label="рот сбоку">
-  <path d="M60,124 C85,121 100,121 112,121 C126,114 140,110 158,106 C195,92 235,87 268,92 C300,97 326,116 338,142 L352,142 C346,96 302,58 248,54 L60,54 Z" fill="#F2D4C6"/>
-  <path d="M60,188 C88,186 102,185 116,185 C170,214 250,224 300,218 L326,304 L60,304 Z" fill="#F2D4C6"/>
-  <path d="M120,170 C126,150 146,128 170,${y(110)} C190,${y(95)} 214,${y(89)} 240,${y(89)} C272,${y(89)} 300,${y(110)} 312,${y(150)} C320,190 318,246 322,296 L300,296 C292,250 262,212 202,202 C162,196 134,190 120,170 Z" fill="#FF8FB0" stroke="#E0457B" stroke-width="3"/>
-  <rect x="102" y="120" width="15" height="28" rx="5" fill="#fff" stroke="#C9C2DA" stroke-width="2"/>
-  <rect x="102" y="156" width="15" height="26" rx="5" fill="#fff" stroke="#C9C2DA" stroke-width="2"/>
-  <ellipse cx="80" cy="132" rx="20" ry="15" fill="#E8909E"/><ellipse cx="80" cy="172" rx="20" ry="15" fill="#E8909E"/>
-  ${x?`<path d="M336,210 C334,130 270,${y(84)} 210,${y(84)} C170,${y(86)} 140,122 68,152" fill="none" stroke="#5B6BD8" stroke-width="4" stroke-dasharray="9 8"/><path d="M62,155 l15,-12 l1,15 z" fill="#5B6BD8"/>`
-     :`<circle cx="226" cy="91" r="14" fill="none" stroke="#664796" stroke-width="4"/>`}
-  <text x="196" y="74" class="c18ml">нёбо</text>
-  <text x="252" y="${x?168:158}" text-anchor="middle" class="c18ml t">середина языка</text></svg>`;};
+// рот сбоку — картинки Дарьи (19.12): q — середина языка прижата к нёбу, x — поднята, щель и воздух
+const MOUTH=x=>`<div class="c18mi"><img src="img/rot-${x?'x':'q'}.webp" alt="рот сбоку"><span class="c18lb nb">нёбо</span><span class="c18lb sj">середина языка</span></div>`;
 const QX=[['q','тсь','Как русское <b>«тсь»</b>, только <b>серединку языка прижимаем к верхнему нёбу</b>',0,['qī','qí','qǐ','qì','qiāo','qīng','qiě','qín']],
  ['x','сь','Как русское <b>«сь»</b>, и механика такая же: <b>середина языка поднимается к верхнему нёбу</b>',1,['xī','xí','xǐ','xì','xiǎo','xīng','xiě','xìn']]];
 QX.forEach(([c,ru,how,isx,ex])=>add(1,`Новая инициаль ${c}`,`${hd('','',`Новая инициаль ${c}`,'left')}
