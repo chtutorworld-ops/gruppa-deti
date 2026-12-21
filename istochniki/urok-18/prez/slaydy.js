@@ -29,6 +29,19 @@ add(1,'По очереди: сочетания тонов',`${hd('','','Соче
   <div class="c12solo c18to">${TPO.map((g,i)=>`<div class="nk"><button class="sxn" data-tick aria-label="Отметить ученика ${i+1}">${i+1}</button><div class="c18tl">${g.map(p=>`<b>${pys(p)}</b>`).join('')}</div></div>`).join('')}
    <div class="nk c18tk"><div class="k2">В каждом ряду по порядку</div>${TCOMB.map(t=>`<span>${t}</span>`).join('')}</div></div>`,'c12full');
 
+// открытая самостоятельная: какое сочетание тонов? (номер сверху — дети показывают пальцем; по клику — тоны и номер)
+const SCOMB=[['3 + 1',1],['3 + 2',2],['3 + 3','→ 2 + 3'],['3 + 4',4]];
+const STON=[['lǎo hǔ',3],['kǎ chē',1],['zǒu lù',4],['nǐ lái',2],['shǒu biǎo',3],['yǐ jīng',1],['cǎo dì',4],['hěn hóng',2],['fěn bǐ',3],['měi lì',4]];
+add(1,'Самостоятельная: сочетания тонов',`${hd('','','Самостоятельная: какое сочетание тонов? Покажи 1, 2, 3 или 4','left')}
+  <div class="c12sc c18sc c18sc4">${SCOMB.map(([t,x],k)=>`<div class="nk c12sl"><span class="c12f">${k+1}</span><b>${t}</b>${typeof x==='string'?`<small>читаем ${x.slice(2)}</small>`:''}</div>`).join('')}</div>
+  <div class="c12sa c18sa c18st">${STON.map(([p,n],i)=>`<div class="nk"><span>${i+1}</span><b class="c18pl">${BL.plain(p)}</b><div class="rv"><b class="c18tp">${pys(p)}</b><em>${n}</em></div></div>`).join('')}</div>
+  <div class="c12note sm">Учитель читает два слога — ты показываешь номер сочетания пальцем. По клику открывается ответ</div>`,'c12full');
+// открытый диктант на последние темы: j + i/ie/iao, y w, носовые финали, 2-я строка
+const DK18=['jiāo','yīng','zhōng','wèi','jié','céng','yǐn','dòng','jiǎo','yě','shàng','tíng','wǒ','zhēn','jīn'];
+add(1,'Диктант: 15 слогов',`${hd('','','Диктант: пиши на листочке слог и тон','left')}
+  <div class="c17dk">${DK18.map((s,i)=>`<div class="nk"><span class="c17n">${i+1}</span><b class="dka">${sy(s)}</b></div>`).join('')}<i class="rv dkall"></i></div>
+  <div class="c12note sm">Учитель диктует 15 слогов — пиши на листочке. По клику открываются ответы: проверь себя</div>`,'c12full');
+
 // рот сбоку: q — середина языка прижата к нёбу, x — поднята к нёбу, остаётся щель
 // рот сбоку — картинки Дарьи (19.12): q — середина языка прижата к нёбу, x — поднята, щель и воздух
 const MOUTH=x=>`<div class="c18mi"><img src="img/rot-${x?'x':'q'}.webp" alt="рот сбоку"><span class="c18lb nb">нёбо</span><span class="c18lb sj">середина языка</span></div>`;
