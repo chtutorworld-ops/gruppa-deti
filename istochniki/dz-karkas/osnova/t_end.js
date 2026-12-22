@@ -15,7 +15,8 @@ function list(){clearTimers();stopGame();try{curA&&curA.pause()}catch(e){}if(!S.
  const first=MAIN.find(i=>!S.done[i]);
  $('#app').innerHTML=`<div class="scr list fade">${topHTML()}${pbarHTML()}<div class="pan n">
   <h2>Задания по порядку</h2><p class="lead">Делай задания <b>по номерам: 1, 2, 3…</b> Сделанные отмечаются ✓, шкала наверху показывает, сколько готово.${isTest()?'<br><b>Режим учителя: всё открыто, ничего не сохраняется.</b>':''}</p>
-  <div class="olist">${MAIN.map(n=>tileHTML(n,first)).join('')}</div>
+  <div class="olist">${MAIN.filter(n=>!TASKS[n].b).map(n=>tileHTML(n,first)).join('')}</div>
+  ${[...new Set(MAIN.map(n=>TASKS[n].b).filter(Boolean))].map(b=>`<h2 class="opth bl18">${esc(b)}</h2>${BLOK_LEAD[b]?`<p class="lead">${esc(BLOK_LEAD[b])}</p>`:''}<div class="olist">${MAIN.filter(n=>TASKS[n].b===b).map(n=>tileHTML(n,first)).join('')}</div>`).join('')}
   ${OPT.length?`<h2 class="opth">По желанию</h2><p class="lead">${typeof OPT_LEAD!=='undefined'?OPT_LEAD:'Эти игры — дополнительно, если хочется ещё потренироваться.'}</p>
   <div class="olist">${OPT.map(n=>tileHTML(n,first)).join('')}</div>`:''}
   <div class="foot"><button class="main" id="go">${first?'Задание '+first+': '+esc(TASKS[first].t)+' →':'🏁 Мои итоги'}</button>${first?'<button class="quiet" id="rs">🏁 Мои итоги</button>':''}</div></div></div>`;

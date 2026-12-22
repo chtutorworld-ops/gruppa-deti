@@ -31,6 +31,8 @@ KATALOG = {
  'tony-dialog':      (['tony-dialog.js'], 'tones()', 'Расставь тоны в диалоге', '🎯', 'TD диалог [кто, перевод, [[слоги, тоны, перевод]]], TPART части'),
  'tetrad':           (['tetrad.js'], 'tetr()', 'Тетрадь 小美 с ошибками', '📓', 'TTE/TTX/TTP; в "cherty" — и знаки, и неверные части'),
  'dom':              (['dom.js'], 'dom()', 'Заселяем дом', '🏠', 'DMR фразы 有/没有, DMW фото img/f-*.webp'),
+ 'jqx':              (['jqx.js'], 'jqx()', 'j, q или x?', '👂', 'правило j q x → слышит слог, выбирает инициаль; JQX_EX/JQX_POOL, голос диктанта'),
+ 'karty-tonov':      (['karty-tonov.js'], 'ktones()', 'Карточки тонов', '🎨', 'KT [знак, пиньинь с тоном, перевод]; ошибки — в конец'),
  'albom':            (['albom.js'], 'alb()', 'Альбом 小美: найди фото', '📸', 'ALR реплики голосом 小美 (audio-girl.txt), ALW фото img/f-*.webp'),
 }
 if len(sys.argv) < 4 or not sys.argv[1].isdigit():

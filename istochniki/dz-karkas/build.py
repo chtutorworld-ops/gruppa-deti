@@ -32,8 +32,9 @@ def jsq(s): return json.dumps(s, ensure_ascii=False)
 tasks = ['const TASKS=[null,']
 for i, z in enumerate(Z, 1):
     assert z.get('run'), f'у задания {i} нет run (например "lad()")'
-    tasks.append(f" {{t:{jsq(z['t'])},s:{jsq(z.get('s',''))},e:{jsq(z.get('e',''))}{',opt:true' if z.get('opt') else ''},run:()=>{z['run']}}},")
+    tasks.append(f" {{t:{jsq(z['t'])},s:{jsq(z.get('s',''))},e:{jsq(z.get('e',''))}{',opt:true' if z.get('opt') else ''}{(',b:'+jsq(z['blok'])) if z.get('blok') else ''},run:()=>{z['run']}}},")
 tasks.append('];')
+tasks.append('const BLOK_LEAD='+jsq(CFG.get('bloki',{}))+';')  # обязательные блоки в списке (ДЗ 18: «Повторение»): {"название":"строка под ним"}
 if CFG.get('po_zhelaniyu'): tasks.append(f"const OPT_LEAD={jsq(CFG['po_zhelaniyu'])};")  # текст под «По желанию» в списке
 # обязательные раньше «по желанию»: иначе номера у ребёнка и в кабинете поедут
 seen_opt = False
@@ -73,7 +74,7 @@ if dup: sys.exit('одно имя объявлено дважды (модули 
 
 DZJS = {'n': N, 'hw': HWID, 'zh': CFG.get('zh', ''), 'nazv': CFG['nazv'], 'podzag': CFG.get('podzag', ''), 'lead': CFG.get('lead', '')}
 core = rd(KAR, 'osnova', 'core.part.js').replace('/*__DATA__*/', data_js)
-css = ''.join(rd(KAR, 'osnova', f) for f in ('dz10.css', 'old.css', 'dz11.css', 'u12.css', 'u13.css', 'u14.css', 'dz13.css', 'dz14.css', 'dz15.css', 'u16.css'))
+css = ''.join(rd(KAR, 'osnova', f) for f in ('dz10.css', 'old.css', 'dz11.css', 'u12.css', 'u13.css', 'u14.css', 'dz13.css', 'dz14.css', 'dz15.css', 'u16.css', 'dz18.css'))
 if os.path.exists(os.path.join(DZD, 'dop.css')): css += rd(DZD, 'dop.css')
 head = rd(KAR, 'osnova', 'head.part.html').replace('{{N}}', str(N)).replace('{{NAZV}}', CFG['nazv'])
 src = (head + css + '\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style></head><body>\n'
