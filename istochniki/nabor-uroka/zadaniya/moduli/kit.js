@@ -2,14 +2,15 @@
  Что: три колонки — иероглиф, пиньинь, перевод. Ребёнок нажимает три карточки одного знака → комплект. Ошибка — карточки трясутся, подсказка по чтению.
  Данные (dannye.js):
    KIT=[['谁','shei',2,'кто?'],['哥','ge',1,'старший брат (哥哥)'], …]   — [иероглиф, пиньинь без тона, тон 0–4, перевод]
+   KIT_PART=6   (необязательно) — сколько комплектов на одном экране; больше — следующая порция (чтобы всё помещалось на экран)
    KITWORD={'哥':'哥哥','妈':'妈妈'}   (необязательно) — какое слово звучит после комплекта (по умолчанию сам иероглиф)
  TASKS: {id:'kit', t, s, emo, rule?}.  Пример: урок 15 № 2, урок 14 № 2.
  Звук: каждый иероглиф (или слово из KITWORD) — в audio-list.txt. */
 MOD.kit=()=>kit();
-function kit(){const n=NUM.kit,L=KIT,R=L.length;let errs=0,got=0;const conf=[];const py=i=>toned(L[i][1],L[i][2]);
+function kit(part=0,errs=0,conf=[]){const n=NUM.kit,ALL=KIT,PN=(typeof KIT_PART!=='undefined'&&KIT_PART)||ALL.length,NP=Math.ceil(ALL.length/PN),L=ALL.slice(part*PN,(part+1)*PN),R=L.length,B=part*PN,RA=ALL.length;let got=0;const py=i=>toned(L[i][1],L[i][2]);
  const C={h:shuffle(L.map((_,i)=>i)),p:shuffle(L.map((_,i)=>i)),r:shuffle(L.map((_,i)=>i))};const pick={h:null,p:null,r:null};
  const face=(k,i)=>k==='h'?`<span class="zh">${L[i][0]}</span>`:k==='p'?pyHTML(py(i)):`<span>${esc(L[i][3])}</span>`;
- shell(n,{step:'0 / '+R,sub:TT(n).rule||`Нажми <b>иероглиф</b>, его <b>пиньинь</b> и <b>перевод</b> — получится комплект. Собери все ${R}.`,
+ shell(n,{step:B+' / '+RA,sub:TT(n).rule||`Нажми <b>иероглиф</b>, его <b>пиньинь</b> и <b>перевод</b> — получится комплект. Собери все ${RA}${NP>1?` (часть ${part+1} из ${NP})`:''}.`,
   scene:`<div class="kt14"><div class="kt14h">Иероглиф</div><div class="kt14h">Пиньинь</div><div class="kt14h">Перевод</div>
    ${['h','p','r'].map(k=>`<div class="kt14c">${C[k].map(i=>`<button class="kt14k k-${k}" data-k="${k}" data-i="${i}">${face(k,i)}</button>`).join('')}</div>`).join('')}</div>`,
   pult:`<div class="fb" id="fb"></div>`});
@@ -26,9 +27,10 @@ function kit(){const n=NUM.kit,L=KIT,R=L.length;let errs=0,got=0;const conf=[];c
    later(()=>{sel.forEach(e=>e.classList.remove('bad'));clear();},700);return;}
   fb('','');
   if(pick.h!=null&&pick.p!=null&&pick.r!=null){const set=['h','p','r'].map(x=>el(x,pick[x]));const ci=+set[0].dataset.i;set.forEach(e=>{e.classList.remove('sel');e.classList.add('done');e.disabled=true;});
-   ['h','p','r'].forEach(x=>pick[x]=null);got++;setCnt(got+' / '+R);fb(`Комплект: <span class="zh">${L[ci][0]}</span> ${pyHTML(py(ci))} — ${esc(L[ci][3])}`,'ok');playWord(((typeof KITWORD!=='undefined'&&KITWORD)||{})[L[ci][0]]||L[ci][0]);
-   if(got===R)later(()=>finish(n,{score:Math.max(0,R-Math.min(R,errs)),of:R,errs,conf:conf.slice(0,20),miss:[...new Set(conf.map(x=>x[0]))].slice(0,8)},
-    `<p>${errs?`Ошибок: ${errs}. Можно повторить для закрепления.`:'Без единой ошибки!'}</p><div class="chips">${L.map(p=>`<span><span class="zh">${p[0]}</span> ${pyHTML(toned(p[1],p[2]))} ${esc(p[3])}</span>`).join('')}</div>`),900);}});}
+   ['h','p','r'].forEach(x=>pick[x]=null);got++;setCnt((B+got)+' / '+RA);fb(`Комплект: <span class="zh">${L[ci][0]}</span> ${pyHTML(py(ci))} — ${esc(L[ci][3])}`,'ok');playWord(((typeof KITWORD!=='undefined'&&KITWORD)||{})[L[ci][0]]||L[ci][0]);
+   if(got===R&&part<NP-1)later(()=>kit(part+1,errs,conf),1100);
+   else if(got===R)later(()=>finish(n,{score:Math.max(0,RA-Math.min(RA,errs)),of:RA,errs,conf:conf.slice(0,20),miss:[...new Set(conf.map(x=>x[0]))].slice(0,8)},
+    `<p>${errs?`Ошибок: ${errs}. Можно повторить для закрепления.`:'Без единой ошибки!'}</p><div class="chips">${ALL.map(p=>`<span><span class="zh">${p[0]}</span> ${pyHTML(toned(p[1],p[2]))} ${esc(p[3])}</span>`).join('')}</div>`),900);}});}
 /*__UCHITEL__*/
 UCH.kit={
  how:p=>`все ${p.of} комплектов собраны, ошибок ${p.errs||0}`,
