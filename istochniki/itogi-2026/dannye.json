@@ -1,0 +1,60 @@
+{
+ "deti": {
+  "Радмир": {
+   "dz": 16,
+   "uroki": 15,
+   "otvety": 903,
+   "bez": 72,
+   "golos": 29,
+   "zadaniy": 307,
+   "dni": 34,
+   "povtor": 0
+  },
+  "Султан": {
+   "dz": 14,
+   "uroki": 15,
+   "otvety": 881,
+   "bez": 81,
+   "golos": 25,
+   "zadaniy": 263,
+   "dni": 22,
+   "povtor": 0
+  },
+  "Вова": {
+   "dz": 10,
+   "uroki": 14,
+   "otvety": 751,
+   "bez": 56,
+   "golos": 23,
+   "zadaniy": 238,
+   "dni": 24,
+   "povtor": 3
+  },
+  "Афина": {
+   "dz": 12,
+   "uroki": 15,
+   "otvety": 855,
+   "bez": 83,
+   "golos": 35,
+   "zadaniy": 257,
+   "dni": 21,
+   "povtor": 0
+  },
+  "Семён": {
+   "dz": 12,
+   "uroki": 15,
+   "otvety": 742,
+   "bez": 61,
+   "golos": 35,
+   "zadaniy": 236,
+   "dni": 22,
+   "povtor": 0
+  }
+ },
+ "vse": {
+  "otvety": 4132,
+  "bez": 353,
+  "golos": 147,
+  "zadaniy": 1301
+ }
+}

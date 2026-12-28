@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мой 2026 год в китайском</title>
+<style>
+/*__FONTCSS__*/
+:root{
+  --ink:#1B1430; --ink2:#2C2248; --muted:#5E5478;
+  --v1:#6A6DDE; --v2:#664796; --v3:#4B2F7A; --b1:#80BDF7; --b2:#3D88E0;
+  --lav:#EFEBFA; --lav2:#E2DAF6; --bg:#F8F8F8; --white:#fff;
+  --peach1:#FFE4D8; --peach2:#FEC2AE; --peachInk:#4A302B;
+  --ok:#DDF3F2; --okInk:#16767A; --okAcc:#5CC2BE; --no:#FBE5EC; --noInk:#A3214F;
+  --hb1:#C8284E; --hb2:#8E1538; --gold1:#F6E2B3; --gold2:#D9B26A; --goldInk:#6B4A14;
+  --r1:8px; --r2:14px; --r3:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:#2a1d4a;overflow:hidden;
+  -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.hz{font-family:'LXGW WenKai GB',serif;font-weight:400}
+.py{font-family:Onest,sans-serif}
+
+/* фон за карточкой (ПК) */
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 800px at 15% 10%,#7a5fd6 0,transparent 60%),radial-gradient(1000px 700px at 90% 90%,#3d88e0 0,transparent 55%),linear-gradient(135deg,#5a3d96,#3a2a70)}
+#story{position:relative;width:100%;height:100%;overflow:hidden;background:var(--v2)}
+@media (min-width:700px){
+  #story{width:min(calc(92dvh * .5625),560px);height:92dvh;border-radius:28px;box-shadow:0 30px 80px rgba(20,10,50,.45)}
+}
+
+/* полоски прогресса */
+#bars{position:absolute;z-index:20;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:4px}
+#bars i{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+#bars i b{position:absolute;inset:0;width:0;background:#fff;border-radius:999px;transition:width .3s}
+#bars i.done b{width:100%}
+#bars i.cur b{width:100%}
+.light #bars i{background:rgba(75,47,122,.18)} .light #bars i b{background:var(--v2)}
+#top{position:absolute;z-index:21;left:12px;right:12px;top:calc(22px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;
+  font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
+.light #top{color:var(--v3)}
+#top .menu{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:700}
+
+/* слайды */
+.sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:84px 26px calc(88px + env(safe-area-inset-bottom));
+  color:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+.sl.on{opacity:1;pointer-events:auto}
+.sl.g-v{background:linear-gradient(160deg,#7B7EF0 0%,#6A6DDE 35%,#664796 100%)}
+.sl.g-b{background:linear-gradient(160deg,#9CCBFA 0%,#5AA2EE 45%,#3D6FD0 100%)}
+.sl.g-d{background:linear-gradient(160deg,#664796 0%,#4B2F7A 100%)}
+.sl.g-l{background:linear-gradient(170deg,#F4F0FD,#E2DAF6);color:var(--ink)}
+.sl.g-p{background:linear-gradient(165deg,#FFEDE4,#FEC9B6);color:var(--peachInk)}
+.sl.g-hb{background:linear-gradient(160deg,#6A6DDE,#664796 60%,#4B2F7A)}
+.sl > *{position:relative;z-index:2}
+.blob{position:absolute;z-index:1;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.ring{position:absolute;z-index:1;border-radius:50%;border:2px solid rgba(255,255,255,.28);pointer-events:none}
+.g-l .ring{border-color:rgba(102,71,150,.18)} .g-p .ring{border-color:rgba(74,48,43,.14)}
+
+.kick{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:14px}
+.h1{font-size:clamp(30px,8.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.h2{font-size:clamp(24px,6.6vw,32px);line-height:1.15;font-weight:800}
+.big{font-size:clamp(104px,34vw,176px);line-height:.92;font-weight:800;letter-spacing:-.04em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.big.mid{font-size:clamp(84px,26vw,140px)}
+.lead{font-size:clamp(19px,5vw,23px);line-height:1.35;font-weight:600}
+.txt{font-size:17px;line-height:1.5;font-weight:500;opacity:.95}
+.txt + .txt{margin-top:12px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.rise{opacity:0;transform:translateY(18px)}
+.sl.on .rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) forwards}
+.sl.on .d1{animation-delay:.12s}.sl.on .d2{animation-delay:.3s}.sl.on .d3{animation-delay:.5s}.sl.on .d4{animation-delay:.7s}.sl.on .d5{animation-delay:.9s}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sl.on .rise{animation:none;opacity:1;transform:none}}
+
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700;font-size:15px}
+.g-l .chip{background:rgba(102,71,150,.12);color:var(--v3)}
+.badge{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:20px;box-shadow:0 8px 24px rgba(30,10,60,.25)}
+
+/* суперсила */
+.power{margin-top:18px;padding:22px 20px;border-radius:var(--r3);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
+.power .pt{font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1.05}
+.power .pn{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.power .pn div{font-size:15px;font-weight:600;opacity:.92}
+.power .pn b{display:block;font-size:32px;font-weight:800;line-height:1.1}
+
+/* сетка иероглифов */
+.hzgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px}
+.hzgrid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;font-size:clamp(24px,7vw,34px);color:var(--ink);
+  box-shadow:0 2px 0 rgba(102,71,150,.18);opacity:0;transform:scale(.6)}
+.sl.on .hzgrid span{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.skills span{padding:9px 13px;border-radius:999px;background:var(--v2);color:#fff;font-weight:700;font-size:15px}
+
+/* группа */
+.trio{display:grid;gap:12px;margin-top:18px}
+.trio div{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-radius:var(--r2);background:rgba(255,255,255,.16)}
+.trio b{font-size:clamp(38px,11vw,54px);font-weight:800;line-height:1;min-width:2.6em;font-variant-numeric:tabular-nums}
+.trio span{font-size:16px;font-weight:600;line-height:1.3}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.names span{padding:8px 14px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:16px}
+.names span.me{background:var(--gold1);color:var(--goldInk)}
+
+/* напутствие */
+.letter{background:#fff;color:var(--ink);border-radius:var(--r3);padding:20px 20px 18px;box-shadow:0 20px 50px rgba(30,10,60,.3);max-height:100%;overflow:auto}
+.letter .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.letter .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:var(--lav)}
+.letter .nm{font-weight:800;font-size:18px} .letter .nm small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+.letter p{font-size:16.5px;line-height:1.5;font-weight:500;color:var(--ink2)} .letter p + p{margin-top:10px}
+.letter .sig{margin-top:12px;font-size:22px;color:var(--v2)}
+
+/* Китай: факты */
+.fact{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.22)}
+.g-l .fact{border-color:rgba(102,71,150,.16)} .g-p .fact{border-color:rgba(74,48,43,.14)}
+.fact:first-of-type{border-top:0}
+.fact .n{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.g-l .fact .n{background:var(--v2);color:#fff} .g-p .fact .n{background:var(--peachInk);color:#fff}
+.fact .t{font-size:16px;line-height:1.42;font-weight:500} .fact .t b{font-weight:800}
+.date{display:flex;gap:10px;margin:14px 0 6px}
+.date div{flex:1;border-radius:var(--r2);padding:12px;background:rgba(255,255,255,.18);text-align:center}
+.g-l .date div{background:#fff}
+.date b{display:block;font-size:30px;font-weight:800;line-height:1.1} .date span{font-size:14px;font-weight:600;opacity:.9}
+
+/* поздравления */
+.greet{display:grid;gap:10px;margin-top:12px}
+.gr{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:var(--r2);padding:12px 12px 12px 16px;box-shadow:0 6px 18px rgba(30,10,60,.18)}
+.gr .z{font-size:clamp(30px,9vw,40px);line-height:1.1;letter-spacing:.02em}
+.gr .p{font-size:16px;font-weight:700;color:var(--v2)} .gr .r{font-size:14px;font-weight:600;color:var(--muted);line-height:1.3}
+.gr .w{flex:1;min-width:0}
+.ib{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lav);color:var(--v2)}
+.ib svg{width:22px;height:22px}
+.ib.playing{background:var(--v2);color:#fff}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.bt{min-height:56px;border-radius:999px;padding:0 22px;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.bt.w{background:#fff;color:var(--v2);box-shadow:0 10px 26px rgba(30,10,60,.25)}
+.bt.v{background:linear-gradient(135deg,var(--v1),var(--v2));color:#fff;box-shadow:0 10px 26px rgba(80,50,150,.35)}
+.bt.o{border:2px solid rgba(255,255,255,.7);color:#fff}
+.bt.s{min-height:48px;font-size:16px}
+.bt svg{width:22px;height:22px;flex:none}
+.card{background:#fff;color:var(--ink);border-radius:var(--r3);padding:22px 20px;margin-top:14px;box-shadow:0 20px 50px rgba(30,10,60,.3);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:8px;border:1.5px solid var(--gold2);border-radius:18px;pointer-events:none}
+.card .z{font-size:clamp(34px,10vw,46px);line-height:1.25;color:var(--ink)}
+.card .p{font-size:16px;font-weight:600;color:var(--v2);margin-top:4px}
+.card .s{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink2);text-align:right}
+
+/* навигация внизу */
+#nav{position:absolute;z-index:20;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;padding:0 16px;pointer-events:none}
+#nav button{pointer-events:auto;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:flex;align-items:center;justify-content:center}
+.light #nav button{background:rgba(102,71,150,.14);color:var(--v3)}
+#nav button svg{width:24px;height:24px}
+#nav .hint{font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
+.light #nav .hint{color:var(--v3)}
+#nav button[disabled]{opacity:0;pointer-events:none}
+
+/* выбор имени */
+#pick{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;background:linear-gradient(160deg,#7B7EF0,#664796);color:#fff}
+#pick .names2{display:grid;gap:10px;margin-top:22px}
+#pick .names2 button{min-height:60px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:20px}
+
+/* оверлеи (игры, письмо) */
+.ov{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:var(--bg);color:var(--ink)}
+.ov.on{display:flex}
+.ovh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px}
+.ovh .back{min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(60,40,110,.12);display:flex;align-items:center;gap:6px}
+.ovh .cnt{font-weight:800;font-size:16px;color:var(--v2);padding:0 6px}
+.ovt{flex:none;padding:0 16px 8px;font-size:15px;line-height:1.35;font-weight:600;color:var(--ink2)}
+.ovb{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;padding:6px 10px calc(10px + env(safe-area-inset-bottom))}
+
+/* конверты */
+.hbgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:420px;max-height:100%}
+.env{position:relative;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,var(--hb1),var(--hb2));box-shadow:0 4px 10px rgba(142,21,56,.25);overflow:hidden;
+  display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.env:active{transform:scale(.96)}
+.env:before{content:"";position:absolute;left:-10%;right:-10%;top:-38%;height:70%;border-radius:0 0 50% 50%;background:linear-gradient(170deg,#D9365E,#A31B42);box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.env:after{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;top:22%;background:radial-gradient(circle at 35% 30%,#FFF3D6,var(--gold2));box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.env.open{background:linear-gradient(160deg,var(--gold1),var(--gold2));box-shadow:0 3px 8px rgba(160,120,40,.3)}
+.env.open:before,.env.open:after{display:none}
+.env.open span{font-size:clamp(22px,6.5vw,30px);color:var(--goldInk)}
+.env span{position:relative;z-index:2}
+.env.open.two span{font-size:clamp(17px,5vw,24px)}
+#hbModal{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(27,20,48,.45);padding:16px}
+#hbModal.on{display:flex}
+.hbcard{width:100%;max-width:380px;background:#fff;border-radius:var(--r3);padding:18px 16px 16px;box-shadow:0 30px 60px rgba(20,10,50,.4);text-align:center;position:relative;overflow:hidden}
+.hbtop{height:120px;border-radius:16px;background:linear-gradient(160deg,var(--hb1),var(--hb2));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hbtop .flap{position:absolute;left:-10%;right:-10%;top:-40%;height:80%;border-radius:0 0 50% 50%;background:linear-gradient(170deg,#D9365E,#A31B42);transform-origin:top;transition:transform .5s}
+.hbtop.opened .flap{transform:rotateX(180deg) translateY(10px);opacity:.0;transition:transform .5s,opacity .4s .2s}
+.hbtop .z{position:relative;z-index:2;background:#fff;border-radius:12px;padding:6px 18px;font-size:58px;line-height:1.15;color:var(--ink);transform:translateY(60px);opacity:0;transition:transform .45s .25s,opacity .3s .25s}
+.hbtop.opened .z{transform:none;opacity:1}
+.hbq{font-size:17px;font-weight:700;margin:14px 0 10px;color:var(--ink2)}
+.hbpy{min-height:24px;font-size:18px;font-weight:700;color:var(--v2);margin-top:8px}
+.opts{display:grid;gap:8px}
+.opt2{min-height:58px;border-radius:var(--r2);background:var(--lav);color:var(--ink2);font-weight:700;font-size:18px;padding:0 12px}
+.opt2.ok{background:var(--ok);color:var(--okInk);box-shadow:inset 0 0 0 2px var(--okAcc)}
+.opt2.no{background:var(--no);color:var(--noInk)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.hbmsg{min-height:22px;margin-top:10px;font-size:15px;font-weight:700}
+.hbmsg.ok{color:var(--okInk)} .hbmsg.no{color:var(--noInk)}
+.hbnext{margin-top:10px;width:100%}
+
+/* маджонг */
+#mjBoard{position:relative}
+.tile{position:absolute;border-radius:10px;background:linear-gradient(180deg,#FFFFFF,#F4F0FD);box-shadow:0 3px 0 #CFC4EA,0 5px 0 #B6A8DC,0 8px 14px rgba(60,40,110,.25);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;color:var(--ink);transition:transform .12s,opacity .25s}
+.tile.hzt .w{font-size:var(--fz,34px);line-height:1}
+.tile.ru .w{font-size:var(--fr,14px);font-weight:700;line-height:1.15;color:var(--v3)}
+.tile.blocked{filter:saturate(.5) brightness(.9)}
+.tile.sel{background:linear-gradient(180deg,#EDE8FF,#DCD3FA);box-shadow:0 0 0 3px var(--v1),0 5px 0 #B6A8DC,0 8px 14px rgba(60,40,110,.3);transform:translateY(-3px)}
+.tile.hint{box-shadow:0 0 0 3px var(--okAcc),0 5px 0 #B6A8DC}
+.tile.bad{animation:shake .35s;background:var(--no)}
+.tile.gone{opacity:0;transform:scale(.7);pointer-events:none}
+.tile.top2{box-shadow:0 3px 0 #CFC4EA,0 5px 0 #B6A8DC,0 12px 20px rgba(60,40,110,.35)}
+.mjbar{flex:none;display:flex;gap:8px;justify-content:center;padding:6px 12px calc(10px + env(safe-area-inset-bottom))}
+.mjbar button{min-height:48px;padding:0 18px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:15px;box-shadow:0 2px 8px rgba(60,40,110,.12)}
+
+/* финал игры */
+.done{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(160deg,#7B7EF0,#664796);color:#fff}
+.done.on{display:flex}
+.done .big{font-size:clamp(80px,24vw,130px)}
+.done .btns{width:100%;max-width:360px}
+
+/* письмо иероглифов */
+#wrGrid{display:grid;grid-template-columns:repeat(2,auto);gap:10px;justify-content:center}
+#ovWr .ovb{overflow:hidden}
+.wrc{background:#fff;border-radius:var(--r2);box-shadow:0 4px 14px rgba(60,40,110,.14);display:flex;flex-direction:column;align-items:center;padding:6px 6px 4px}
+.wrc .pad{position:relative}
+.wrc .pad:before,.wrc .pad:after{content:"";position:absolute;background:transparent;border:0 dashed #E2DAF6;pointer-events:none}
+.wrc .pad:before{left:50%;top:0;bottom:0;border-left-width:1px}
+.wrc .pad:after{top:50%;left:0;right:0;border-top-width:1px}
+.wrc small{font-size:14px;font-weight:700;color:var(--v2);padding:2px 0}
+.wrsel{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px 8px}
+.wrsel button{min-height:44px;padding:0 14px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:18px;box-shadow:0 2px 8px rgba(60,40,110,.12)}
+.wrsel button.on{background:var(--v2);color:#fff}
+
+/* меню */
+.menuList{display:grid;gap:10px;width:100%;max-width:420px}
+.menuList button{min-height:64px;border-radius:var(--r2);background:#fff;color:var(--ink);box-shadow:0 4px 14px rgba(60,40,110,.12);display:flex;align-items:center;gap:14px;padding:0 16px;text-align:left;font-weight:800;font-size:17px}
+.menuList button i{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--lav);color:var(--v2);font-style:normal}
+.menuList button i svg{width:22px;height:22px}
+.menuList button small{display:block;font-weight:600;font-size:14px;color:var(--muted)}
+
+/* открытка от Яли лаоши */
+.post-sl{padding-left:18px;padding-right:18px}
+.post{position:relative;flex:1;width:100%;container-type:size;overflow:hidden;border-radius:16px}
+.ptitle{position:absolute;left:0;right:0;top:4cqh;text-align:center;transition:opacity .4s}
+.envl{position:absolute;left:5cqw;width:90cqw;height:60cqw;top:calc(56cqh - 30cqw);z-index:3;transition:transform .8s cubic-bezier(.5,0,.5,1),opacity .6s}
+.post:not(.p1) .envl{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+.envl i{position:absolute;display:block}
+.eback{inset:0;border-radius:12px;background:linear-gradient(160deg,#F3EEFD,#DCD2F5)}
+.efront{left:0;right:0;bottom:0;height:72%;border-radius:0 0 12px 12px;z-index:3;
+  background:linear-gradient(165deg,#FFFFFF,#ECE6FB);clip-path:polygon(0 0,50% 42%,100% 0,100% 100%,0 100%);box-shadow:0 10px 30px rgba(20,10,50,.25)}
+.eflap{left:0;right:0;top:0;height:62%;z-index:4;transform-origin:top;background:linear-gradient(180deg,#FBF9FF,#E3DAF8);
+  clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s ease,z-index 0s .3s}
+.rib{z-index:5;background:linear-gradient(90deg,#7B7EF0,#664796);transition:transform .6s ease,opacity .5s}
+.rv{left:calc(50% - 9px);width:18px;top:-2px;bottom:-2px}
+.rh{top:calc(56% - 9px);height:18px;left:-2px;right:-2px}
+.bow{z-index:6;left:calc(50% - 30px);top:calc(56% - 22px);width:60px;height:44px;transition:transform .6s ease,opacity .5s}
+.bow b{position:absolute;top:4px;width:30px;height:28px;border:7px solid #664796;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.bow b:first-child{left:-4px;transform:rotate(-20deg)} .bow b:last-child{right:-4px;transform:rotate(20deg)}
+.bow:after{content:"";position:absolute;left:21px;top:13px;width:18px;height:18px;border-radius:5px;background:#7B7EF0}
+.pphoto{position:absolute;z-index:2;left:13cqw;width:74cqw;height:111cqw;object-fit:cover;object-position:top;border-radius:10px;
+  top:calc(56cqh - 26cqw);clip-path:inset(0 0 100% 0);box-shadow:0 14px 40px rgba(20,10,50,.35);
+  transition:top 1s cubic-bezier(.3,.7,.2,1),left 1s,width 1s,height 1s,clip-path .6s,border-radius 1s}
+.paper{position:absolute;z-index:8;left:0;right:0;bottom:0;height:60cqh;perspective:900px;pointer-events:none}
+.pin{height:100%;overflow:auto;background:#FFFDF9;color:var(--ink);border-radius:18px;padding:18px 18px 14px;box-shadow:0 -6px 40px rgba(20,10,50,.35);
+  transform-origin:top;transform:rotateX(-92deg);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s;
+  background-image:linear-gradient(180deg,rgba(102,71,150,.05),transparent 30%)}
+.pin p{font-size:16.5px;line-height:1.48;font-weight:500;color:var(--ink2)} .pin p+p{margin-top:8px}
+.pin .dear{font-weight:800;font-size:19px;color:var(--v3)}
+.pin .sig{font-size:26px;color:var(--v2);margin-top:10px} .pin .from{font-weight:700;font-size:17px;text-align:right}
+.pin sup{font-size:13px;color:var(--muted);font-family:Onest,sans-serif}
+.pin .foot{margin-top:10px;padding-top:8px;border-top:1px solid #EFE8F6;font-size:14px;line-height:1.45;color:var(--muted)}
+/* шаги */
+.post.p1 .rib.rv{transform:translateY(-40px) scaleY(.2);opacity:0} .post.p1 .rib.rh{transform:translateX(60px) scaleX(.2);opacity:0}
+.post.p1 .bow{transform:translateY(-30px) rotate(40deg) scale(.4);opacity:0}
+.post.p2 .eflap{transform:rotateX(180deg);z-index:1} .post.p2 .pphoto{clip-path:inset(0 0 0 0)}
+.post.p3 .pphoto{z-index:7;top:0;left:0;width:100cqw;height:44cqh;object-position:50% 40%;border-radius:16px}
+.post.p3 .envl{transform:translateY(60cqh);opacity:0} .post.p3 .ptitle{opacity:0}
+.post.p4 .pin{transform:none;opacity:1} .post.p4 .paper{pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.envl,.pphoto,.pin,.eflap,.rib,.bow{transition:none!important;animation:none!important}}
+
+.fin{font-size:clamp(56px,17vw,88px);line-height:1.1;white-space:nowrap;margin-bottom:10px}
+.pin p{font-size:clamp(14.5px,2.7cqh,16.5px)}
+@media (max-height:760px){
+ .sl{padding-top:66px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .kick{font-size:14px;margin-bottom:8px}
+ .big{font-size:clamp(84px,26vw,128px)} .big.mid{font-size:clamp(70px,21vw,104px)}
+ .h1{font-size:clamp(26px,7.4vw,34px)} .h2{font-size:clamp(21px,5.8vw,26px)}
+ .lead{font-size:17px} .txt{font-size:15.5px;line-height:1.42}
+ .mt16{margin-top:10px} .btns{margin-top:12px} .bt{min-height:50px;font-size:16px}
+ .fact{padding:7px 0;gap:10px} .fact .t{font-size:15px;line-height:1.36} .fact .n{width:28px;height:28px;font-size:14px}
+ .gr{padding:8px 8px 8px 12px} .gr .z{font-size:clamp(26px,7.6vw,32px)} .gr .r{font-size:14px} .gr .p{font-size:15px}
+ .ib{width:44px;height:44px}
+ .trio{gap:8px;margin-top:10px} .trio div{padding:9px 14px} .trio b{font-size:clamp(30px,9vw,40px)}
+ .names{margin-top:10px} .names span{padding:6px 11px;font-size:15px}
+ .power{padding:16px;margin-top:10px} .power .pt{font-size:clamp(28px,8vw,36px)} .power .pn b{font-size:26px} .power .pn{margin-top:8px;gap:12px}
+ .hzgrid span{font-size:clamp(20px,6vw,28px)} .skills{margin-top:10px} .skills span{padding:7px 11px;font-size:14px}
+ .date{margin:8px 0 4px} .date b{font-size:24px} .date div{padding:8px}
+ .card{padding:16px 16px;margin-top:10px} .card .z{font-size:clamp(28px,8vw,36px)}
+ .fin{font-size:clamp(48px,14vw,72px)}
+ .pin{padding:14px 14px 10px} .pin .dear{font-size:17px} .pin .sig{font-size:22px;margin-top:6px} .pin p+p{margin-top:5px} .pin .foot{margin-top:6px;padding-top:6px}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="story">
+  <div id="bars"></div>
+  <div id="top"><span id="topName"></span><button class="menu" id="menuBtn" aria-label="Меню">Меню
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div id="slides"></div>
+  <div id="nav">
+   <button id="prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <span class="hint" id="hint">Нажми, чтобы листать</span>
+   <button id="next" aria-label="Дальше"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <div id="pick">
+   <div class="kick">Итоги года · 2026</div>
+   <div class="h1">Кто ты?</div>
+   <div class="lead mt8">Выбери своё имя, и я покажу твой год в китайском.</div>
+   <div class="names2" id="pickList"></div>
+  </div>
+
+  <!-- меню -->
+  <div class="ov" id="ovMenu">
+   <div class="ovh"><button class="back" data-close>‹ К итогам</button><span class="cnt" id="menuName"></span></div>
+   <div class="ovb"><div class="menuList" id="menuList"></div></div>
+  </div>
+
+  <!-- конверты -->
+  <div class="ov" id="ovHb">
+   <div class="ovh"><button class="back" data-close>‹ Назад</button><span class="cnt" id="hbCnt"></span></div>
+   <div class="ovt">Открывай красные конверты. Внутри иероглиф. Выбери, что он значит, и он твой.</div>
+   <div class="ovb"><div class="hbgrid" id="hbGrid"></div>
+    <div id="hbModal"><div class="hbcard" id="hbCard">
+     <div class="hbtop" id="hbTop"><div class="flap"></div><div class="z hz" id="hbZ"></div></div>
+     <div class="hbpy" id="hbPy"></div>
+     <div class="hbq">Что это значит?</div>
+     <div class="opts" id="hbOpts"></div>
+     <div class="hbmsg" id="hbMsg"></div>
+     <button class="bt v hbnext" id="hbNext" style="display:none">Дальше</button>
+    </div></div>
+    <div class="done" id="hbDone"><div class="kick">Красные конверты</div><div class="big" id="hbDoneN">22</div>
+     <div class="h2">слова собраны!</div><div class="lead mt8">Это все иероглифы, которые ты выучил в 2026 году. 恭喜！</div>
+     <div class="btns"><button class="bt w" id="hbToMj">Играть в маджонг</button><button class="bt o" data-close>К итогам</button></div></div>
+   </div>
+  </div>
+
+  <!-- маджонг -->
+  <div class="ov" id="ovMj">
+   <div class="ovh"><button class="back" data-close>‹ Назад</button><span class="cnt" id="mjCnt"></span></div>
+   <div class="ovt" id="mjTask">Найди пару: иероглиф и его перевод. Брать можно плитку, у которой свободен левый или правый край и сверху ничего не лежит.</div>
+   <div class="ovb" id="mjWrap"><div id="mjBoard"></div>
+    <div class="done" id="mjDone"><div class="kick">Новогодний маджонг</div><div class="big">新年</div>
+     <div class="h2" id="mjDoneT">Раунд собран!</div><div class="lead mt8" id="mjDoneL"></div>
+     <div class="btns" id="mjDoneB"></div></div>
+   </div>
+   <div class="mjbar"><button id="mjHint">Подсказка</button><button id="mjShuf">Перемешать</button></div>
+  </div>
+
+  <!-- как писать -->
+  <div class="ov" id="ovWr">
+   <div class="ovh"><button class="back" data-close>‹ Назад</button><span class="cnt">Как писать</span></div>
+   <div class="ovt">Смотри, в каком порядке идут черты. Нажми на иероглиф, чтобы посмотреть ещё раз.</div>
+   <div class="wrsel" id="wrSel"></div>
+   <div class="ovb"><div id="wrGrid"></div></div>
+  </div>
+ </div>
+</div>
+<script>__HW__</script>
+<script>
+const HZDATA=__HZDATA__;
+const DATA=__DATA__;
+const PHOTO='__PHOTO__';
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const IC={snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/></svg>',
+ env:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 8c2.5 2 4.5 3 7 3s4.5-1 7-3"/><circle cx="12" cy="11" r="2"/></svg>',
+ tiles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="7" width="8" height="12" rx="2"/><rect x="13" y="5" width="8" height="12" rx="2"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>',
+ card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>'};
+
+/* ---------- кто смотрит ---------- */
+function kid(n){n=(n||'').toLowerCase();
+  if(/радм|радом|radmir|размер/.test(n))return'Радмир'; if(/султ|sultan/.test(n))return'Султан';
+  if(/вов|владим|vova|vladim/.test(n))return'Вова'; if(/афин|afina|athena/.test(n))return'Афина';
+  if(/сём|сем|semen|syom/.test(n))return'Семён'; return null;}
+const NAMES=['Радмир','Султан','Вова','Афина','Семён'];
+const GENDER={Афина:'f'};
+let ME=kid(new URLSearchParams(location.search).get('name'))||kid(localStorage.getItem('itogi26_name'));
+
+/* ---------- склонения ---------- */
+function pl(n,a,b,c){const m=n%10,h=n%100;return (m==1&&h!=11)?a:(m>=2&&m<=4&&(h<10||h>=20))?b:c;}
+const g=(m,f)=>GENDER[ME]==='f'?f:m;
+
+/* ---------- звук ---------- */
+const fname=t=>[...t].map(c=>c.codePointAt(0).toString(16)).join('-');
+const AUD={};
+function audio(t){if(!AUD[t]){AUD[t]=new Audio('../audio/'+fname(t)+'.mp3');AUD[t].preload='auto';}return AUD[t];}
+let playing=null;
+function say(t,btn){try{if(playing){playing.pause();playing.currentTime=0;}const a=audio(t);playing=a;a.currentTime=0;
+  if(btn){btn.classList.add('playing');a.onended=a.onpause=()=>btn.classList.remove('playing');}a.play().catch(()=>{});}catch(e){}}
+
+/* ---------- слова года (все 24 иероглифа) ---------- */
+const WORDS=[['你','nǐ','ты'],['我','wǒ','я'],['他','tā','он'],['她','tā','она'],['我们','wǒmen','мы'],['你好','nǐ hǎo','привет'],
+ ['叫','jiào','зовут'],['妈妈','māma','мама'],['爸爸','bàba','папа'],['是','shì','являться, быть'],['不','bù','не'],['吗','ma','вопрос «ли?»'],
+ ['什么','shénme','что'],['名字','míngzi','имя'],['谁','shéi','кто'],['哥哥','gēge','старший брат'],['姐姐','jiějie','старшая сестра'],
+ ['弟弟','dìdi','младший брат'],['妹妹','mèimei','младшая сестра'],['有','yǒu','есть, иметь'],['没有','méiyǒu','нет, не иметь'],['和','hé','и']];
+const FAM={'哥哥':1,'姐姐':1,'弟弟':1,'妹妹':1,'妈妈':2,'爸爸':2,'他':3,'她':3,'你':3,'我':3,'我们':3,'有':4,'没有':4,'不':4};
+const HZ24='你我好叫妈爸他她们是不吗什么名字谁哥姐弟妹有没和';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- слайды ---------- */
+const POWER={
+ 'Радмир':{t:'Марафонец',s:'Ты возвращался к китайскому снова и снова. Так и становятся сильными.',a:['dni','дней занятий'],b:['dz','домашних заданий']},
+ 'Афина':{t:'Снайпер',s:'Ты попадаешь точно в цель: столько упражнений без единой ошибки!',a:['bez','упражнений без ошибок'],b:['golos','записей голоса']},
+ 'Султан':{t:'Стальной характер',s:'Урок за уроком, задание за заданием. Ты не сдаёшься, и это видно.',a:['uroki','уроков в кабинете'],b:['bez','упражнений без ошибок']},
+ 'Семён':{t:'Голос',s:'Ты не боишься говорить по-китайски вслух. Это самое смелое в изучении языка.',a:['golos','записей голоса'],b:['dz','домашних заданий']},
+ 'Вова':{t:'Сверх программы',s:'Ты делал не только ДЗ, но и свои личные повторения. Это настоящая сила воли.',a:['povtor','личных повторения'],b:['uroki','уроков в кабинете']}
+};
+function blobs(seed){const c=[['#9CCBFA','#B7A8F5'],['#FFD3C2','#C9B8FF'],['#80BDF7','#E2DAF6']][seed%3];
+  return `<div class="ring" style="width:420px;height:420px;right:-180px;top:-120px"></div><div class="ring" style="width:260px;height:260px;left:-120px;bottom:-60px"></div>
+  <div class="blob" style="width:220px;height:220px;right:-60px;bottom:120px;background:radial-gradient(circle,${c[0]},transparent 70%)"></div>
+  <div class="blob" style="width:180px;height:180px;left:-50px;top:110px;background:radial-gradient(circle,${c[1]},transparent 70%)"></div>`;}
+const sndBtn=t=>`<button class="ib" data-say="${t}" aria-label="Послушать">${IC.snd}</button>`;
+const penBtn=t=>`<button class="ib" data-write="${t}" aria-label="Как писать">${IC.pen}</button>`;
+
+function buildSlides(){
+ const D=DATA.deti[ME], V=DATA.vse, P=POWER[ME];
+ const S=[];
+ S.push({c:'g-v',h:`${blobs(0)}<div class="kick rise">Итоги года</div><div class="big rise d1">2026</div>
+  <div class="h1 rise d2">${ME}, это твой год в китайском</div>
+  <div class="lead rise d3 mt16">18 уроков. Новые звуки, тоны, иероглифы. И всё это сделал${g('','а')} ты.</div>`});
+ S.push({c:'g-b',h:`${blobs(1)}<div class="kick rise">На уроках</div><div class="big rise d1" data-count="${D.uroki}">0</div>
+  <div class="h2 rise d2">${pl(D.uroki,'урок','урока','уроков')} ты работал${g('','а')} в своём кабинете</div>
+  <div class="lead rise d3 mt16">Слушал${g('','а')}, писал${g('','а')}, отвечал${g('','а')} прямо на уроке, вместе со всеми.</div>`});
+ S.push({c:'g-l',light:1,h:`${blobs(2)}<div class="kick rise" style="color:var(--v2)">Домашние задания</div><div class="big rise d1" data-count="${D.dz}" style="color:var(--v2)">0</div>
+  <div class="h2 rise d2">${pl(D.dz,'домашнее задание','домашних задания','домашних заданий')}</div>
+  <div class="lead rise d3 mt16" style="color:var(--ink2)">Каждое — это вечер, который ты отдал${g('','а')} китайскому. Внутри них ${D.zadaniy} ${pl(D.zadaniy,'задание','задания','заданий')}.</div>`});
+ S.push({c:'g-v',h:`${blobs(1)}<div class="kick rise">Ответы</div><div class="big mid rise d1" data-count="${D.otvety}">0</div>
+  <div class="h2 rise d2">${pl(D.otvety,'раз','раза','раз')} ты ответил${g('','а')} по-китайски</div>
+  <div class="lead rise d3 mt16">Нажал${g('','а')} нужный тон, выбрал${g('','а')} иероглиф, написал${g('','а')} пиньинь. Каждый ответ — шаг вперёд.</div>`});
+ S.push({c:'g-p',light:1,h:`${blobs(0)}<div class="kick rise">Без единой ошибки</div><div class="big rise d1" data-count="${D.bez}">0</div>
+  <div class="h2 rise d2">${pl(D.bez,'упражнение','упражнения','упражнений')} ты сделал${g('','а')} на все 100 %</div>
+  <div class="lead rise d3 mt16">Чисто, точно, без единой ошибки. Вот это уровень.</div>`});
+ S.push({c:'g-b',h:`${blobs(2)}<div class="kick rise">Твой голос</div><div class="big rise d1" data-count="${D.golos}">0</div>
+  <div class="h2 rise d2">${pl(D.golos,'раз','раза','раз')} ты записал${g('','а')} себя по-китайски</div>
+  <div class="lead rise d3 mt16">Говорить вслух на новом языке — смело. А ты делал${g('','а')} это снова и снова.</div>`});
+ S.push({c:'g-d',h:`${blobs(1)}<div class="kick rise">Твоя суперсила</div><div class="h1 rise d1">${ME}, ты —</div>
+  <div class="power rise d2"><div class="pt">${P.t}</div><div class="txt mt8">${P.s}</div>
+  <div class="pn"><div><b>${D[P.a[0]]}</b>${P.a[1]}</div><div><b>${D[P.b[0]]}</b>${P.b[1]}</div><div><b>${D.dni}</b>${pl(D.dni,'день','дня','дней')} с китайским</div></div></div>`});
+ S.push({c:'g-l',light:1,h:`${blobs(0)}<div class="kick rise" style="color:var(--v2)">Что ты теперь умеешь</div>
+  <div class="h2 rise d1">24 иероглифа. Ты их читаешь и пишешь</div>
+  <div class="hzgrid">${[...HZ24].map((c,i)=>`<span class="hz" style="animation-delay:${.35+i*.04}s">${c}</span>`).join('')}</div>
+  <div class="skills rise d5"><span>22 инициали</span><span>18 финалей</span><span>4 тона и нулевой</span></div>`});
+ S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">И ещё ты умеешь сказать</div>
+  <div class="greet rise d1">
+   <div class="gr"><div class="w"><div class="z hz">你叫什么名字？</div><div class="r">Как тебя зовут?</div></div>${sndBtn('你叫什么名字')}</div>
+   <div class="gr"><div class="w"><div class="z hz">他是谁？</div><div class="r">Кто он?</div></div>${sndBtn('他是谁')}</div>
+   <div class="gr"><div class="w"><div class="z hz">我有哥哥。</div><div class="r">У меня есть старший брат.</div></div>${sndBtn('我有哥哥')}</div>
+  </div><div class="lead rise d3 mt16">Осенью это были просто незнакомые знаки. А теперь это твои слова.</div>`});
+ S.push({c:'g-b',h:`${blobs(0)}<div class="kick rise">Вся наша группа</div><div class="h2 rise d1">А вместе мы сделали вот что</div>
+  <div class="trio rise d2"><div><b data-count="${V.otvety}">0</b><span>ответов по-китайски</span></div>
+  <div><b data-count="${V.bez}">0</b><span>упражнений без единой ошибки</span></div>
+  <div><b data-count="${V.golos}">0</b><span>записей голоса</span></div></div>
+  <div class="names rise d4">${NAMES.map(n=>`<span class="${n===ME?'me':''}">${n}</span>`).join('')}</div>
+  <div class="lead rise d5 mt16">И в каждой из этих цифр есть твоя часть.</div>`});
+ S.push({c:'g-d post-sl',h:`${blobs(1)}<div class="post" id="post">
+  <div class="ptitle"><div class="h1">Ой! ${ME}, тебе открытка!</div><div class="lead mt8">Нажми на конверт, чтобы открыть</div></div>
+  <button class="envl" id="envl" aria-label="Открыть открытку"><i class="eback"></i><i class="efront"></i><i class="eflap"></i>
+   <i class="rib rv"></i><i class="rib rh"></i><i class="bow"><b></b><b></b></i></button>
+  <img class="pphoto" src="${PHOTO}" alt="Yali lǎoshī">
+  <div class="paper"><div class="pin">
+   <p class="dear">${g('Дорогой','Дорогая')} ${ME}!</p>
+   <p>В этом году ты начал${g('','а')} говорить, читать и писать по-китайски. Это большой труд, и я тобой очень горжусь. Пусть 2027 год принесёт тебе новые победы, друзей и открытия.</p>
+   <p class="sig"><span class="hz">新年快乐！</span><sup>*</sup></p>
+   <p class="from">Твоя Yali lǎoshī<sup>**</sup></p>
+   <div class="foot">* xīnnián kuàilè — «С Новым годом!»<br>** <span class="hz">老师</span> — «учитель»</div>
+  </div></div>
+ </div>`,enter:postEnter});
+ S.push({c:'g-l',light:1,h:`${blobs(2)}<div class="kick rise" style="color:var(--v2)">Новый год в Китае</div>
+  <div class="h2 rise d1">Празднуют ли в Китае с 31 декабря на 1 января?</div>
+  <div class="lead rise d2 mt16" style="color:var(--ink2)">Да, но скромно. 1 января называется <b>yuándàn</b>. В 2027 году у китайцев три выходных: 1, 2 и 3 января.</div>
+  <div class="txt rise d3 mt16" style="color:var(--ink2)">Кто-то смотрит салют и концерты, молодёжь встречается с друзьями. Но ёлки, Деда Мороза и большого семейного застолья нет.</div>
+  <div class="txt rise d4" style="color:var(--ink2)">Самый главный Новый год у китайцев — другой.</div>`});
+ S.push({c:'g-v',h:`${blobs(0)}<div class="kick rise">Главный праздник года</div>
+  <div class="h2 rise d1">Праздник весны — <span class="py">chūnjié</span></div>
+  <div class="date rise d2"><div><b>6</b><span>февраля 2027</span></div><div><b>15</b><span>дней праздника</span></div><div><b>20</b><span>февраля — фонари</span></div></div>
+  <div class="txt rise d3">Его дата каждый год разная: её считают по лунному календарю. В 2027 году начинается <b>год Козы</b>.</div>
+  <div class="txt rise d4">Праздник длится 15 дней и заканчивается Праздником фонарей. В это время вся страна едет домой, к семье.</div>`});
+ S.push({c:'g-p',light:1,h:`${blobs(1)}<div class="kick rise">Как празднуют</div>
+  <div class="rise d1"><div class="fact"><div class="n">1</div><div class="t"><b>Ужин всей семьёй</b> накануне праздника. На севере обязательно лепят пельмени — <span class="py">jiǎozi</span>.</div></div>
+  <div class="fact"><div class="n">2</div><div class="t"><b>Красные надписи</b> на дверях — пожелания счастья. Красный в Китае — цвет удачи и радости.</div></div>
+  <div class="fact"><div class="n">3</div><div class="t"><b>Фейерверки и хлопушки.</b> По легенде, шум и красный цвет прогоняют чудовище Нянь — <span class="py">nián</span>.</div></div>
+  <div class="fact"><div class="n">4</div><div class="t"><b>Красные конверты</b> с деньгами для детей. О них — чуть дальше.</div></div></div>`});
+ S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Как поздравить</div><div class="h2 rise d1">Наше «С Новым годом!» по-китайски</div>
+  <div class="greet rise d2">
+   <div class="gr"><div class="w"><div class="z hz">新年快乐</div><div class="p">xīnnián kuàilè</div><div class="r">С Новым годом! (буквально «новый год — радостный»)</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('新年快乐')}${penBtn('新年快乐')}</div></div>
+   <div class="gr"><div class="w"><div class="z hz">春节快乐</div><div class="p">chūnjié kuàilè</div><div class="r">С Праздником весны!</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('春节快乐')}${penBtn('春节快乐')}</div></div>
+   <div class="gr"><div class="w"><div class="z hz">恭喜发财</div><div class="p">gōngxǐ fācái</div><div class="r">Желаю богатства! Так поздравляют на Праздник весны</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('恭喜发财')}${penBtn('恭喜发财')}</div></div>
+  </div>`});
+ S.push({c:'g-b',h:`${blobs(0)}<div class="kick rise">Для открытки</div><div class="h2 rise d1">Напиши своей семье по-китайски</div>
+  <div class="card rise d2"><div class="z hz">妈妈，爸爸，<br>新年快乐！</div><div class="p">Māma, bàba, xīnnián kuàilè!</div><div class="s">${ME}</div></div>
+  <div class="txt rise d3 mt16">«Мама, папа, с Новым годом!» Ты уже знаешь почти все эти иероглифы. Новые — 新 年 快 乐 — посмотри, как писать.</div>
+  <div class="btns rise d4"><button class="bt w s" data-write="新年快乐">${IC.pen} Как писать 新年快乐</button></div>`});
+ S.push({c:'g-hb',h:`${blobs(1)}<div class="kick rise">Красный конверт — <span class="py">hóngbāo</span></div>
+  <div class="h2 rise d1">Главный подарок детям на Праздник весны</div>
+  <div class="rise d2"><div class="fact"><div class="n">1</div><div class="t">Бабушки, дедушки и родители дарят детям <b>красные конверты с деньгами</b> — на удачу в новом году.</div></div>
+  <div class="fact"><div class="n">2</div><div class="t">Кладут <b>новенькие купюры</b>. Любят число 8: <span class="py">bā</span> звучит похоже на <span class="py">fā</span> — «богатеть». А 4 не кладут, это несчастливое число.</div></div>
+</div><div class="lead rise d3 mt16">А как его правильно взять? Листай дальше.</div>`});
+ S.push({c:'g-hb',h:`${blobs(2)}<div class="kick rise">Красный конверт — <span class="py">hóngbāo</span></div><div class="h2 rise d1">Как принимают конверт</div>
+  <div class="rise d2"><div class="fact"><div class="n">3</div><div class="t">Конверт берут <b>двумя руками</b>, говорят спасибо и поздравляют: <span class="hz">恭喜发财</span>! Открывать при взрослых не принято.</div></div>
+  <div class="fact"><div class="n">4</div><div class="t">Сейчас красные конверты отправляют и <b>в телефоне</b>, в мессенджере WeChat.</div></div></div>
+  <div class="lead rise d3 mt16">А теперь твои конверты. Внутри — иероглифы, которые ты выучил${g('','а')} в этом году.</div>
+  <div class="btns rise d4"><button class="bt w" data-game="hb">${IC.env} Открыть свои конверты</button></div>`});
+ S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Новогодний маджонг</div><div class="h2 rise d1">Собери пары: иероглиф и перевод</div>
+  <div class="lead rise d2 mt16">Два раунда, все слова года. Плитки лежат в два слоя — думай, какую брать первой.</div>
+  <div class="btns rise d3"><button class="bt w" data-game="mj">${IC.tiles} Играть в маджонг</button></div>`});
+ S.push({c:'g-d',h:`${blobs(0)}<div class="rise d1 hz fin">新年快乐</div>
+  <div class="h1 rise d2">${ME}, до встречи в 2027!</div>
+  <div class="lead rise d3 mt16">Отдыхай, набирайся сил. Впереди много нового, и ты к этому готов${g('','а')}.</div>
+  <div class="btns rise d4"><button class="bt w" data-again>Посмотреть итоги ещё раз</button><button class="bt o" data-menu>Игры и поздравления</button></div>`});
+ return S;
+}
+
+/* ---------- открытка ---------- */
+let postOpened=false;
+function postEnter(el){const p=el.querySelector('.post');if(postOpened){p.className='post p1 p2 p3 p4';return;}
+ const b=p.querySelector('#envl');b.onclick=e=>{e.stopPropagation();if(p.classList.contains('p1'))return;postOpened=true;
+  p.classList.add('p1');setTimeout(()=>p.classList.add('p2'),650);setTimeout(()=>p.classList.add('p3'),1300);setTimeout(()=>p.classList.add('p4'),3600);};}
+/* ---------- сторис ---------- */
+let SL=[],cur=0;
+function render(){
+ SL=buildSlides();
+ $('#slides').innerHTML=SL.map((s,i)=>`<section class="sl ${s.c}" data-i="${i}">${s.h}</section>`).join('');
+ $('#bars').innerHTML=SL.map(()=>'<i><b></b></i>').join('');
+ $('#topName').textContent=ME;
+ go(0,true);
+}
+function countUp(el){const to=+el.dataset.count;const t0=performance.now();const dur=Math.min(1400,500+to);
+ const st=n=>{const k=Math.min(1,(n-t0)/dur);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU');if(k<1)requestAnimationFrame(st);};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to.toLocaleString('ru-RU');return;}requestAnimationFrame(st);}
+function go(i,first){
+ i=Math.max(0,Math.min(SL.length-1,i));cur=i;const st=$('#story');st.scrollTop=0;st.scrollLeft=0;
+ $$('.sl').forEach((s,k)=>s.classList.toggle('on',k===i));
+ $$('#bars i').forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.toggle('cur',k===i);});
+ $('#story').classList.toggle('light',!!SL[i].light);
+ const on=$$('.sl')[i];on.querySelectorAll('[data-count]').forEach(countUp);
+ if(SL[i].enter)SL[i].enter(on);
+ $('#prev').disabled=i===0;$('#next').disabled=i===SL.length-1;
+ $('#hint').textContent=i===0?'Нажми, чтобы листать':`${i+1} / ${SL.length}`;
+ try{localStorage.setItem('itogi26_slide',i);}catch(e){}
+}
+function wire(){
+ $('#prev').onclick=e=>{e.stopPropagation();go(cur-1);};
+ $('#next').onclick=e=>{e.stopPropagation();go(cur+1);};
+ $('#slides').addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(b){e.stopPropagation();
+   if(b.dataset.say)return say(b.dataset.say,b);
+   if(b.dataset.write)return openWrite(b.dataset.write);
+   if(b.dataset.game==='hb')return openHb();
+   if(b.dataset.game==='mj')return openMj();
+   if(b.hasAttribute('data-again'))return go(0);
+   if(b.hasAttribute('data-menu'))return openMenu();
+   return;}
+  if(window.getSelection&&String(window.getSelection()))return;
+  const r=$('#story').getBoundingClientRect();
+  if(e.clientX-r.left<r.width*.3)go(cur-1);else go(cur+1);
+ });
+ let sx=null,sy=0;
+ $('#slides').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ $('#slides').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){e.preventDefault();go(cur+(dx<0?1:-1));}sx=null;});
+ document.addEventListener('keydown',e=>{if($('.ov.on'))return;if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+ $('#menuBtn').onclick=e=>{e.stopPropagation();openMenu();};
+ $$('[data-close]').forEach(b=>b.onclick=()=>closeOv());
+}
+function closeOv(){$$('.ov').forEach(o=>o.classList.remove('on'));if(writers)writers.forEach(w=>{try{w.cancelQuiz&&w.cancelQuiz();}catch(e){}});}
+function openOv(id){closeOv();$(id).classList.add('on');}
+
+/* ---------- меню ---------- */
+function openMenu(){
+ $('#menuName').textContent=ME;
+ const items=[['star','Мои итоги года','Посмотреть с начала',()=>{closeOv();go(0);}],
+  ['card','Поздравления','新年快乐 · 春节快乐 · 恭喜发财',()=>{closeOv();go(SL.findIndex(s=>s.h.includes('Как поздравить')));}],
+  ['pen','Как писать 新年快乐','Порядок черт для открытки',()=>openWrite('新年快乐')],
+  ['env','Игра «Красные конверты»',`Собрано ${HB.open.size} из ${WORDS.length}`,openHb],
+  ['tiles','Новогодний маджонг',MJS.won?'Собран, можно ещё раз':'Два раунда',openMj]];
+ $('#menuList').innerHTML=items.map((x,i)=>`<button data-i="${i}"><i>${IC[x[0]]}</i><span>${x[1]}<small>${x[2]}</small></span></button>`).join('');
+ $$('#menuList button').forEach(b=>b.onclick=()=>items[+b.dataset.i][3]());
+ openOv('#ovMenu');
+}
+
+/* ---------- как писать ---------- */
+let writers=[];
+function openWrite(text){
+ openOv('#ovWr');
+ const sets=['新年快乐','春节快乐','恭喜发财'];
+ $('#wrSel').innerHTML=sets.map(s=>`<button class="hz ${s===text?'on':''}" data-s="${s}">${s}</button>`).join('');
+ $$('#wrSel button').forEach(b=>b.onclick=()=>openWrite(b.dataset.s));
+ const box=$('#ovWr .ovb').getBoundingClientRect();
+ const size=Math.floor(Math.max(90,Math.min((Math.min(box.width,540)-20-2*12-10)/2,(box.height-16-2*34-10)/2,220)));
+ $('#wrGrid').innerHTML=[...text].map((c,i)=>`<div class="wrc"><div class="pad" id="wr${i}" style="width:${size}px;height:${size}px"></div><small>${c} · черта за чертой</small></div>`).join('');
+ writers=[...text].map((c,i)=>{
+  if(!HZDATA[c]||!window.HanziWriter)return null;
+  const w=HanziWriter.create('wr'+i,c,{width:size,height:size,padding:8,strokeColor:'#1B1430',radicalColor:'#664796',outlineColor:'#E2DAF6',
+   strokeAnimationSpeed:1,delayBetweenStrokes:250,charDataLoader:(ch,done)=>done(HZDATA[ch])});
+  setTimeout(()=>w.animateCharacter(),400+i*300);
+  $('#wr'+i).onclick=()=>w.animateCharacter();
+  return w;});
+}
+
+/* ---------- игра: красные конверты ---------- */
+const HB={open:new Set(JSON.parse(localStorage.getItem('itogi26_hb')||'[]')),cur:null,tries:0};
+const HBORDER=shuffle(WORDS.map(w=>w[0]));
+function openHb(){openOv('#ovHb');drawHb();}
+function drawHb(){
+ $('#hbCnt').textContent=`Собрано ${HB.open.size} / ${WORDS.length}`;
+ $('#hbGrid').innerHTML=HBORDER.map(z=>{const o=HB.open.has(z);return `<button class="env ${o?'open':''} ${z.length>1?'two':''}" data-z="${z}" aria-label="${o?z:'Конверт'}">${o?`<span class="hz">${z}</span>`:''}</button>`;}).join('');
+ $$('#hbGrid .env').forEach(b=>b.onclick=()=>hbOpen(b.dataset.z));
+ fitHb();
+}
+function fitHb(){const g=$('#hbGrid'),wrap=$('#ovHb .ovb').getBoundingClientRect();
+ const cols=wrap.width>700?6:4, rows=Math.ceil(WORDS.length/cols);
+ g.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+ const gap=8, maxW=Math.min(wrap.width-20,((wrap.height-16-gap*(rows-1))/rows)*.75*cols+gap*(cols-1));
+ g.style.maxWidth=Math.max(240,maxW)+'px';g.style.width='100%';}
+function hbOpen(z){
+ const w=WORDS.find(x=>x[0]===z);HB.cur=w;HB.tries=0;
+ const top=$('#hbTop');top.classList.remove('opened');$('#hbZ').textContent=z;$('#hbPy').textContent='';
+ $('#hbMsg').textContent='';$('#hbMsg').className='hbmsg';$('#hbNext').style.display='none';
+ const others=shuffle(WORDS.filter(x=>x[0]!==z&&(!FAM[z]||FAM[x[0]]!==FAM[z]))).slice(0,2);
+ const opts=shuffle([w,...others]);
+ $('#hbOpts').innerHTML=opts.map(o=>`<button class="opt2" data-z="${o[0]}">${o[2]}</button>`).join('');
+ $$('#hbOpts .opt2').forEach(b=>b.onclick=()=>hbAns(b));
+ $('#hbModal').classList.add('on');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>top.classList.add('opened')));
+}
+function hbAns(b){
+ const w=HB.cur;if(!w||$('#hbNext').style.display!=='none')return;
+ if(b.dataset.z===w[0]){b.classList.add('ok');$('#hbPy').textContent=w[1];$('#hbMsg').textContent='Верно! Иероглиф твой.';$('#hbMsg').className='hbmsg ok';
+  HB.open.add(w[0]);localStorage.setItem('itogi26_hb',JSON.stringify([...HB.open]));say(w[0]);finishHb();}
+ else{HB.tries++;b.classList.add('no','shake');b.disabled=true;
+  if(HB.tries>=2){const r=[...$$('#hbOpts .opt2')].find(x=>x.dataset.z===w[0]);r.classList.add('ok');$('#hbPy').textContent=w[1];
+   $('#hbMsg').textContent=`Это «${w[2]}». Запомни, конверт вернётся.`;$('#hbMsg').className='hbmsg no';say(w[0]);finishHb(true);}
+  else{$('#hbMsg').textContent='Почти! Попробуй ещё раз.';$('#hbMsg').className='hbmsg no';}}
+}
+function finishHb(back){
+ $('#hbNext').style.display='flex';
+ $('#hbNext').textContent=HB.open.size===WORDS.length?'Ура, все собраны!':'Дальше';
+ $('#hbNext').onclick=()=>{$('#hbModal').classList.remove('on');
+  if(back){const i=HBORDER.indexOf(HB.cur[0]);HBORDER.splice(i,1);HBORDER.push(HB.cur[0]);}
+  drawHb();if(HB.open.size===WORDS.length){$('#hbDoneN').textContent=WORDS.length;$('#hbDone').classList.add('on');}};
+}
+$('#hbToMj').onclick=()=>{$('#hbDone').classList.remove('on');openMj();};
+
+/* ---------- игра: маджонг ---------- */
+// раскладка: нижний слой 4×4 (16), верхний 3×2 (6) = 22 плитки = 11 пар (иероглиф + перевод)
+const POS=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)POS.push({x:c*2,y:r*2,z:0});
+for(let r=0;r<2;r++)for(let c=0;c<3;c++)POS.push({x:1+c*2,y:2+r*2,z:1});
+const MJS={round:0,won:false,tiles:[],sel:null,pairs:0};
+const ovl=(a,b)=>a.x<b.x+2&&b.x<a.x+2&&a.y<b.y+2&&b.y<a.y+2;
+function isFree(t,live){
+ if(live.some(o=>o.z>t.z&&ovl(o,t)))return false;
+ const row=live.filter(o=>o.z===t.z&&o!==t&&Math.abs(o.y-t.y)<2);
+ const L=row.some(o=>o.x===t.x-2),R=row.some(o=>o.x===t.x+2);return !(L&&R);
+}
+function deal(positions,words){
+ for(let tries=0;tries<200;tries++){
+  let live=positions.map(p=>({...p})),out=[],ok=true;const ws=shuffle(words);
+  for(const w of ws){const fr=shuffle(live.filter(t=>isFree(t,live)));if(fr.length<2){ok=false;break;}
+   const a=fr[0],b=fr[1];live=live.filter(t=>t!==a&&t!==b);
+   const [h,r]=Math.random()<.5?[a,b]:[b,a];out.push({...h,w,k:'h'},{...r,w,k:'r'});}
+  if(ok)return out;}
+ return null;
+}
+function openMj(){openOv('#ovMj');$('#mjDone').classList.remove('on');startRound(MJS.round>=2?0:MJS.round);}
+function startRound(r){
+ MJS.round=r;MJS.sel=null;MJS.pairs=0;
+ const words=r===0?WORDS.slice(0,11):WORDS.slice(11);
+ MJS.tiles=deal(POS,words).map((t,i)=>({...t,id:i,gone:false}));
+ drawMj();
+}
+function liveT(){return MJS.tiles.filter(t=>!t.gone);}
+function drawMj(){
+ $('#mjCnt').textContent=`Раунд ${MJS.round+1} / 2 · пар ${MJS.pairs} / 11`;
+ const wrap=$('#mjWrap').getBoundingClientRect();
+ const cellW=Math.min((wrap.width-24)/8.3,(wrap.height-30)/9.9,96);  // половина ширины плитки
+ const tw=cellW*2,th=Math.max(tw*1.15,Math.min(tw*1.6,(wrap.height-30)/4.1)), ch=th/2;
+ const B=$('#mjBoard');B.style.width=(8*cellW+8)+'px';B.style.height=(8*ch+14)+'px';
+ const live=liveT();
+ B.innerHTML=MJS.tiles.map(t=>{const fr=!t.gone&&isFree(t,live);
+  const fz=t.w[0].length>1?Math.round(tw*.36):Math.round(tw*.52), frs=Math.max(14,Math.min(20,Math.round(tw*.16)));
+  return `<button class="tile ${t.k==='h'?'hzt':'ru'} ${t.z?'top2':''} ${t.gone?'gone':''} ${fr?'':'blocked'} ${MJS.sel===t.id?'sel':''}" data-id="${t.id}"
+   style="left:${t.x*cellW+t.z*4}px;top:${t.y*ch-t.z*8+8}px;width:${tw-4}px;height:${th-4}px;z-index:${t.z*10+t.y};--fz:${fz}px;--fr:${frs}px">
+   <span class="w ${t.k==='h'?'hz':''}">${t.k==='h'?t.w[0]:t.w[2]}</span></button>`;}).join('');
+ $$('#mjBoard .tile').forEach(b=>b.onclick=()=>mjTap(+b.dataset.id));
+}
+function mjTap(id){
+ const t=MJS.tiles[id],live=liveT();if(t.gone)return;
+ if(!isFree(t,live)){const el=$(`.tile[data-id="${id}"]`);el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad');
+  $('#mjTask').textContent='Эта плитка зажата. Бери плитку со свободным краем, на которой ничего не лежит.';return;}
+ if(MJS.sel===null||MJS.sel===id){MJS.sel=MJS.sel===id?null:id;if(t.k==='h'&&MJS.sel!==null)say(t.w[0]);drawMj();return;}
+ const s=MJS.tiles[MJS.sel];
+ if(s.w===t.w&&s.k!==t.k){s.gone=t.gone=true;MJS.sel=null;MJS.pairs++;say(t.w[0]);
+  $('#mjTask').textContent=`Пара! ${t.w[0]} — ${t.w[2]}.`;drawMj();
+  if(MJS.pairs===11)setTimeout(roundDone,450);else if(!movesLeft())setTimeout(()=>{$('#mjTask').textContent='Ходов нет — перемешиваю плитки.';reshuffle();},500);}
+ else{const el=$(`.tile[data-id="${id}"]`);el.classList.add('bad');MJS.sel=id;
+  $('#mjTask').textContent='Не пара. Ищи иероглиф и его перевод.';setTimeout(drawMj,350);}
+}
+function freePairs(){const live=liveT(),fr=live.filter(t=>isFree(t,live)),out=[];
+ for(const a of fr)for(const b of fr)if(a.id<b.id&&a.w===b.w)out.push([a,b]);return out;}
+function movesLeft(){return freePairs().length>0;}
+function reshuffle(){const live=liveT();const words=[...new Set(live.map(t=>t.w))];
+ const nd=deal(live.map(t=>({x:t.x,y:t.y,z:t.z})),words);if(!nd)return;
+ const ids=live.map(t=>t.id);nd.forEach((n,i)=>Object.assign(MJS.tiles[ids[i]],{x:n.x,y:n.y,z:n.z,w:n.w,k:n.k}));MJS.sel=null;drawMj();}
+$('#mjHint').onclick=()=>{const p=freePairs()[0];if(!p){reshuffle();return;}drawMj();p.forEach(t=>$(`.tile[data-id="${t.id}"]`).classList.add('hint'));
+ $('#mjTask').textContent='Подсказка: эти две плитки — пара.';};
+$('#mjShuf').onclick=()=>{reshuffle();$('#mjTask').textContent='Плитки перемешаны.';};
+function roundDone(){
+ const d=$('#mjDone');d.classList.add('on');
+ if(MJS.round===0){$('#mjDoneT').textContent='Первый раунд собран!';$('#mjDoneL').textContent='11 пар готово. Во втором раунде — семья, «есть» и «нет».';
+  $('#mjDoneB').innerHTML='<button class="bt w" id="mjR2">Второй раунд</button><button class="bt o" data-close2>К итогам</button>';
+  $('#mjR2').onclick=()=>{d.classList.remove('on');startRound(1);};}
+ else{MJS.won=true;localStorage.setItem('itogi26_mj','1');$('#mjDoneT').textContent='Маджонг собран!';$('#mjDoneL').innerHTML='Все 22 слова года — твои. <span class="hz" style="white-space:nowrap">新年快乐！</span>';
+  $('#mjDoneB').innerHTML='<button class="bt w" id="mjR0">Сыграть ещё раз</button><button class="bt o" data-close2>К итогам</button>';
+  $('#mjR0').onclick=()=>{d.classList.remove('on');startRound(0);};}
+ $$('[data-close2]').forEach(b=>b.onclick=()=>{d.classList.remove('on');closeOv();});
+}
+MJS.won=localStorage.getItem('itogi26_mj')==='1';
+addEventListener('resize',()=>{if($('#ovMj').classList.contains('on'))drawMj();if($('#ovHb').classList.contains('on'))fitHb();});
+
+/* ---------- старт ---------- */
+function start(){
+ if(!ME){$('#pickList').innerHTML=NAMES.map(n=>`<button>${n}</button>`).join('');
+  $$('#pickList button').forEach(b=>b.onclick=()=>{ME=b.textContent;try{localStorage.setItem('itogi26_name',ME);}catch(e){}$('#pick').style.display='none';render();});
+  return;}
+ try{localStorage.setItem('itogi26_name',ME);}catch(e){}
+ $('#pick').style.display='none';render();
+}
+wire();start();
+['新年快乐','春节快乐','恭喜发财'].forEach(audio);
+</script>
+</body>
+</html>
