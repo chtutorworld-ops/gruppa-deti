@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Мой 2026 год в китайском</title>
+<title>Итоги года 2026 · китайский</title>
 <style>
 /*__FONTCSS__*/
 :root{
@@ -44,6 +44,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #top .menu{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-weight:700}
 
 /* слайды */
+#slides{position:absolute;inset:0;container-type:size;container-name:st;overflow:hidden}
+.sl{overflow:hidden}
 .sl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:84px 26px calc(88px + env(safe-area-inset-bottom));
   color:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
 .sl.on{opacity:1;pointer-events:auto}
@@ -59,11 +61,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .g-l .ring{border-color:rgba(102,71,150,.18)} .g-p .ring{border-color:rgba(74,48,43,.14)}
 
 .kick{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-bottom:14px}
-.h1{font-size:clamp(30px,8.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
-.h2{font-size:clamp(24px,6.6vw,32px);line-height:1.15;font-weight:800}
-.big{font-size:clamp(104px,34vw,176px);line-height:.92;font-weight:800;letter-spacing:-.04em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
-.big.mid{font-size:clamp(84px,26vw,140px)}
-.lead{font-size:clamp(19px,5vw,23px);line-height:1.35;font-weight:600}
+.h1{font-size:clamp(30px,8.6cqw,42px);line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.h2{font-size:clamp(24px,6.6cqw,32px);line-height:1.15;font-weight:800}
+.big{font-size:clamp(104px,34cqw,176px);line-height:.92;font-weight:800;letter-spacing:-.04em;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.big.mid{font-size:clamp(84px,26cqw,140px)}
+.lead{font-size:clamp(19px,5cqw,23px);line-height:1.35;font-weight:600}
 .txt{font-size:17px;line-height:1.5;font-weight:500;opacity:.95}
 .txt + .txt{margin-top:12px}
 .mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
@@ -79,14 +81,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* суперсила */
 .power{margin-top:18px;padding:22px 20px;border-radius:var(--r3);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
-.power .pt{font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1.05}
+.power .pt{font-size:clamp(34px,10cqw,48px);font-weight:800;line-height:1.05}
 .power .pn{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
 .power .pn div{font-size:15px;font-weight:600;opacity:.92}
 .power .pn b{display:block;font-size:32px;font-weight:800;line-height:1.1}
 
 /* сетка иероглифов */
 .hzgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:16px}
-.hzgrid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;font-size:clamp(24px,7vw,34px);color:var(--ink);
+.hzgrid span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;font-size:clamp(24px,7cqw,34px);color:var(--ink);
   box-shadow:0 2px 0 rgba(102,71,150,.18);opacity:0;transform:scale(.6)}
 .sl.on .hzgrid span{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
 @keyframes pop{to{opacity:1;transform:none}}
@@ -96,7 +98,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* группа */
 .trio{display:grid;gap:12px;margin-top:18px}
 .trio div{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-radius:var(--r2);background:rgba(255,255,255,.16)}
-.trio b{font-size:clamp(38px,11vw,54px);font-weight:800;line-height:1;min-width:2.6em;font-variant-numeric:tabular-nums}
+.trio b{font-size:clamp(38px,11cqw,54px);font-weight:800;line-height:1;min-width:2.6em;font-variant-numeric:tabular-nums}
 .trio span{font-size:16px;font-weight:600;line-height:1.3}
 .names{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .names span{padding:8px 14px;border-radius:999px;background:#fff;color:var(--v2);font-weight:800;font-size:16px}
@@ -125,7 +127,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* поздравления */
 .greet{display:grid;gap:10px;margin-top:12px}
 .gr{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:var(--r2);padding:12px 12px 12px 16px;box-shadow:0 6px 18px rgba(30,10,60,.18)}
-.gr .z{font-size:clamp(30px,9vw,40px);line-height:1.1;letter-spacing:.02em}
+.gr .z{font-size:clamp(30px,9cqw,40px);line-height:1.1;letter-spacing:.02em}
 .gr .p{font-size:16px;font-weight:700;color:var(--v2)} .gr .r{font-size:14px;font-weight:600;color:var(--muted);line-height:1.3}
 .gr .w{flex:1;min-width:0}
 .ib{flex:none;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--lav);color:var(--v2)}
@@ -140,7 +142,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bt svg{width:22px;height:22px;flex:none}
 .card{background:#fff;color:var(--ink);border-radius:var(--r3);padding:22px 20px;margin-top:14px;box-shadow:0 20px 50px rgba(30,10,60,.3);position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;inset:8px;border:1.5px solid var(--gold2);border-radius:18px;pointer-events:none}
-.card .z{font-size:clamp(34px,10vw,46px);line-height:1.25;color:var(--ink)}
+.card .z{font-size:clamp(34px,10cqw,46px);line-height:1.25;color:var(--ink)}
 .card .p{font-size:16px;font-weight:600;color:var(--v2);margin-top:4px}
 .card .s{margin-top:14px;font-size:17px;font-weight:700;color:var(--ink2);text-align:right}
 
@@ -281,25 +283,126 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .post.p4 .pin{transform:none;opacity:1} .post.p4 .paper{pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.envl,.pphoto,.pin,.eflap,.rib,.bow{transition:none!important;animation:none!important}}
 
-.fin{font-size:clamp(56px,17vw,88px);line-height:1.1;white-space:nowrap;margin-bottom:10px}
+/* ===== v2 (29.12) ===== */
+/* титул: живой фон из находок Дарьи (mesh gradient) */
+.mesh{position:absolute;inset:0;z-index:0!important;background:linear-gradient(160deg,#7937ae,#241d9a 55%,#f6b07e)}
+.mesh canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.shade{position:absolute;inset:0;z-index:1!important;pointer-events:none;background:linear-gradient(180deg,rgba(30,20,90,.10) 0%,rgba(30,20,90,.0) 35%,rgba(36,20,96,.45) 100%)}
+.yr{font-size:clamp(92px,30cqw,168px)!important;display:flex;gap:.02em;text-shadow:0 10px 40px rgba(30,10,80,.35)}
+.yr span{display:inline-block;opacity:0;transform:translateY(.5em) rotate(-8deg)}
+.sl.on .yr span{animation:dig .8s cubic-bezier(.2,1.3,.3,1) forwards,bob 5s ease-in-out infinite}
+.sl.on .yr span:nth-child(1){animation-delay:.15s,1.2s}.sl.on .yr span:nth-child(2){animation-delay:.3s,1.6s}
+.sl.on .yr span:nth-child(3){animation-delay:.45s,2s}.sl.on .yr span:nth-child(4){animation-delay:.6s,2.4s}
+@keyframes dig{to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-.06em)}}
+.flz{position:absolute;z-index:1!important;font-family:'LXGW WenKai GB',serif;color:rgba(255,255,255,.2);pointer-events:none;animation:flz 11s ease-in-out infinite}
+@keyframes flz{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+.tsub{font-size:clamp(20px,5.6cqw,26px);line-height:1.3;font-weight:700;text-shadow:0 2px 16px rgba(30,10,80,.35)}
+@media (prefers-reduced-motion:reduce){.sl.on .yr span{animation:none;opacity:1;transform:none}.flz{animation:none}}
+
+/* китайские слайды: красный с золотом */
+.sl.g-red{background:radial-gradient(120% 70% at 85% 0%,#E2485C 0%,transparent 60%),linear-gradient(165deg,#C92D48 0%,#A11E3E 55%,#7A1433 100%)}
+.g-red .kick{color:#F6E2B3;opacity:1}
+.g-red .ring{border-color:rgba(246,226,179,.35)}
+.g-red b.gd,.gd{color:#F6E2B3}
+.g-red .fact{border-color:rgba(246,226,179,.3)} .g-red .fact .n{background:#F6E2B3;color:#7A1433}
+.g-red .date div{background:rgba(255,240,215,.14);border:1px solid rgba(246,226,179,.4)}
+.ph{position:relative;width:100%;height:30cqh;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(40,5,20,.35);margin-bottom:14px;flex:none;
+  border:2px solid rgba(246,226,179,.7)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.tall{height:36cqh}
+.t4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.t4 div{background:rgba(255,240,215,.12);border:1px solid rgba(246,226,179,.35);border-radius:16px;overflow:hidden}
+.t4 img{width:100%;height:15cqh;object-fit:cover;display:block}
+.t4 p{padding:8px 10px 10px;font-size:14.5px;line-height:1.3;font-weight:600}
+.t4 p b{display:block;font-size:16px;font-weight:800;color:#F6E2B3}
+
+/* фразы списком */
+.phr{display:grid;gap:7px;margin-top:12px}
+.phr .gr{padding:7px 8px 7px 14px}
+.phr .gr .z{font-size:clamp(24px,7cqw,30px)}
+.phr .gr .r{font-size:14px}
+.phr .ib{width:44px;height:44px}
+/* диалог пузырями */
+.chat{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bub{max-width:86%;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(30,10,60,.18)}
+.bub.r{align-self:flex-end;background:#F2EDFF;border-bottom-right-radius:6px} .bub.l{border-bottom-left-radius:6px}
+.bub .z{font-size:clamp(22px,6.4cqw,28px);line-height:1.15} .bub .r2{font-size:13.5px;font-weight:600;color:var(--muted)}
+.bub .w{flex:1;min-width:0} .bub .ib{width:40px;height:40px}
+.who2{font-size:13px;font-weight:800;color:var(--v2);text-transform:uppercase;letter-spacing:.06em}
+
+/* ключи */
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.keys span{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:6px 2px 5px;color:var(--ink);
+  box-shadow:0 2px 0 rgba(102,71,150,.18);opacity:0;transform:scale(.6)}
+.keys span i{font-style:normal;font-family:'LXGW WenKai GB',serif;font-size:clamp(24px,7.4cqw,34px);line-height:1.1}
+.keys span small{font-size:11px;font-weight:700;color:var(--v2);line-height:1.1;text-align:center}
+.sl.on .keys span{animation:pop .4s cubic-bezier(.2,1.4,.4,1) forwards}
+
+/* облако терминов */
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;margin-top:16px}
+.cloud span{font-weight:800;line-height:1.05;opacity:0;transform:scale(.4);white-space:nowrap}
+.sl.on .cloud span{animation:pop .5s cubic-bezier(.2,1.4,.4,1) forwards}
+
+/* выступление и альбом */
+.alb{position:relative;margin-top:14px;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(30,10,60,.35);height:34cqh;background-size:cover;background-position:center}
+.alb .pl{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 12px;color:var(--ink)}
+.alb .pl small{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--v2)}
+.alb .pl b{display:block;font-family:'LXGW WenKai GB',serif;font-weight:400;font-size:clamp(24px,7cqw,32px);line-height:1.15}
+.alb .pl .py{font-size:14px;font-weight:700;color:var(--v2)}
+.alb .fam{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.alb .fam span{font-family:'LXGW WenKai GB',serif;font-size:18px;padding:2px 10px;border-radius:999px;background:var(--lav);color:var(--v3)}
+.alb .tag{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--v2);font-weight:800;font-size:13px}
+
+/* детектив, любимая игра */
+.shot{width:100%;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(20,10,50,.4);border:3px solid rgba(255,255,255,.8);margin:12px 0 4px;flex:none;background:#fff}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.shot.wide{height:28cqh}
+.shot.tallg{height:40cqh;width:auto;aspect-ratio:560/848;align-self:center}
+.cnt2{display:inline-flex;align-items:baseline;gap:8px;margin-top:6px} .cnt2 b{font-size:clamp(40px,12cqw,56px);font-weight:800;line-height:1}
+
+/* группа: цифры столбиком, без наезда */
+.trio div{flex-direction:column;align-items:flex-start;gap:2px}
+.trio b{min-width:0}
+
+/* кнопки «послушать / как писать» с подписью */
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.pill{min-height:40px;padding:0 12px;border-radius:999px;background:var(--lav);color:var(--v2);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pill svg{width:18px;height:18px}
+.pill.playing{background:var(--v2);color:#fff}
+.pill.wr{background:var(--v2);color:#fff}
+
+/* открытка: красный китайский конверт */
+.g-red .eback{background:linear-gradient(160deg,#B81E3C,#86122F)}
+.efront{background:radial-gradient(circle at 20% 80%,rgba(246,226,179,.22) 0 2px,transparent 3px) 0 0/18px 18px,linear-gradient(165deg,#D8344F,#AE1D3C)!important}
+.eflap{background:linear-gradient(180deg,#E44B63,#B8213F)!important}
+.rib{background:linear-gradient(90deg,#F6E2B3,#D9B26A)!important}
+.bow b{border-color:#D9B26A!important} .bow:after{background:#F6E2B3!important}
+.seal{z-index:4;right:7%;bottom:9%;width:21%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3D6,#D9B26A);color:#8E1538;
+  display:flex!important;align-items:center;justify-content:center;font-size:7cqw;box-shadow:0 3px 8px rgba(60,0,10,.35);transition:opacity .5s}
+.post.p1 .seal{opacity:0}
+.pin{border:2px solid #E9C98A;background-image:linear-gradient(180deg,rgba(200,40,78,.06),transparent 30%)!important}
+.pin .dear{color:#A11E3E!important} .pin .sig{color:#C8284E!important}
+
+.fin{font-size:clamp(56px,17cqw,88px);line-height:1.1;white-space:nowrap;margin-bottom:10px}
 .pin p{font-size:clamp(14.5px,2.7cqh,16.5px)}
-@media (max-height:760px){
+@container st (max-height:760px){
  .sl{padding-top:66px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .kick{font-size:14px;margin-bottom:8px}
- .big{font-size:clamp(84px,26vw,128px)} .big.mid{font-size:clamp(70px,21vw,104px)}
- .h1{font-size:clamp(26px,7.4vw,34px)} .h2{font-size:clamp(21px,5.8vw,26px)}
+ .big{font-size:clamp(84px,26cqw,128px)} .big.mid{font-size:clamp(70px,21cqw,104px)}
+ .h1{font-size:clamp(26px,7.4cqw,34px)} .h2{font-size:clamp(21px,5.8cqw,26px)}
  .lead{font-size:17px} .txt{font-size:15.5px;line-height:1.42}
  .mt16{margin-top:10px} .btns{margin-top:12px} .bt{min-height:50px;font-size:16px}
  .fact{padding:7px 0;gap:10px} .fact .t{font-size:15px;line-height:1.36} .fact .n{width:28px;height:28px;font-size:14px}
- .gr{padding:8px 8px 8px 12px} .gr .z{font-size:clamp(26px,7.6vw,32px)} .gr .r{font-size:14px} .gr .p{font-size:15px}
+ .gr{padding:8px 8px 8px 12px} .gr .z{font-size:clamp(26px,7.6cqw,32px)} .gr .r{font-size:14px} .gr .p{font-size:15px}
  .ib{width:44px;height:44px}
- .trio{gap:8px;margin-top:10px} .trio div{padding:9px 14px} .trio b{font-size:clamp(30px,9vw,40px)}
+ .trio{gap:8px;margin-top:10px} .trio div{padding:9px 14px} .trio b{font-size:clamp(30px,9cqw,40px)}
  .names{margin-top:10px} .names span{padding:6px 11px;font-size:15px}
- .power{padding:16px;margin-top:10px} .power .pt{font-size:clamp(28px,8vw,36px)} .power .pn b{font-size:26px} .power .pn{margin-top:8px;gap:12px}
- .hzgrid span{font-size:clamp(20px,6vw,28px)} .skills{margin-top:10px} .skills span{padding:7px 11px;font-size:14px}
+ .power{padding:16px;margin-top:10px} .power .pt{font-size:clamp(28px,8cqw,36px)} .power .pn b{font-size:26px} .power .pn{margin-top:8px;gap:12px}
+ .hzgrid span{font-size:clamp(20px,6cqw,28px)} .skills{margin-top:10px} .skills span{padding:7px 11px;font-size:14px}
  .date{margin:8px 0 4px} .date b{font-size:24px} .date div{padding:8px}
- .card{padding:16px 16px;margin-top:10px} .card .z{font-size:clamp(28px,8vw,36px)}
- .fin{font-size:clamp(48px,14vw,72px)}
+ .card{padding:16px 16px;margin-top:10px} .card .z{font-size:clamp(28px,8cqw,36px)}
+ .fin{font-size:clamp(48px,14cqw,72px)}
  .pin{padding:14px 14px 10px} .pin .dear{font-size:17px} .pin .sig{font-size:22px;margin-top:6px} .pin p+p{margin-top:5px} .pin .foot{margin-top:6px;padding-top:6px}
 }
 </style>
@@ -371,6 +474,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  </div>
 </div>
 <script>__HW__</script>
+<script>__MESH__</script>
 <script>
 const HZDATA=__HZDATA__;
 const DATA=__DATA__;
@@ -431,12 +535,25 @@ function blobs(seed){const c=[['#9CCBFA','#B7A8F5'],['#FFD3C2','#C9B8FF'],['#80B
 const sndBtn=t=>`<button class="ib" data-say="${t}" aria-label="Послушать">${IC.snd}</button>`;
 const penBtn=t=>`<button class="ib" data-write="${t}" aria-label="Как писать">${IC.pen}</button>`;
 
+const KEYS19=[['女','женщина'],['口','рот'],['亻','человек'],['子','ребёнок'],['父','отец'],['日','солнце'],['宀','крыша'],['十','десять'],['夕','вечер'],['讠','речь'],
+ ['隹','птица'],['且','подставка'],['未','ещё не'],['弓','лук'],['氵','вода'],['几','столик'],['又','рука'],['禾','колос'],['月','мясо']];
+const TERMS=[['иероглиф',3],['тон',3],['инициаль',3],['финаль',3],['пиньинь',3],['ключ',3],['черта',2],['шэдоуинг',2],['нулевой тон',2],['порядок черт',2],
+ ['предыхательный',1],['непредыхательный',1],['фонетик',1],['слог',2],['носовая финаль',1],['неполный третий тон',1],['сочетание тонов',1],['пропись',2],['диктант',2],['открытая самостоятельная',1]];
+const GAMES={memori:['Мемори','img/igra-memori.webp','tallg','Открывай карточки и находи пары: иероглиф и перевод.'],
+ krot:['Бей крота','img/igra-krot.webp','wide','Слушай слог и бей молотком нужного крота. Быстро и точно!'],
+ kotel:['Котёл ключей','img/igra-kotel.webp','wide','Бросай ключи в котёл и собирай из них иероглифы, как настоящий алхимик.']};
+const ACOL={orange:['#FFD9C2','#E98A5B'],ame:['#CFC6F7','#7B6FE0'],night:['#4B3A7A','#2C2248']};
+
 function buildSlides(){
- const D=DATA.deti[ME], V=DATA.vse, P=POWER[ME];
+ const D=DATA.deti[ME], V=DATA.vse, P=POWER[ME], A=D.alb, GM=GAMES[D.igra];
  const S=[];
- S.push({c:'g-v',h:`${blobs(0)}<div class="kick rise">Итоги года</div><div class="big rise d1">2026</div>
-  <div class="h1 rise d2">${ME}, это твой год в китайском</div>
-  <div class="lead rise d3 mt16">18 уроков. Новые звуки, тоны, иероглифы. И всё это сделал${g('','а')} ты.</div>`});
+ // 1. титул
+ S.push({c:'g-v',enter:meshEnter,h:`<div class="mesh" id="mesh"></div><div class="shade"></div>
+  <span class="flz" style="font-size:120px;right:-14px;top:12%">你</span><span class="flz" style="font-size:90px;left:6%;bottom:16%;animation-delay:-4s">好</span><span class="flz" style="font-size:70px;right:14%;bottom:30%;animation-delay:-7s">新年</span>
+  <div class="kick rise">Итоги года</div><div class="big yr"><span>2</span><span>0</span><span>2</span><span>6</span></div>
+  <div class="h1 rise d3">${ME},</div>
+  <div class="tsub rise d4 mt8">это твои успехи в обучении китайскому языку к концу 2026 года</div>
+  <div class="lead rise d5 mt16" style="opacity:.92">Листай дальше →</div>`});
  S.push({c:'g-b',h:`${blobs(1)}<div class="kick rise">На уроках</div><div class="big rise d1" data-count="${D.uroki}">0</div>
   <div class="h2 rise d2">${pl(D.uroki,'урок','урока','уроков')} ты работал${g('','а')} в своём кабинете</div>
   <div class="lead rise d3 mt16">Слушал${g('','а')}, писал${g('','а')}, отвечал${g('','а')} прямо на уроке, вместе со всеми.</div>`});
@@ -452,6 +569,9 @@ function buildSlides(){
  S.push({c:'g-b',h:`${blobs(2)}<div class="kick rise">Твой голос</div><div class="big rise d1" data-count="${D.golos}">0</div>
   <div class="h2 rise d2">${pl(D.golos,'раз','раза','раз')} ты записал${g('','а')} себя по-китайски</div>
   <div class="lead rise d3 mt16">Говорить вслух на новом языке — смело. А ты делал${g('','а')} это снова и снова.</div>`});
+ S.push({c:'g-d',h:`${blobs(0)}<div class="kick rise">Своей рукой</div><div class="h2 rise d1">Примерно</div><div class="big mid rise d2" data-count="${D.cherty}">0</div>
+  <div class="h2 rise d3">черт ты написал${g('','а')} в домашних заданиях</div>
+  <div class="lead rise d4 mt16">Прописи, лесенки, письмо по памяти. Черта за чертой — так иероглифы и запоминаются.</div>`});
  S.push({c:'g-d',h:`${blobs(1)}<div class="kick rise">Твоя суперсила</div><div class="h1 rise d1">${ME}, ты —</div>
   <div class="power rise d2"><div class="pt">${P.t}</div><div class="txt mt8">${P.s}</div>
   <div class="pn"><div><b>${D[P.a[0]]}</b>${pl(D[P.a[0]],...P.a[1])}</div><div><b>${D[P.b[0]]}</b>${pl(D[P.b[0]],...P.b[1])}</div><div><b>${D.dni}</b>${pl(D.dni,'день','дня','дней')} с китайским</div></div></div>`});
@@ -459,22 +579,41 @@ function buildSlides(){
   <div class="h2 rise d1">24 иероглифа. Ты их читаешь и пишешь</div>
   <div class="hzgrid">${[...HZ24].map((c,i)=>`<span class="hz" style="animation-delay:${.35+i*.04}s">${c}</span>`).join('')}</div>
   <div class="skills rise d5"><span>22 инициали</span><span>18 финалей</span><span>4 тона и нулевой</span></div>`});
- S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">И ещё ты умеешь сказать</div>
-  <div class="greet rise d1">
-   <div class="gr"><div class="w"><div class="z hz">你叫什么名字？</div><div class="r">Как тебя зовут?</div></div>${sndBtn('你叫什么名字')}</div>
-   <div class="gr"><div class="w"><div class="z hz">他是谁？</div><div class="r">Кто он?</div></div>${sndBtn('他是谁')}</div>
-   <div class="gr"><div class="w"><div class="z hz">我有哥哥。</div><div class="r">У меня есть старший брат.</div></div>${sndBtn('我有哥哥')}</div>
-  </div><div class="lead rise d3 mt16">Осенью это были просто незнакомые знаки. А теперь это твои слова.</div>`});
- S.push({c:'g-b',h:`${blobs(0)}<div class="kick rise">Вся наша группа</div><div class="h2 rise d1">А вместе мы сделали вот что</div>
+ S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Ключи</div><div class="h2 rise d1">19 ключей. Ты знаешь, что каждый значит</div>
+  <div class="keys">${KEYS19.map(([k,m],i)=>`<span style="animation-delay:${.3+i*.05}s"><i>${k}</i><small>${m}</small></span>`).join('')}</div>
+  <div class="lead rise d5 mt16">Ключ подсказывает смысл иероглифа. Теперь ты видишь его с первого взгляда.</div>`});
+ const tc=['#fff','#F6E2B3','#CFE5FF','#FFD9CC'];
+ S.push({c:'g-b',h:`${blobs(1)}<div class="kick rise">Твой словарь учёного</div><div class="h2 rise d1">${TERMS.length} терминов ты теперь понимаешь</div>
+  <div class="cloud">${shuffle(TERMS).map(([t,w],i)=>`<span style="font-size:${w==3?'clamp(26px,8cqw,36px)':w==2?'clamp(19px,5.6cqw,25px)':'clamp(15px,4.2cqw,18px)'};color:${tc[i%4]};animation-delay:${.3+i*.06}s">${t}</span>`).join('')}</div>
+  <div class="lead rise d5 mt16">Так говорят те, кто по-настоящему учит китайский.</div>`});
+ const PH=[['你好！','Привет!'],['你叫什么名字？','Как тебя зовут?'],['她是我妈妈。','Она моя мама.'],['他是我爸爸。','Он мой папа.'],['我有姐姐和弟弟。','У меня есть старшая сестра и младший брат.'],['我没有哥哥。','У меня нет старшего брата.']];
+ const strip=t=>t.replace(/[！？。，]/g,'');
+ S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Ты умеешь сказать</div><div class="h2 rise d1">Целые фразы по-китайски</div>
+  <div class="phr rise d2">${PH.map(([z,r])=>`<div class="gr"><div class="w"><div class="z hz">${z}</div><div class="r">${r}</div></div>${sndBtn(strip(z))}</div>`).join('')}</div>`});
+ const DLG=[['l','她是谁？','Кто она?'],['r','她是我姐姐。','Она моя старшая сестра.'],['l','你有哥哥吗？','У тебя есть старший брат?'],['r','我没有哥哥。','У меня нет старшего брата.'],['l','他是你哥哥吗？','Он твой старший брат?'],['r','不是。','Нет.']];
+ S.push({c:'g-l',light:1,h:`${blobs(0)}<div class="kick rise" style="color:var(--v2)">И даже поговорить</div><div class="h2 rise d1">Спросить и ответить</div>
+  <div class="chat">${DLG.map(([s,z,r],i)=>`<div class="bub ${s} rise" style="animation-delay:${.3+i*.18}s"><div class="w"><div class="z hz">${z}</div><div class="r2">${r}</div></div>${sndBtn(strip(z))}</div>`).join('')}</div>`});
+ const ac=ACOL[A.col]||ACOL.ame;
+ S.push({c:'g-p',light:1,h:`${blobs(1)}<div class="kick rise">Первое выступление</div><div class="h2 rise d1">Ты рассказал${g('','а')} о своей семье перед всей группой</div>
+  <div class="alb rise d2" style="background-image:url('../dz-14/img/u-${A.img}-m.webp'),linear-gradient(160deg,${ac[0]},${ac[1]})"><span class="tag">Мой семейный альбом</span>
+   <div class="pl"><small>Мой альбом</small><b>我叫${A.hz}</b><span class="py">Wǒ jiào ${A.py}</span><div class="fam">${A.fam.map(f=>`<span>${f}</span>`).join('')}</div></div></div>
+  <div class="lead rise d3 mt16">Впервые устно, по-китайски, перед классом. Это было по-настоящему смело!</div>`});
+ S.push({c:'g-d',h:`${blobs(2)}<div class="kick rise">Помнишь?</div><div class="h2 rise d1">Мы были детективами!</div>
+  <div class="shot wide rise d2"><img src="../dz-10/img/kadr-1.webp" alt="Детективное дело"></div>
+  <div class="txt rise d3">Полицейский, мальчик <span class="hz">小明</span> и загадочное дело на дождливой улице. Ты расследовал${g('','а')} его по-китайски.</div>
+  <div class="lead rise d4 mt16">В новом году таких игр будет больше!</div>`});
+ S.push({c:'g-v',h:`${blobs(0)}<div class="kick rise">Твоя любимая игра</div><div class="h1 rise d1">${GM[0]}</div>
+  <div class="shot ${GM[2]} rise d2"><img src="${GM[1]}" alt="${GM[0]}"></div>
+  <div class="txt rise d3">${GM[3]} Ты играл${g('','а')} в неё <b>${D.igraRaz} ${pl(D.igraRaz,'раз','раза','раз')}</b> — больше, чем в любую другую.</div>`});
+ S.push({c:'g-b',h:`${blobs(0)}<div class="kick rise">Вся наша группа</div><div class="h2 rise d1">А вместе наша дружная группа сделала вот что</div>
   <div class="trio rise d2"><div><b data-count="${V.otvety}">0</b><span>ответов по-китайски</span></div>
   <div><b data-count="${V.bez}">0</b><span>упражнений без единой ошибки</span></div>
   <div><b data-count="${V.golos}">0</b><span>записей голоса</span></div></div>
-  <div class="names rise d4">${NAMES.map(n=>`<span class="${n===ME?'me':''}">${n}</span>`).join('')}</div>
-  <div class="lead rise d5 mt16">И в каждой из этих цифр есть твоя часть.</div>`});
- S.push({c:'g-d post-sl',h:`${blobs(1)}<div class="post" id="post">
+  <div class="lead rise d4 mt16">И в каждой из этих цифр есть твоя часть.</div>`});
+ S.push({c:'g-red post-sl',h:`${blobs(1)}<div class="post" id="post">
   <div class="ptitle"><div class="h1">Ой! ${ME}, тебе открытка!</div><div class="lead mt8">Нажми на конверт, чтобы открыть</div></div>
   <button class="envl" id="envl" aria-label="Открыть открытку"><i class="eback"></i><i class="efront"></i><i class="eflap"></i>
-   <i class="rib rv"></i><i class="rib rh"></i><i class="bow"><b></b><b></b></i></button>
+   <i class="rib rv"></i><i class="rib rh"></i><i class="bow"><b></b><b></b></i><i class="seal hz">新年</i></button>
   <img class="pphoto" src="${PHOTO}" alt="Yali lǎoshī">
   <div class="paper"><div class="pin">
    <p class="dear">${g('Дорогой','Дорогая')} ${ME}!</p>
@@ -484,43 +623,41 @@ function buildSlides(){
    <div class="foot">* xīnnián kuàilè — «С Новым годом!»<br>** <span class="hz">老师</span> — «учитель»</div>
   </div></div>
  </div>`,enter:postEnter});
- S.push({c:'g-l',light:1,h:`${blobs(2)}<div class="kick rise" style="color:var(--v2)">Новый год в Китае</div>
+ S.push({c:'g-red',h:`${blobs(2)}<div class="ph rise"><img src="img/salyut.webp" alt="Салют над Гонконгом"></div><div class="kick rise d1">Новый год в Китае</div>
   <div class="h2 rise d1">Празднуют ли в Китае с 31 декабря на 1 января?</div>
-  <div class="lead rise d2 mt16" style="color:var(--ink2)">Да, но скромно. 1 января называется <b>yuándàn</b>. В 2027 году у китайцев три выходных: 1, 2 и 3 января.</div>
-  <div class="txt rise d3 mt16" style="color:var(--ink2)">Кто-то смотрит салют и концерты, молодёжь встречается с друзьями. Но ёлки, Деда Мороза и большого семейного застолья нет.</div>
-  <div class="txt rise d4" style="color:var(--ink2)">Самый главный Новый год у китайцев — другой.</div>`});
- S.push({c:'g-v',h:`${blobs(0)}<div class="kick rise">Главный праздник года</div>
-  <div class="h2 rise d1">Праздник весны — <span class="py">chūnjié</span></div>
+  <div class="txt rise d2 mt8">Да, но скромно. 1 января называется <b class="gd">yuándàn</b>, в 2027 году у китайцев три выходных: 1, 2 и 3 января. Смотрят салют, встречаются с друзьями.</div>
+  <div class="txt rise d3">Но самый главный Новый год у китайцев — другой.</div>`});
+ S.push({c:'g-red',h:`${blobs(0)}<div class="ph rise"><img src="img/fonari2.webp" alt="Красные фонарики"></div><div class="kick rise d1">Главный праздник года</div>
+  <div class="h2 rise d1">Праздник весны — <span class="py gd">chūnjié</span></div>
   <div class="date rise d2"><div><b>6</b><span>февраля 2027</span></div><div><b>15</b><span>дней праздника</span></div><div><b>20</b><span>февраля — фонари</span></div></div>
-  <div class="txt rise d3">Его дата каждый год разная: её считают по лунному календарю. В 2027 году начинается <b>год Козы</b>.</div>
-  <div class="txt rise d4">Праздник длится 15 дней и заканчивается Праздником фонарей. В это время вся страна едет домой, к семье.</div>`});
- S.push({c:'g-p',light:1,h:`${blobs(1)}<div class="kick rise">Как празднуют</div>
-  <div class="rise d1"><div class="fact"><div class="n">1</div><div class="t"><b>Ужин всей семьёй</b> накануне праздника. На севере обязательно лепят пельмени — <span class="py">jiǎozi</span>.</div></div>
-  <div class="fact"><div class="n">2</div><div class="t"><b>Красные надписи</b> на дверях — пожелания счастья. Красный в Китае — цвет удачи и радости.</div></div>
-  <div class="fact"><div class="n">3</div><div class="t"><b>Фейерверки и хлопушки.</b> По легенде, шум и красный цвет прогоняют чудовище Нянь — <span class="py">nián</span>.</div></div>
-  <div class="fact"><div class="n">4</div><div class="t"><b>Красные конверты</b> с деньгами для детей. О них — чуть дальше.</div></div></div>`});
- S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Как поздравить</div><div class="h2 rise d1">Наше «С Новым годом!» по-китайски</div>
-  <div class="greet rise d2">
-   <div class="gr"><div class="w"><div class="z hz">新年快乐</div><div class="p">xīnnián kuàilè</div><div class="r">С Новым годом! (буквально «новый год — радостный»)</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('新年快乐')}${penBtn('新年快乐')}</div></div>
-   <div class="gr"><div class="w"><div class="z hz">春节快乐</div><div class="p">chūnjié kuàilè</div><div class="r">С Праздником весны!</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('春节快乐')}${penBtn('春节快乐')}</div></div>
-   <div class="gr"><div class="w"><div class="z hz">恭喜发财</div><div class="p">gōngxǐ fācái</div><div class="r">Желаю богатства! Так поздравляют на Праздник весны</div></div><div style="display:flex;flex-direction:column;gap:6px">${sndBtn('恭喜发财')}${penBtn('恭喜发财')}</div></div>
+  <div class="txt rise d3">Дату считают по лунному календарю, поэтому она каждый год разная. В 2027 году начинается <b class="gd">год Козы</b>. Вся страна едет домой, к семье.</div>`});
+ S.push({c:'g-red',h:`${blobs(1)}<div class="kick rise">Как празднуют</div><div class="h2 rise d1">Четыре главные традиции</div>
+  <div class="t4 rise d2">
+   <div><img src="img/pelmeni.webp" alt="Пельмени"><p><b>Пельмени</b>Лепят всей семьёй — <span class="py">jiǎozi</span></p></div>
+   <div><img src="img/duilian.webp" alt="Красные надписи на двери"><p><b>Красные надписи</b>На дверях — пожелания счастья</p></div>
+   <div><img src="img/salyut.webp" alt="Салют"><p><b>Салют и хлопушки</b>Прогоняют чудовище Нянь</p></div>
+   <div><img src="img/hongbao-ruki.webp" alt="Красный конверт"><p><b>Красные конверты</b>С деньгами для детей</p></div>
   </div>`});
- S.push({c:'g-b',h:`${blobs(0)}<div class="kick rise">Для открытки</div><div class="h2 rise d1">Напиши своей семье по-китайски</div>
+ const gbtn=t=>`<div class="acts"><button class="pill" data-say="${t}">${IC.snd} Послушать</button><button class="pill wr" data-write="${t}">${IC.pen} Как писать</button></div>`;
+ S.push({c:'g-red',h:`${blobs(2)}<div class="kick rise">Как поздравить</div><div class="h2 rise d1">Наше «С Новым годом!» по-китайски</div>
+  <div class="greet rise d2">
+   <div class="gr"><div class="w"><div class="z hz">新年快乐</div><div class="p">xīnnián kuàilè</div><div class="r">С Новым годом!</div>${gbtn('新年快乐')}</div></div>
+   <div class="gr"><div class="w"><div class="z hz">春节快乐</div><div class="p">chūnjié kuàilè</div><div class="r">С Праздником весны!</div>${gbtn('春节快乐')}</div></div>
+   <div class="gr"><div class="w"><div class="z hz">恭喜发财</div><div class="p">gōngxǐ fācái</div><div class="r">Желаю богатства! (на Праздник весны)</div>${gbtn('恭喜发财')}</div></div>
+  </div>`});
+ S.push({c:'g-red',h:`${blobs(0)}<div class="kick rise">Для открытки</div><div class="h2 rise d1">Напиши своей семье по-китайски</div>
   <div class="card rise d2"><div class="z hz">妈妈，爸爸，<br>新年快乐！</div><div class="p">Māma, bàba, xīnnián kuàilè!</div><div class="s">${ME}</div></div>
   <div class="txt rise d3 mt16">«Мама, папа, с Новым годом!» Ты уже знаешь почти все эти иероглифы. Новые — 新 年 快 乐 — посмотри, как писать.</div>
   <div class="btns rise d4"><button class="bt w s" data-write="新年快乐">${IC.pen} Как писать 新年快乐</button></div>`});
- S.push({c:'g-hb',h:`${blobs(1)}<div class="kick rise">Красный конверт — <span class="py">hóngbāo</span></div>
-  <div class="h2 rise d1">Главный подарок детям на Праздник весны</div>
-  <div class="rise d2"><div class="fact"><div class="n">1</div><div class="t">Бабушки, дедушки и родители дарят детям <b>красные конверты с деньгами</b> — на удачу в новом году.</div></div>
-  <div class="fact"><div class="n">2</div><div class="t">Кладут <b>новенькие купюры</b>. Любят число 8: <span class="py">bā</span> звучит похоже на <span class="py">fā</span> — «богатеть». А 4 не кладут, это несчастливое число.</div></div>
-</div><div class="lead rise d3 mt16">А как его правильно взять? Листай дальше.</div>`});
- S.push({c:'g-hb',h:`${blobs(2)}<div class="kick rise">Красный конверт — <span class="py">hóngbāo</span></div><div class="h2 rise d1">Как принимают конверт</div>
-  <div class="rise d2"><div class="fact"><div class="n">3</div><div class="t">Конверт берут <b>двумя руками</b>, говорят спасибо и поздравляют: <span class="hz">恭喜发财</span>! Открывать при взрослых не принято.</div></div>
-  <div class="fact"><div class="n">4</div><div class="t">Сейчас красные конверты отправляют и <b>в телефоне</b>, в мессенджере WeChat.</div></div></div>
-  <div class="lead rise d3 mt16">А теперь твои конверты. Внутри — иероглифы, которые ты выучил${g('','а')} в этом году.</div>
-  <div class="btns rise d4"><button class="bt w" data-game="hb">${IC.env} Открыть свои конверты</button></div>`});
- S.push({c:'g-v',h:`${blobs(2)}<div class="kick rise">Новогодний маджонг</div><div class="h2 rise d1">Собери пары: иероглиф и перевод</div>
-  <div class="lead rise d2 mt16">Два раунда, все слова года. Плитки лежат в два слоя — думай, какую брать первой.</div>
+ S.push({c:'g-red',h:`${blobs(1)}<div class="ph tall rise"><img src="img/hongbao.webp" alt="Красный конверт hóngbāo" style="object-position:50% 45%"></div><div class="kick rise d1">Красный конверт — <span class="py">hóngbāo</span></div>
+  <div class="h2 rise d1">Главный подарок детям</div>
+  <div class="txt rise d2 mt8">Бабушки, дедушки и родители дарят детям <b class="gd">красные конверты с новенькими купюрами</b> — на удачу. Любят число 8: <span class="py">bā</span> похоже на <span class="py">fā</span> — «богатеть». А 4 не кладут.</div>`});
+ S.push({c:'g-red',h:`${blobs(2)}<div class="ph rise"><img src="img/hongbao-ruki.webp" alt="Конверт передают двумя руками"></div><div class="kick rise d1">Как принимают конверт</div>
+  <div class="txt rise d1">Конверт берут <b class="gd">двумя руками</b>, говорят спасибо и поздравляют: <span class="hz">恭喜发财</span>! Открывать при взрослых не принято. А ещё конверты дарят в телефоне, в WeChat.</div>
+  <div class="lead rise d2 mt16">А теперь твои конверты. Внутри — иероглифы, которые ты выучил${g('','а')} в этом году.</div>
+  <div class="btns rise d3"><button class="bt w" data-game="hb">${IC.env} Открыть свои конверты</button></div>`});
+ S.push({c:'g-v',h:`${blobs(2)}<div class="ph rise" style="border-color:rgba(255,255,255,.7)"><img src="img/fonari.webp" alt="Фонарики" style="object-position:50% 30%"></div><div class="kick rise d1">Новогодний маджонг</div><div class="h2 rise d1">Собери пары: иероглиф и перевод</div>
+  <div class="lead rise d2 mt8">Два раунда, все слова года. Плитки лежат в два слоя — думай, какую брать первой.</div>
   <div class="btns rise d3"><button class="bt w" data-game="mj">${IC.tiles} Играть в маджонг</button></div>`});
  S.push({c:'g-d',h:`${blobs(0)}<div class="rise d1 hz fin">新年快乐</div>
   <div class="h1 rise d2">${ME}, до встречи в 2027!</div>
@@ -528,12 +665,15 @@ function buildSlides(){
   <div class="btns rise d4"><button class="bt w" data-again>Посмотреть итоги ещё раз</button><button class="bt o" data-menu>Игры и поздравления</button></div>`});
  return S;
 }
+let MESH=null;
+function meshEnter(el){if(MESH||!window.MeshBg)return;try{MESH=MeshBg(el.querySelector('.mesh'),['#c7d7fa','#241d9a','#f6b07e','#7937ae'],{distortion:.81,swirl:.26,speed:matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,scale:.76});}catch(e){}}
+
 
 /* ---------- открытка ---------- */
 let postOpened=false;
 function postEnter(el){const p=el.querySelector('.post');if(postOpened){p.className='post p1 p2 p3 p4';return;}
  const b=p.querySelector('#envl');b.onclick=e=>{e.stopPropagation();if(p.classList.contains('p1'))return;postOpened=true;
-  p.classList.add('p1');setTimeout(()=>p.classList.add('p2'),650);setTimeout(()=>p.classList.add('p3'),1300);setTimeout(()=>p.classList.add('p4'),3600);};}
+  p.classList.add('p1');setTimeout(()=>p.classList.add('p2'),650);setTimeout(()=>p.classList.add('p3'),1300);setTimeout(()=>p.classList.add('p4'),5600);};}
 /* ---------- сторис ---------- */
 let SL=[],cur=0;
 function render(){
@@ -553,6 +693,7 @@ function go(i,first){
  $('#story').classList.toggle('light',!!SL[i].light);
  const on=$$('.sl')[i];on.querySelectorAll('[data-count]').forEach(countUp);
  if(SL[i].enter)SL[i].enter(on);
+ if(MESH)try{MESH.setSpeed(i===0&&!matchMedia('(prefers-reduced-motion:reduce)').matches?1:0);}catch(e){}
  $('#prev').disabled=i===0;$('#next').disabled=i===SL.length-1;
  $('#hint').textContent=i===0?'Нажми, чтобы листать':`${i+1} / ${SL.length}`;
  try{localStorage.setItem('itogi26_slide',i);}catch(e){}

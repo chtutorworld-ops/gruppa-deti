@@ -17,7 +17,7 @@ for w in (500, 600, 700, 800):
     for s in ('latin', 'latin-ext', 'cyrillic'):
         fcss.append(f"@font-face{{font-family:Onest;font-weight:{w};font-display:block;src:url(data:font/woff2;base64,{b64(sub_font(D + f'fontsource-onest-5.3.1/package/files/onest-{s}-{w}-normal.woff2', lat))}) format('woff2')}}")
 GB = D + 'gb/package/lxgwwenkaigb-regular/'
-need = {c for c in src if 0x2E80 <= ord(c) <= 0xFFEF}
+need = {c for c in src + rd(os.path.join(H, 'dannye.json')) if 0x2E80 <= ord(c) <= 0xFFEF}
 for m in re.finditer(r'url\((\d+)\.woff2\)[^}]*unicode-range:([^;}]+)', rd(GB + 'result.min.css')):
     fn, rng = m.group(1), m.group(2); cps = set()
     for r in rng.split(','):
@@ -32,12 +32,13 @@ HWJS = rd(D + 'hw/hanzi-writer-3.7.3/package/dist/hanzi-writer.min.js').replace(
 hzd = {c: json.loads(rd(D + f'hw/hanzi-writer-data-2.0.1/package/{c}.json')) for c in '新年快乐春节恭喜发财'}
 out = (src.replace('/*__FONTCSS__*/', '\n'.join(fcss)).replace('<script>__HW__</script>', '<script>' + HWJS + '</script>')
        .replace('__HZDATA__', json.dumps(hzd, ensure_ascii=False)).replace('__DATA__', rd(os.path.join(H, 'dannye.json')))
-       .replace('__PHOTO__', 'img/yali.webp'))
+       .replace('__PHOTO__', 'img/yali.webp')
+       .replace('<script>__MESH__</script>', '<script>/* @paper-design/shaders 0.0.84, Apache-2.0, https://github.com/paper-design/shaders */' + rd(os.path.join(H, 'meshbg.js')) + '</script>'))
 assert not re.search(r'https?://(fonts\.googleapis|cdn\.jsdelivr|unpkg)', out), 'внешняя ссылка'
 open(os.path.join(H, 'index.html'), 'w', encoding='utf-8').write(out)
 print('index.html', len(out) // 1024, 'КБ')
 if '--vylozhit' in sys.argv:
     for dst in (os.path.join(H, '..', '..', 'public', 'itogi-2026'), os.path.join(H, '..', '..', '..', 'gruppa-deti-sait', 'site', 'itogi-2026')):
         os.makedirs(os.path.join(dst, 'img'), exist_ok=True)
-        shutil.copy(os.path.join(H, 'index.html'), dst); shutil.copy(os.path.join(H, 'img', 'yali.webp'), os.path.join(dst, 'img'))
+        shutil.copy(os.path.join(H, 'index.html'), dst); [shutil.copy(os.path.join(H, 'img', f), os.path.join(dst, 'img')) for f in os.listdir(os.path.join(H, 'img'))]
         print('→', os.path.normpath(dst))

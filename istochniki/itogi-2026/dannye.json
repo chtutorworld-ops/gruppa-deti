@@ -8,7 +8,20 @@
    "golos": 29,
    "zadaniy": 307,
    "dni": 34,
-   "povtor": 0
+   "povtor": 0,
+   "cherty": 3100,
+   "igra": "memori",
+   "igraRaz": 8,
+   "alb": {
+    "hz": "拉德米尔",
+    "py": "Lādémǐ’ěr",
+    "fam": [
+     "爸爸",
+     "妈妈"
+    ],
+    "img": "akv1",
+    "col": "orange"
+   }
   },
   "Султан": {
    "dz": 14,
@@ -18,7 +31,22 @@
    "golos": 25,
    "zadaniy": 263,
    "dni": 22,
-   "povtor": 0
+   "povtor": 0,
+   "cherty": 2100,
+   "igra": "krot",
+   "igraRaz": 6,
+   "alb": {
+    "hz": "苏尔坦",
+    "py": "Sū’ěrtǎn",
+    "fam": [
+     "爸爸",
+     "妈妈",
+     "弟弟",
+     "猫"
+    ],
+    "img": "city",
+    "col": "orange"
+   }
   },
   "Вова": {
    "dz": 10,
@@ -28,7 +56,22 @@
    "golos": 23,
    "zadaniy": 238,
    "dni": 24,
-   "povtor": 3
+   "povtor": 3,
+   "cherty": 2800,
+   "igra": "kotel",
+   "igraRaz": 5,
+   "alb": {
+    "hz": "弗拉基米尔",
+    "py": "Fúlājīmǐ’ěr",
+    "fam": [
+     "爸爸",
+     "妈妈",
+     "妹妹",
+     "猫"
+    ],
+    "img": "more",
+    "col": "ame"
+   }
   },
   "Афина": {
    "dz": 12,
@@ -38,7 +81,22 @@
    "golos": 35,
    "zadaniy": 257,
    "dni": 21,
-   "povtor": 0
+   "povtor": 0,
+   "cherty": 3100,
+   "igra": "memori",
+   "igraRaz": 5,
+   "alb": {
+    "hz": "阿菲娜",
+    "py": "Āfēinà",
+    "fam": [
+     "爸爸",
+     "妈妈",
+     "妹妹",
+     "猫"
+    ],
+    "img": "akv1",
+    "col": "ame"
+   }
   },
   "Семён": {
    "dz": 12,
@@ -48,7 +106,21 @@
    "golos": 35,
    "zadaniy": 236,
    "dni": 22,
-   "povtor": 0
+   "povtor": 0,
+   "cherty": 2900,
+   "igra": "krot",
+   "igraRaz": 5,
+   "alb": {
+    "hz": "谢苗",
+    "py": "Xièmiáo",
+    "fam": [
+     "爸爸",
+     "妈妈",
+     "哥哥"
+    ],
+    "img": "kosm",
+    "col": "night"
+   }
   }
  },
  "vse": {
