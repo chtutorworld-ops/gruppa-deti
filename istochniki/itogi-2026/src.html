@@ -406,10 +406,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @container st (max-height:560px){.post{--ph:30cqh}}
 /* декор-пробы */
 .dec{position:absolute!important;inset:0;z-index:1!important;pointer-events:none;overflow:hidden}
-.d1z{position:absolute;bottom:-90px;font-family:'LXGW WenKai GB',serif;background:linear-gradient(180deg,#FFF3D6,#D9B26A);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.0;
+.d1z{position:absolute;bottom:-90px;font-family:'LXGW WenKai GB',serif;color:#F6E2B3;opacity:0;text-shadow:0 0 18px rgba(246,226,179,.45);
   animation:d1up linear infinite;filter:drop-shadow(0 2px 6px rgba(120,80,10,.25))}
 @keyframes d1up{0%{transform:translateY(0) rotate(-8deg);opacity:0}12%{opacity:.5}85%{opacity:.4}100%{transform:translateY(-118cqh) rotate(8deg);opacity:0}}
-.g-l .d1z,.g-p .d1z{background:linear-gradient(180deg,#E9C98A,#B98A35);-webkit-background-clip:text;background-clip:text}
+.g-l .d1z,.g-p .d1z{color:#C99A45;text-shadow:none}
 .d1s{position:absolute;top:-10px;border-radius:50%;background:radial-gradient(circle,#FFF6DC,#E9C98A 60%,transparent 70%);animation:d1fall linear infinite;opacity:.9}
 @keyframes d1fall{0%{transform:translate(0,0)}100%{transform:translate(18px,110cqh)}}
 .lan{position:absolute;top:0;width:var(--s);transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite;display:flex;flex-direction:column;align-items:center}
@@ -715,7 +715,7 @@ function confetti(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches)r
  el.insertAdjacentHTML('beforeend',h);setTimeout(()=>el.querySelectorAll('.cf').forEach(e=>e.remove()),4800);}
 
 /* ---------- праздничный декор слайдов итогов (пробы: ?deco=1|2|3) ---------- */
-const DECO=+(new URLSearchParams(location.search).get('deco')||0);
+const DECO=+(new URLSearchParams(location.search).get('deco')||1);
 function decoHTML(i){
  if(DECO===1){const hz=shuffle([...HZ24]).slice(0,6);let h='';
   hz.forEach((c,k)=>{h+=`<span class="d1z" style="left:${[2,84,10,76,0,88][k]}%;font-size:${44+((k*37)%40)}px;animation-delay:${-k*2.3}s;animation-duration:${14+k%4*3}s">${c}</span>`;});
